@@ -2,7 +2,7 @@
 \chapter{Resultados}
 % ----------------------------------------------------------
 
-Este capítulo apresenta os resultados obtidos ao longo do desenvolvimento do protótipo de modelador de diagramas ER colaborativo. Os resultados são organizados nas seguintes etapas: o diagrama de caso de uso, os modelos de dados, a investigação da biblioteca de diagramação, a arquitetura implementada e as funcionalidades do protótipo.
+Este capítulo apresenta os resultados obtidos ao longo do desenvolvimento do protótipo de modelador de diagramas EER colaborativo. Os resultados são organizados nas seguintes etapas: o diagrama de caso de uso, os modelos de dados, a investigação da biblioteca de diagramação, a arquitetura implementada e as funcionalidades do protótipo.
 
 \section{Diagrama de Caso de Uso}
 
@@ -261,7 +261,7 @@ Os campos \textit{linkData} e \textit{nodeData} possuem, na devida ordem, os seg
 \section{Investigação da Biblioteca de Diagramação}
 \label{sec:investigacao-biblioteca}
 
-A área de desenho concentra a representação visual das entidades, dos atributos e dos relacionamentos, bem como a interação do usuário com o diagrama. Para a sua construção, foram investigadas, na fase inicial do projeto, três alternativas: a biblioteca GoJS, a biblioteca JointJS e o desenvolvimento de elementos gráficos próprios diretamente sobre os recursos de desenho do navegador. As alternativas foram avaliadas segundo cinco critérios: a disponibilidade de recursos para a representação de diagramas ER, a disponibilidade de recursos de interação com o diagrama, a forma de representação dos dados do diagrama, a integração com o Angular e as condições de licenciamento.
+A área de desenho concentra a representação visual das entidades, dos atributos e dos relacionamentos, bem como a interação do usuário com o diagrama. Para a sua construção, foram investigadas, na fase inicial do projeto, três alternativas: a biblioteca GoJS, a biblioteca JointJS e o desenvolvimento de elementos gráficos próprios diretamente sobre os recursos de desenho do navegador. As alternativas foram avaliadas segundo cinco critérios: a disponibilidade de recursos para a representação de diagramas EER, a disponibilidade de recursos de interação com o diagrama, a forma de representação dos dados do diagrama, a integração com o Angular e as condições de licenciamento.
 
 O desenvolvimento de elementos próprios ofereceria controle total sobre a aparência e o comportamento do diagrama, além de dispensar qualquer custo de licença. Em contrapartida, exigiria implementar recursos que as bibliotecas de diagramação já oferecem, como a seleção de elementos, o arrastar e soltar, o \textit{zoom}, o traçado das linhas de relacionamento entre as entidades e o desfazer e refazer de ações. Conforme a revisão de estudos industriais conduzida por \citeonline{Mohagheghi2007}, o reuso sistemático de componentes de \textit{software} está associado a uma menor densidade de defeitos e a ganhos de produtividade. Considerando que o protótipo foi desenvolvido por um único desenvolvedor e dentro do prazo de um trabalho de conclusão de curso, essa alternativa foi descartada, de modo que o esforço do projeto pudesse ser direcionado à colaboração em tempo real, foco do objetivo geral deste trabalho.
 
@@ -300,7 +300,7 @@ A Tabela~\ref{tab:comparacao-bibliotecas} sintetiza a comparação entre as trê
 \end{center}
 \end{table}
 
-Diante desses resultados, a GoJS foi adotada como biblioteca de diagramação do protótipo. A decisão se justifica por ela reunir, sem custo no contexto acadêmico, os recursos utilizados na modelagem ER do protótipo e por oferecer um modelo de dados que se integrou diretamente tanto ao esquema de persistência quanto ao mecanismo de colaboração em tempo real. As limitações identificadas, especialmente o licenciamento comercial, foram consideradas aceitáveis para um protótipo e são retomadas na discussão dos resultados como pontos de atenção para trabalhos futuros.
+Diante desses resultados, a GoJS foi adotada como biblioteca de diagramação do protótipo. A decisão se justifica por ela reunir, sem custo no contexto acadêmico, os recursos utilizados na modelagem EER do protótipo e por oferecer um modelo de dados que se integrou diretamente tanto ao esquema de persistência quanto ao mecanismo de colaboração em tempo real. As limitações identificadas, especialmente o licenciamento comercial, foram consideradas aceitáveis para um protótipo e são retomadas na discussão dos resultados como pontos de atenção para trabalhos futuros.
 
 \section{Arquitetura do Protótipo}
 
@@ -346,7 +346,7 @@ A Figura~\ref{fig:arquitetura-autenticacao} ilustra a arquitetura de autenticaç
 
 O sistema permite ao usuário criar e gerenciar projetos de modelagem. Cada projeto possui uma equipe de colaboradores, para a qual o criador pode convidar outros usuários cadastrados na plataforma. A gestão de projetos e equipes é realizada por meio de uma interface de \textit{dashboard}, com operações de criação, leitura, atualização e exclusão comunicadas ao servidor e persistidas no banco de dados.
 
-\subsection{Editor de Diagramas ER}
+\subsection{Editor de Diagramas EER}
 
 O editor de diagramas constitui o componente central do protótipo. Construído com a biblioteca GoJS, o \textit{canvas} permite adicionar e remover entidades (tabelas), gerenciar seus atributos com configuração de tipo de dado, chave primária, chave estrangeira, unicidade, restrição não nulo, auto-incremento e valor padrão, criar e excluir relacionamentos entre entidades com definição de cardinalidade, além de reposicionar livremente os elementos na área de desenho. O estado completo do diagrama (entidades, atributos, relacionamentos e posicionamentos) é persistido na base de dados ao final de cada sequência de ações.
 

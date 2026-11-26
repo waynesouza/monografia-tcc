@@ -2,7 +2,7 @@
 \chapter{Metodologia}
 % ----------------------------------------------------------
 
-Este capítulo descreve como o protótipo de modelador de diagramas ER colaborativo foi concebido, desenvolvido e validado. Ele está organizado em duas partes. A primeira, de Materiais, reúne os equipamentos, as ferramentas, as linguagens e as bibliotecas empregados ao longo do trabalho. A segunda, de Métodos, apresenta a abordagem metodológica adotada na condução do projeto e as decisões de análise e projeto que orientaram a implementação, como a arquitetura do sistema, o protocolo de comunicação em tempo real, a modelagem das bases de dados, a estratégia de controle de versão, os mecanismos de autenticação e autorização e a estratégia de concorrência.
+Este capítulo descreve como o protótipo de modelador de diagramas EER colaborativo foi concebido, desenvolvido e validado. Ele está organizado em duas partes. A primeira, de Materiais, reúne os equipamentos, as ferramentas, as linguagens e as bibliotecas empregados ao longo do trabalho. A segunda, de Métodos, apresenta a abordagem metodológica adotada na condução do projeto e as decisões de análise e projeto que orientaram a implementação, como a arquitetura do sistema, o protocolo de comunicação em tempo real, a modelagem das bases de dados, a estratégia de controle de versão, os mecanismos de autenticação e autorização e a estratégia de concorrência.
 
 \section[Materiais]{Materiais}
 
@@ -27,7 +27,7 @@ Nesta seção, são listados os equipamentos de \textit{hardware} e as ferrament
 
 \begin{itemize}
     \item PostgreSQL \cite{PostgreSQL2024}: persistência dos dados relacionais (usuários, projetos e permissões de acesso).
-    \item MongoDB \cite{MongoDB2021}: persistência da estrutura dos diagramas ER.
+    \item MongoDB \cite{MongoDB2021}: persistência da estrutura dos diagramas EER.
     \item DBeaver: administração, consulta e manipulação dos dados no PostgreSQL e no MongoDB.
 \end{itemize}
 
@@ -47,7 +47,7 @@ Nesta seção, são listados os equipamentos de \textit{hardware} e as ferrament
     \item Spring Data JPA \cite{SpringDataJPA2024}: camada de acesso a dados do PostgreSQL.
     \item Spring Data MongoDB \cite{SpringDataMongoDB2024}: camada de acesso a dados do MongoDB.
     \item Angular \cite{Angular2022}: construção da interface do usuário como \textit{Single-Page Application} (SPA).
-    \item GoJS \cite{GoJS2024}: renderização e manipulação interativa dos diagramas ER.
+    \item GoJS \cite{GoJS2024}: renderização e manipulação interativa dos diagramas EER.
     \item stompjs e SockJS \cite{StompJS2023}: comunicação via WebSocket no lado do cliente.
     \item Node Package Manager (npm) \cite{NPM2024}: gestão das dependências do \textit{front-end}.
 \end{itemize}
@@ -74,7 +74,7 @@ Nesta seção, são apresentados os métodos e as abordagens que nortearam o pla
 Para a condução deste projeto, adotou-se uma abordagem metodológica híbrida, que integra conceitos do método científico, elementos do modelo em espiral de Boehm e práticas da metodologia Scrum.
 
 \subsubsection[Método Científico]{Método Científico}
-O método científico serviu como alicerce estrutural do trabalho, definindo as etapas macro de observação de um problema (a necessidade de uma ferramenta de modelagem ER colaborativa em tempo real), formulação de uma hipótese (a de que é possível reunir, em uma única ferramenta gratuita, a modelagem interativa de diagramas ER, a edição simultânea do mesmo diagrama por múltiplos usuários com papéis de acesso distintos e a importação e exportação de esquemas SQL, superando as limitações de custo, de suporte a diagramas ER e de restrição da edição a um único usuário identificadas nas ferramentas semelhantes), experimentação (o desenvolvimento da solução) e análise dos resultados.
+O método científico serviu como alicerce estrutural do trabalho, definindo as etapas macro de observação de um problema (a necessidade de uma ferramenta de modelagem EER colaborativa em tempo real), formulação de uma hipótese (a de que é possível reunir, em uma única ferramenta gratuita, a modelagem interativa de diagramas EER, a edição simultânea do mesmo diagrama por múltiplos usuários com papéis de acesso distintos e a importação e exportação de esquemas SQL, superando as limitações de custo, de suporte a diagramas EER e de restrição da edição a um único usuário identificadas nas ferramentas semelhantes), experimentação (o desenvolvimento da solução) e análise dos resultados.
 
 \subsubsection[Modelo em Espiral de Boehm]{Modelo em Espiral de Boehm}
 Proposto por \citeonline{Boehm1988}, o modelo em espiral organiza o desenvolvimento em ciclos sucessivos, nos quais cada volta da espiral é orientada pela identificação e mitigação dos riscos do projeto \cite{EngenhariaSoftware2021}. O modelo foi empregado conceitualmente para guiar o ciclo de vida do projeto de forma iterativa e incremental. Cada ciclo envolveu planejamento, análise de riscos (como a complexidade da sincronização em tempo real), engenharia (codificação e testes) e avaliação pelo desenvolvedor, permitindo o refinamento contínuo da aplicação a cada iteração.
@@ -83,7 +83,7 @@ Proposto por \citeonline{Boehm1988}, o modelo em espiral organiza o desenvolvime
 O Scrum é um \textit{framework} ágil, definido por \citeonline{Schwaber2020}, que organiza o trabalho em ciclos curtos e de duração fixa, denominados \textit{sprints}, a partir de uma lista priorizada de itens a serem desenvolvidos, o \textit{Product Backlog}. A metodologia foi utilizada de forma adaptada para o gerenciamento das atividades de desenvolvimento. O trabalho foi decomposto em épicos, representando as grandes funcionalidades, que por sua vez foram detalhados em tarefas menores e mais específicas, facilitando o acompanhamento do progresso e a organização do trabalho em ciclos curtos de desenvolvimento.
 
 \subsection[Análise e Projeto do Sistema]{Análise e Projeto do Sistema}
-A fase de análise e projeto teve como objetivo delimitar o escopo funcional do protótipo e orientar as decisões técnicas de sua construção. Esse escopo foi definido a partir de duas fontes: os objetivos específicos estabelecidos na introdução e a análise comparativa apresentada na fundamentação teórica. Da análise comparativa, extraíram-se tanto as funcionalidades comuns às ferramentas analisadas, como a modelagem de diagramas ER e a exportação de \textit{scripts} SQL, quanto as limitações que o protótipo buscou superar, como a ausência de edição simultânea e de importação SQL no brModeloWeb e a exigência de assinatura paga no SqlDBM e no Vertabelo. Com base nessas fontes, foram elaborados diagramas de Caso de Uso. Essa técnica da UML permitiu identificar os atores e suas interações com o sistema, delimitando as funcionalidades a serem implementadas, como criar um projeto, convidar colaboradores, adicionar uma entidade ao diagrama, entre outras. A partir dessa análise, foram tomadas decisões arquiteturais cruciais.
+A fase de análise e projeto teve como objetivo delimitar o escopo funcional do protótipo e orientar as decisões técnicas de sua construção. Esse escopo foi definido a partir de duas fontes: os objetivos específicos estabelecidos na introdução e a análise comparativa apresentada na fundamentação teórica. Da análise comparativa, extraíram-se tanto as funcionalidades comuns às ferramentas analisadas, como a modelagem de bancos de dados por meio de diagramas e a exportação de \textit{scripts} SQL, quanto as limitações que o protótipo buscou superar, como a ausência de edição simultânea e de importação SQL no brModeloWeb e a exigência de assinatura paga no SqlDBM e no Vertabelo. Com base nessas fontes, foram elaborados diagramas de Caso de Uso. Essa técnica da UML permitiu identificar os atores e suas interações com o sistema, delimitando as funcionalidades a serem implementadas, como criar um projeto, convidar colaboradores, adicionar uma entidade ao diagrama, entre outras. A partir dessa análise, foram tomadas decisões arquiteturais cruciais.
 
 \subsubsection[Arquitetura Cliente-Servidor]{Arquitetura Cliente-Servidor}
 %
@@ -110,11 +110,11 @@ Para o armazenamento de dados com estrutura bem definida e que exigem integridad
 %
 % Falar que o Spring tem um módulo do MongoDB, o que facilitaria no desenvolvimento
 %
-Em contrapartida, para a persistência dos dados que compõem os diagramas ER do protótipo (como entidades, atributos, relacionamentos e suas respectivas posições na área de desenho), a escolha recaiu sobre o MongoDB. A natureza colaborativa e em tempo real da aplicação impõe uma necessidade de destaque para operações de leitura e escrita concorrentes, onde múltiplos usuários podem consultar e alterar o mesmo diagrama. Esta decisão é respaldada por estudos que demonstram a superioridade do MongoDB em relação ao PostgreSQL \cite{Politowski2014}. O modelo de documentos permite que a estrutura de um diagrama seja armazenada de forma coesa e hierárquica, otimizando as consultas e simplificando a lógica de sincronização necessária para a colaboração em tempo real.
+Em contrapartida, para a persistência dos dados que compõem os diagramas EER do protótipo (como entidades, atributos, relacionamentos e suas respectivas posições na área de desenho), a escolha recaiu sobre o MongoDB. A natureza colaborativa e em tempo real da aplicação impõe uma necessidade de destaque para operações de leitura e escrita concorrentes, onde múltiplos usuários podem consultar e alterar o mesmo diagrama. Esta decisão é respaldada por estudos que demonstram a superioridade do MongoDB em relação ao PostgreSQL \cite{Politowski2014}. O modelo de documentos permite que a estrutura de um diagrama seja armazenada de forma coesa e hierárquica, otimizando as consultas e simplificando a lógica de sincronização necessária para a colaboração em tempo real.
 
 \subsection[Dialeto SQL]{Dialeto SQL}
 
-Uma das funcionalidades centrais do protótipo é a capacidade de exportar e importar o diagrama ER como um \textit{script} SQL. Para viabilizar essas operações, foi necessário definir um dialeto SQL de referência, já que diferentes SGBDs possuem particularidades sintáticas próprias em suas instruções \textit{Data Definition Language} (DDL).
+Uma das funcionalidades centrais do protótipo é a capacidade de exportar e importar o diagrama EER como um \textit{script} SQL. Para viabilizar essas operações, foi necessário definir um dialeto SQL de referência, já que diferentes SGBDs possuem particularidades sintáticas próprias em suas instruções \textit{Data Definition Language} (DDL).
 
 O dialeto adotado foi o MySQL. O MySQL é um sistema de gerenciamento de banco de dados relacional de código aberto, mantido pela Oracle Corporation, e é amplamente reconhecido como um dos SGBDs mais utilizados no mundo para aplicações \textit{web} \cite{OracleMySQL2024}. Sua sintaxe DDL é amplamente difundida no mercado de desenvolvimento \textit{web}, o que torna o dialeto MySQL uma escolha adequada para maximizar a interoperabilidade dos \textit{scripts} gerados e importados pelo protótipo com outros ambientes e ferramentas do ecossistema de desenvolvimento de \textit{software}.
 
@@ -280,6 +280,7 @@ A segunda é a latência percebida pelo usuário: o intervalo entre o clique no 
 Os valores obtidos foram comparados aos limites de tempo de resposta propostos por \citeonline{Nielsen1993}: até 0,1 segundo, o usuário percebe a resposta como imediata; até 1 segundo, percebe o atraso, mas o seu fluxo de raciocínio não é interrompido. As medições foram feitas em dois ambientes. No ambiente local, todos os componentes do protótipo foram executados em \textit{containers} Docker no PC descrito na Subseção~\ref{subsec:equipamentos}, sem tráfego pela rede externa. No ambiente publicado, o protótipo foi executado na plataforma Render, no plano gratuito e na região da Virgínia, nos Estados Unidos, com as medições feitas a partir do mesmo PC, no Brasil.
 
 \subsection[\textit{Design} da Interface do Usuário]{\textit{Design} da Interface do Usuário}
+\label{subsec:design-interface}
 O \textit{design} da interface da aplicação foi elaborado para garantir uma experiência de usuário intuitiva e eficaz, combinando a familiaridade de ferramentas de modelagem de dados estabelecidas com a usabilidade e a estética de aplicações \textit{web} modernas.
 
 A inspiração inicial para a estrutura geral da interface foi o MySQL Workbench. Esta escolha visou facilitar a transição para usuários já familiarizados com este ambiente de modelagem de dados. No entanto, a interface foi adaptada e enriquecida com padrões de \textit{design} modernos comumente encontrados em aplicações \textit{web}, tais como:
@@ -307,7 +308,7 @@ Esta padronização foi aplicada de forma abrangente nos seguintes artefatos do 
 \begin{itemize}
     \item Código-fonte: nomes de classes, métodos, variáveis e atributos foram definidos em inglês tanto no \textit{back-end} (Spring/Java) quanto no \textit{front-end} (Angular/TypeScript), mantendo coerência com os próprios nomes das APIs e as convenções dos \textit{frameworks} utilizados.
     \item Banco de dados: os nomes das tabelas, colunas e restrições no PostgreSQL, bem como os nomes das coleções e campos dos documentos no MongoDB, foram definidos em inglês. Essa decisão garante consistência com as anotações do Spring Data JPA e do Spring Data MongoDB, que realizam o mapeamento objeto-relacional e objeto-documento a partir dos identificadores declarados no código-fonte.
-    \item Diagramas: os nomes de entidades, atributos e relacionamentos nos diagramas ER foram especificados em inglês, garantindo uniformidade com os demais artefatos técnicos do projeto.
+    \item Diagramas: os nomes de entidades, atributos e relacionamentos nos modelos de dados do projeto foram especificados em inglês, garantindo uniformidade com os demais artefatos técnicos do projeto.
     \item \textit{Endpoints} da API REST: os caminhos dos recursos e as operações expostas pela API foram nomeados em inglês, seguindo as convenções estabelecidas pelo estilo arquitetural REST.
     \item Controle de versão: as mensagens de \textit{commit} e os nomes de ramificações (\textit{branches}) no repositório Git foram redigidos em inglês, promovendo a rastreabilidade e a clareza do histórico de desenvolvimento.
 \end{itemize}

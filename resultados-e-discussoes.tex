@@ -2,24 +2,24 @@
 \chapter{Resultados e Discussões}
 % ----------------------------------------------------------
 
-Os resultados apresentados no capítulo anterior demonstram que o protótipo de modelador de diagramas ER colaborativo entregou um sistema funcional que integra modelagem de dados, colaboração em tempo real e controle de acesso em uma única plataforma \textit{web}. Este capítulo discute esses resultados sob três perspectivas: a comparação com ferramentas estabelecidas no mercado, a avaliação dos testes e do desempenho do protótipo e a análise das dificuldades encontradas e das limitações do protótipo.
+Os resultados apresentados no capítulo anterior demonstram que o protótipo de modelador de diagramas EER colaborativo entregou um sistema funcional que integra modelagem de dados, colaboração em tempo real e controle de acesso em uma única plataforma \textit{web}. Este capítulo discute esses resultados sob três perspectivas: a comparação com ferramentas estabelecidas no mercado, a avaliação dos testes e do desempenho do protótipo e a análise das dificuldades encontradas e das limitações do protótipo.
 
 % ----------------------------------------------------------
 \section{Comparação com Ferramentas Existentes}
 % ----------------------------------------------------------
 
-A fim de contextualizar o protótipo desenvolvido, a Tabela~\ref{tab:comparacao} apresenta uma comparação entre o protótipo e as três ferramentas de modelagem ER analisadas na fundamentação teórica: brModeloWeb, SqlDBM e Vertabelo.
+A fim de contextualizar o protótipo desenvolvido, a Tabela~\ref{tab:comparacao} apresenta uma comparação entre o protótipo e as três ferramentas de modelagem de dados analisadas na fundamentação teórica: brModeloWeb, SqlDBM e Vertabelo.
 
 \begin{table}[H]
 \centering
 \renewcommand{\arraystretch}{1.5}
-\caption{Comparação entre o protótipo e ferramentas de modelagem ER}
+\caption{Comparação entre o protótipo e ferramentas de modelagem de dados}
 \label{tab:comparacao}
     \begin{tabulary}{\textwidth}{|L|C|C|C|C|}
     \hline
     \textbf{Funcionalidade} & \textbf{Protótipo} & \textbf{brModeloWeb} & \textbf{SqlDBM} & \textbf{Vertabelo} \\
     \hline
-    Modelagem ER              & Sim & Sim & Sim & Sim \\
+    Modelagem por diagramas   & Sim & Sim & Sim & Sim \\
     \hline
     Colaboração em tempo real & Sim & Não & Sim & Sim \\
     \hline
@@ -39,7 +39,7 @@ A fim de contextualizar o protótipo desenvolvido, a Tabela~\ref{tab:comparacao}
 \end{center}
 \end{table}
 
-A análise comparativa evidencia que, dentre as ferramentas analisadas, o protótipo desenvolvido distingue-se por reunir, em uma plataforma \textit{web} e de forma gratuita para o usuário final, a colaboração em tempo real com suporte completo a importação e exportação SQL. O brModeloWeb, embora gratuito e baseado em \textit{web}, limita a colaboração ao compartilhamento dos modelos, sem suporte à edição simultânea entre múltiplos usuários. O SqlDBM e o Vertabelo oferecem colaboração em tempo real e operações DDL mais abrangentes, porém não dispõem de plano gratuito, sendo acessíveis apenas mediante assinatura paga. Ambas oferecem ainda controle de versão dos modelos, recurso que o protótipo não contempla e que é tratado como uma de suas limitações na Seção~\ref{sec:limitacoes}. O protótipo ocupa essa intersecção ao combinar colaboração em tempo real, operações SQL e acesso sem custo para o usuário final, ressalvada a licença da biblioteca de diagramação discutida na Seção~\ref{sec:limitacoes}, alinhando-se ao diagnóstico identificado na justificativa do trabalho: a carência de uma ferramenta \textit{web}, acessível e colaborativa para a modelagem de diagramas ER.
+A análise comparativa evidencia que, dentre as ferramentas analisadas, o protótipo desenvolvido distingue-se por reunir, em uma plataforma \textit{web} e de forma gratuita para o usuário final, a colaboração em tempo real com suporte completo a importação e exportação SQL. O brModeloWeb, embora gratuito e baseado em \textit{web}, limita a colaboração ao compartilhamento dos modelos, sem suporte à edição simultânea entre múltiplos usuários. O SqlDBM e o Vertabelo oferecem colaboração em tempo real e operações DDL mais abrangentes, porém não dispõem de plano gratuito, sendo acessíveis apenas mediante assinatura paga. Ambas oferecem ainda controle de versão dos modelos, recurso que o protótipo não contempla e que é tratado como uma de suas limitações na Seção~\ref{sec:limitacoes}. O protótipo ocupa essa intersecção ao combinar colaboração em tempo real, operações SQL e acesso sem custo para o usuário final, ressalvada a licença da biblioteca de diagramação discutida na Seção~\ref{sec:limitacoes}, alinhando-se ao diagnóstico identificado na justificativa do trabalho: a carência de uma ferramenta \textit{web}, acessível e colaborativa para a modelagem de diagramas EER.
 
 % ----------------------------------------------------------
 \section{Avaliação dos Testes}
@@ -93,11 +93,13 @@ A segunda limitação diz respeito à licença comercial da biblioteca GoJS. A G
 
 A terceira limitação refere-se ao suporte restrito ao dialeto MySQL nas operações DDL e na construção dos diagramas. Tanto a exportação quanto a importação de \textit{scripts} SQL foram implementadas para o dialeto MySQL \cite{OracleMySQL2024}, não contemplando outros SGBDs amplamente utilizados. Cada um desses sistemas possui particularidades sintáticas próprias em suas instruções DDL que não são necessariamente compatíveis entre si. Dessa forma, \textit{scripts} gerados pelo protótipo podem requerer adaptações para funcionar corretamente em ambientes que não utilizem o MySQL, e \textit{scripts} importados provenientes de outros SGBDs podem não ser interpretados corretamente pelo protótipo.
 
-A quarta limitação refere-se ao alcance da análise comparativa, restrita a três ferramentas (brModeloWeb, SqlDBM e Vertabelo), selecionadas por serem aplicações \textit{web} com suporte a diagramas ER e consultadas no período de realização deste trabalho. Não se pretende, portanto, afirmar a inexistência de outras soluções com capacidades equivalentes. Além disso, as funcionalidades e os planos de assinatura dessas ferramentas podem mudar ao longo do tempo, e a ampliação do conjunto de ferramentas comparadas constitui um possível desdobramento deste trabalho.
+A quarta limitação refere-se ao alcance da análise comparativa, restrita a três ferramentas (brModeloWeb, SqlDBM e Vertabelo), selecionadas por serem aplicações \textit{web} com suporte à modelagem de bancos de dados por meio de diagramas e consultadas no período de realização deste trabalho. Não se pretende, portanto, afirmar a inexistência de outras soluções com capacidades equivalentes. Além disso, as funcionalidades e os planos de assinatura dessas ferramentas podem mudar ao longo do tempo, e a ampliação do conjunto de ferramentas comparadas constitui um possível desdobramento deste trabalho.
 
 A quinta limitação refere-se à granularidade da combinação de alterações. O servidor combina as alterações elemento a elemento, de modo que alterações simultâneas em um mesmo elemento seguem a regra de que a última gravação prevalece. Na edição de tabelas, a trava impede essa situação, mas o reposicionamento de elementos não adquire trava: se dois usuários arrastarem a mesma tabela ao mesmo tempo, prevalece a última posição gravada. Além disso, o servidor distribui o diagrama completo a cada alteração, e o tamanho das mensagens cresce com o tamanho do diagrama.
 
 A sexta limitação refere-se aos tempos de resposta observados na Seção~\ref{sec:avaliacao-desempenho}. O intervalo de 1,5 segundo que antecede o envio automático das alterações faz com que a latência percebida pelo usuário supere 1 segundo, e, no ambiente publicado, a liberação das tabelas bloqueadas por um usuário que se desconecta levou até 31,1 segundos.
+
+A sétima limitação refere-se ao alcance da modelagem EER. O protótipo modela os dados no nível lógico e não oferece os construtores de subclasse e superclasse, especialização, generalização e categorias que caracterizam o modelo EER \cite{Fundamentos2017}, nem os relacionamentos de categorização da IDEF1X \cite{IDEF1X}. Hierarquias de entidades só podem ser representadas indiretamente, por meio de relacionamentos um-para-um entre as tabelas. A inclusão desses construtores exigiria definir também como cada um seria convertido em tabelas na exportação SQL e reconhecido na importação.
 
 % ----------------------------------------------------------
 \section{Trabalhos Futuros}
