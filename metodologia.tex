@@ -110,7 +110,7 @@ Para o armazenamento de dados com estrutura bem definida e que exigem integridad
 %
 % Falar que o Spring tem um módulo do MongoDB, o que facilitaria no desenvolvimento
 %
-Em contrapartida, para a persistência dos dados que compõem os diagramas ER do protótipo (como entidades, atributos, relacionamentos e suas respectivas posições na área de desenho) a escolha recaiu sobre o MongoDB. A natureza colaborativa e em tempo real da aplicação impõe uma necessidade de destaque para operações de leitura e escrita concorrentes, onde múltiplos usuários podem consultar e alterar o mesmo diagrama. Esta decisão é respaldada por estudos que demonstram a superioridade do MongoDB em relação ao PostgreSQL \cite{Politowski2014}. O modelo de documentos permite que a estrutura de um diagrama seja armazenada de forma coesa e hierárquica, otimizando as consultas e simplificando a lógica de sincronização necessária para a colaboração em tempo real.
+Em contrapartida, para a persistência dos dados que compõem os diagramas ER do protótipo (como entidades, atributos, relacionamentos e suas respectivas posições na área de desenho), a escolha recaiu sobre o MongoDB. A natureza colaborativa e em tempo real da aplicação impõe uma necessidade de destaque para operações de leitura e escrita concorrentes, onde múltiplos usuários podem consultar e alterar o mesmo diagrama. Esta decisão é respaldada por estudos que demonstram a superioridade do MongoDB em relação ao PostgreSQL \cite{Politowski2014}. O modelo de documentos permite que a estrutura de um diagrama seja armazenada de forma coesa e hierárquica, otimizando as consultas e simplificando a lógica de sincronização necessária para a colaboração em tempo real.
 
 \subsection[Dialeto SQL]{Dialeto SQL}
 
@@ -286,7 +286,7 @@ A inspiração inicial para a estrutura geral da interface foi o MySQL Workbench
 
 \begin{itemize}
     \item Menu Lateral: Um menu lateral fixo oferece acesso rápido e fácil a todas as funcionalidades principais da aplicação.
-    \item \textit{Modals}: Janelas \textit{modals} são utilizadas para apresentar informações adicionais ou solicitar confirmação do usuário em tarefas específicas, mantendo o contexto da tela principal.
+    \item Janelas Modais: Janelas modais são utilizadas para apresentar informações adicionais ou solicitar confirmação do usuário em tarefas específicas, mantendo o contexto da tela principal.
     \item Elementos Visuais: Utilização de elementos visuais consistentes e modernos para guiar o usuário e melhorar a clareza da informação.
 \end{itemize}
 
