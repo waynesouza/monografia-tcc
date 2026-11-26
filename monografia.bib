@@ -5,8 +5,12 @@
 % - abnt-cite-style: chamadas de citação em maiúsculas e minúsculas (NBR 10520:2023).
 %   A entrada equivalente do abntex2-options.bib (abnt-cite-style=AuthorYEAR) é descartada
 %   pelo BibTeX, que não diferencia maiúsculas de minúsculas e a confunde com AUTHORYEAR.
+% - abnt-last-names: usa como entrada o sobrenome completo escrito antes da vírgula
+%   (ex.: Souza Neto, Koren Ivančević), e não apenas o último sobrenome. Fica na mesma
+%   entrada que abnt-cite-style porque só assim o abnTeX2 a aplica antes de gerar as chamadas.
 @abnt-options{abnt-options-monografia,
   abnt-cite-style="(Author, YEAR)",
+  abnt-last-names="bibtex",
   key="aaaa"}
 
 @misc{juliana2022,
