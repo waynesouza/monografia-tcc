@@ -98,6 +98,7 @@ Para atender à necessidade central de colaboração em tempo real, o protocolo 
 O WebSocket, em contrapartida, estabelece uma conexão única, persistente e bidirecional  após um \textit{handshake} inicial. Essa arquitetura permite que o servidor envie atualizações aos clientes de forma proativa e instantânea (\textit{server push}), com baixa sobrecarga de dados. Essa característica é fundamental para a viabilidade de sistemas colaborativos, onde a propagação de alterações deve ter a menor latência possível para garantir uma experiência de uso fluida e consistente entre os múltiplos usuários. Conforme \citeonline{Souza2023}, em aplicações que demandam alta interatividade e troca constante de pequenos pacotes de dados, o WebSocket apresenta um desempenho superior e um custo computacional significativamente menor quando comparado às abordagens baseadas em HTTP.
 
 \subsection[Modelagem das Bases de Dados]{Modelagem das Bases de Dados}
+\label{subsec:modelagem-bases}
 A estratégia de persistência de dados adotada neste projeto foi a abordagem híbrida, também conhecida como persistência poliglota (\textit{polyglot persistence}). Essa decisão consistiu em combinar um sistema de gerenciamento de banco de dados relacional e um não relacional, a fim de utilizar a tecnologia mais adequada para cada tipo de dado manipulado pela aplicação, melhorando tanto o desempenho quanto a integridade da informação.
 
 \subsubsection[Dados Relacionais]{Dados Relacionais}

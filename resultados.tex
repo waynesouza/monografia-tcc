@@ -173,7 +173,7 @@ Por fim, a Figura~\ref{fig:caso-de-uso-owner-p7} reúne as demais extensões do 
 
 As figuras \ref{fig:modelo-conceitual}, \ref{fig:modelo-logico} e \ref{fig:modelo-nosql} apresentam, respectivamente, os artefatos de modelagem de dados produzidos no projeto: o modelo conceitual e o modelo lógico do banco de dados relacional, e o esquema não relacional com MongoDB.
 
-O modelo conceitual define as entidades e relacionamentos de alto nível, representando a estrutura geral dos dados. Ao todo, sete entidades compõem o modelo (\textit{users}, \textit{teams}, \textit{projects}, \textit{diagrams}, \textit{entities}, \textit{attributes} e \textit{relationships}) conectadas por relações que refletem a hierarquia usuário-equipe-projeto-diagrama e a composição interna de cada diagrama em entidades, atributos e relacionamentos.
+O modelo conceitual define as entidades e relacionamentos de alto nível, representando a estrutura geral dos dados. Ao todo, sete entidades compõem o modelo (\textit{users}, \textit{teams}, \textit{projects}, \textit{diagrams}, \textit{entities}, \textit{attributes} e \textit{relationships}) conectadas por relações que refletem a hierarquia usuário-equipe-projeto-diagrama e a composição interna de cada diagrama em entidades, atributos e relacionamentos. Esse modelo descreve os dados do domínio sem considerar em qual SGBD cada um deles será armazenado.
 
 \begin{figure}[H]
     \centering
@@ -185,7 +185,40 @@ O modelo conceitual define as entidades e relacionamentos de alto nível, repres
     \label{fig:modelo-conceitual}
 \end{figure}
 
-O modelo lógico detalha a estrutura das tabelas e seus atributos, considerando as características do sistema de gerenciamento de banco de dados utilizado. O esquema relacional é composto por quatro tabelas (\textit{teams}, \textit{projects}, \textit{users} e \textit{refresh\_tokens}) relacionadas por chaves estrangeiras que garantem a integridade referencial entre usuários, equipes e projetos, além do controle de sessão por meio dos \textit{tokens} de renovação.
+A passagem do modelo conceitual para os modelos de implementação seguiu a estratégia de persistência poliglota descrita na Subseção~\ref{subsec:modelagem-bases}, que distribui as entidades entre os dois SGBDs conforme a natureza dos dados. As entidades \textit{users}, \textit{teams} e \textit{projects}, que exigem integridade referencial, foram mapeadas para tabelas do PostgreSQL. As entidades \textit{diagrams}, \textit{entities}, \textit{attributes} e \textit{relationships}, que descrevem o conteúdo de cada diagrama, foram reunidas em um único documento do MongoDB por projeto. Por isso, o modelo lógico relacional não contém tabelas para essas quatro entidades. A Tabela~\ref{tab:mapeamento-modelos} resume essa correspondência.
+
+O modelo lógico detalha a estrutura das tabelas e seus atributos, considerando as características do SGBD utilizado. O esquema relacional é composto por quatro tabelas (\textit{teams}, \textit{projects}, \textit{users} e \textit{refresh\_tokens}). A entidade \textit{teams}, que no modelo conceitual associa cada usuário a um projeto, tornou-se uma tabela com chaves estrangeiras para \textit{users} e \textit{projects} e com a coluna \textit{role}, que registra o papel do usuário naquele projeto (\textit{Owner}, \textit{Editor} ou \textit{Viewer}). A coluna \textit{role} da tabela \textit{users} tem outro propósito: registra o perfil do usuário no sistema como um todo (\textit{USER}, atribuído no cadastro, ou \textit{ADMIN}), independentemente dos projetos de que ele participa. A tabela \textit{refresh\_tokens} não corresponde a uma entidade do domínio e, por isso, não aparece no modelo conceitual: ela foi introduzida no modelo lógico para dar suporte ao mecanismo de autenticação descrito na Subseção~\ref{subsec:autenticacao}, armazenando o \textit{token} de renovação emitido para cada usuário autenticado, que é removido quando o usuário encerra a sessão. O modelo lógico também acrescenta atributos que não constam do modelo conceitual, como o nome e o sobrenome dos usuários (\textit{first\_name} e \textit{last\_name}) e a data de criação dos projetos (\textit{created\_at}).
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\caption{Correspondência entre o modelo conceitual e os modelos de implementação}
+\label{tab:mapeamento-modelos}
+    \begin{tabulary}{\textwidth}{|L|c|L|}
+    \hline
+    \textbf{Entidade do modelo conceitual} & \textbf{SGBD} & \textbf{Estrutura na implementação} \\
+    \hline
+    \textit{users}         & PostgreSQL & Tabela \textit{users} \\
+    \hline
+    \textit{teams}         & PostgreSQL & Tabela \textit{teams}, com chaves estrangeiras para \textit{users} e \textit{projects} \\
+    \hline
+    \textit{projects}      & PostgreSQL & Tabela \textit{projects} \\
+    \hline
+    \textit{diagrams}      & MongoDB    & Documento da coleção \textit{diagram}, um por projeto \\
+    \hline
+    \textit{entities}      & MongoDB    & Elementos do campo \textit{nodeData} \\
+    \hline
+    \textit{attributes}    & MongoDB    & Lista \textit{items} de cada elemento de \textit{nodeData} \\
+    \hline
+    \textit{relationships} & MongoDB    & Elementos do campo \textit{linkData} \\
+    \hline
+    Sem correspondente     & PostgreSQL & Tabela \textit{refresh\_tokens}, de suporte à autenticação \\
+    \hline
+    \end{tabulary}
+\begin{center}
+    {\small Fonte: Elaborado pelo autor}
+\end{center}
+\end{table}
 
 \begin{figure}[H]
     \centering
@@ -197,7 +230,7 @@ O modelo lógico detalha a estrutura das tabelas e seus atributos, considerando 
     \label{fig:modelo-logico}
 \end{figure}
 
-O esquema documental projetado para o MongoDB contempla as coleções, os campos e os tipos de dados. O esquema é composto por uma única coleção chamada \textit{diagram}, com cinco campos: o identificador, o discriminador de classe, a referência ao projeto e os campos \textit{linkData} e \textit{nodeData}, detalhados a seguir, que armazenam, respectivamente, os relacionamentos e as entidades do diagrama em formato serializado.
+O esquema documental projetado para o MongoDB é composto por uma única coleção, chamada \textit{diagram}, na qual cada documento corresponde à entidade \textit{diagrams} do modelo conceitual e reúne o conteúdo de um diagrama. O documento possui cinco campos: o identificador, o discriminador de classe, a referência ao projeto (\textit{projectId}) e os campos \textit{linkData} e \textit{nodeData}, detalhados a seguir, que armazenam, respectivamente, os relacionamentos e as entidades do diagrama em formato serializado. Cada elemento de \textit{nodeData} corresponde a uma entidade do diagrama: a sua posição na área de desenho, representada no modelo conceitual por \textit{position\_x} e \textit{position\_y}, é registrada no campo \textit{location}, e os seus atributos, na lista \textit{items}, que acrescenta ao nome e ao tipo as restrições de cada atributo. Cada elemento de \textit{linkData} corresponde a um relacionamento e registra as entidades de origem e de destino (\textit{from} e \textit{to}), o tipo de relacionamento e a cardinalidade exibidos na ligação (\textit{text} e \textit{toText}) e a coluna que atua como chave estrangeira (\textit{fromColumn}). Como \textit{projectId} referencia uma tabela de outro SGBD, a integridade entre o diagrama e o projeto não é garantida pelo banco de dados, mas pela aplicação, que remove o documento do diagrama antes de excluir o projeto.
 
 \begin{figure}[H]
     \centering
@@ -327,6 +360,7 @@ O \textit{front-end} é estruturado como uma SPA, com responsabilidades distribu
 As subseções a seguir descrevem as funcionalidades que compõem o protótipo desenvolvido, cada uma concebida para atender diretamente às necessidades dos perfis \textit{Viewer}, \textit{Editor} e \textit{Owner} apresentados anteriormente.
 
 \subsection{Autenticação e Autorização}
+\label{subsec:autenticacao}
 
 O protótipo implementa um fluxo de autenticação com credenciais de acesso. Após a autenticação bem-sucedida, o servidor emite dois \textit{tokens} de segurança: um de curta duração para as requisições e outro de renovação, ambos armazenados de forma segura no navegador do cliente. As rotas da aplicação são protegidas tanto no lado do cliente quanto no servidor, garantindo que apenas usuários autenticados acessem os recursos. Quando o \textit{token} de acesso expira, a renovação ocorre de forma automática e transparente ao usuário, sem necessidade de novo \textit{login}.
 
