@@ -20,7 +20,7 @@ Nesta seção, são listados os equipamentos de \textit{hardware} e as ferrament
 \subsection[Análise, Modelagem e Projeto]{Análise, Modelagem e Projeto}
 
 \begin{itemize}
-    \item \textit{Unified Modeling Language} (UML) \cite{UML2015}: elaboração dos diagramas de caso de uso do sistema.
+    \item \textit{Unified Modeling Language} (UML) \cite{OMG2017}: elaboração dos diagramas de caso de uso do sistema.
     \item Excalidraw, com a biblioteca \textit{Shapes for UML and ER Diagrams}: criação dos diagramas de arquitetura e dos modelos de dados.
 \end{itemize}
 
@@ -47,7 +47,7 @@ Nesta seção, são listados os equipamentos de \textit{hardware} e as ferrament
     \item Spring Security \cite{SpringSecurity2024}: autenticação e autorização da aplicação, em conjunto com \textit{JSON Web Token} (JWT).
     \item Spring Data JPA \cite{SpringDataJPA2024}: camada de acesso a dados do PostgreSQL.
     \item Spring Data MongoDB \cite{SpringDataMongoDB2024}: camada de acesso a dados do MongoDB.
-    \item Angular \cite{Angular2022}: construção da interface do usuário como \textit{Single-Page Application} (SPA).
+    \item Angular, versão 14 \cite{Angular2026}: construção da interface do usuário como \textit{Single-Page Application} (SPA).
     \item GoJS \cite{GoJS2024}: renderização e manipulação interativa dos diagramas EER.
     \item stompjs e SockJS \cite{StompJS2023}: comunicação via WebSocket no lado do cliente.
     \item Node Package Manager (npm) \cite{NPM2024}: gestão das dependências do \textit{front-end}.
@@ -174,15 +174,17 @@ A combinação dessas duas estratégias proporcionou o melhor de ambos os mundos
 \subsection[Autenticação e Autorização]{Autenticação e Autorização}
 A segurança da aplicação foi implementada utilizando uma combinação de tecnologias e estratégias, visando proteger os dados e garantir o acesso adequado aos recursos.  O Spring Security, um \textit{framework} utilizado no ecossistema Java, foi o pilar central da autenticação e autorização \cite{SpringSecurity2024}.
 
-Para a autenticação, foi adotado o padrão JWT.  Após a autenticação bem-sucedida do usuário (verificação de credenciais), o servidor gera um \textit{token} JWT, que é então enviado ao cliente. Este \textit{token} contém informações sobre o usuário autenticado e suas permissões.
+Para a autenticação, foi adotado o padrão JWT.  Após a autenticação bem-sucedida do usuário (verificação de credenciais), o servidor gera um \textit{token} JWT, que é então enviado ao cliente. Esse \textit{token} identifica o usuário pelo \textit{e-mail} e tem prazo de validade; as permissões não fazem parte dele.
 
-Os \textit{tokens} JWT foram armazenados em \textit{cookies} HTTP no cliente. Essa abordagem permite que o navegador gerencie automaticamente o envio do \textit{token} em cada requisição subsequente ao servidor, simplificando a implementação e melhorando a segurança em relação ao armazenamento em \textit{localStorage}, que é mais vulnerável a ataques de \textit{Cross-Site Scripting} (XSS) \cite{Bulgakova2020}.
+Os \textit{tokens} JWT são armazenados em \textit{cookies} HTTP, que o navegador envia automaticamente a cada requisição. A alternativa de guardá-los no \textit{localStorage} foi descartada porque os dados desse armazenamento são sempre acessíveis ao código JavaScript da página, de modo que um único ataque de \textit{Cross-Site Scripting} (XSS) pode capturá-los; por isso, a \textit{Open Worldwide Application Security Project} (OWASP) recomenda não guardar nele identificadores de sessão \cite{OWASPHTML5}. Os \textit{cookies} do protótipo são criados com três atributos: \textit{HttpOnly}, que impede a sua leitura por \textit{scripts}; \textit{Secure}, ativado no ambiente publicado, que restringe o seu envio a conexões criptografadas; e \textit{SameSite}, com o valor \textit{Lax}, que impede o seu envio em requisições originadas em outros sites, exceto na navegação de nível superior com métodos HTTP seguros, como o GET \cite{OWASPSession}.
 
-No \textit{back-end}, o Spring Security intercepta todas as requisições, validando a autenticidade do \textit{token} JWT presente no \textit{cookie}.  Caso o \textit{token} seja válido, o Spring Security extrai as informações do usuário e suas permissões, permitindo o acesso aos recursos autorizados.
+O envio automático dos \textit{cookies} é também o que torna possível a falsificação de requisição entre sites (\textit{Cross-Site Request Forgery}, CSRF), na qual o navegador de um usuário autenticado é induzido a executar uma ação indesejada em um site confiável \cite{OWASPCSRF}. O protótipo não utiliza \textit{tokens} contra CSRF: a sua proteção se apoia no atributo \textit{SameSite} e em não expor, pelo método GET, operações que alteram dados. Segundo a OWASP, o \textit{SameSite} é uma defesa complementar, que na maioria das implantações não substitui uma proteção própria contra CSRF \cite{OWASPCSRF}. O uso de \textit{tokens} contra CSRF seria, portanto, necessário antes de uma adoção em produção.
 
-No \textit{front-end}, Angular \textit{Guards} atuam para proteger rotas e componentes, impedindo o acesso não autorizado a determinadas áreas da aplicação, de acordo com \citeonline{Oliveira2024}.  Por exemplo, apenas usuários com uma determinada permissão podem acessar a página de gerenciamento de usuários.
+No \textit{back-end}, o Spring Security intercepta as requisições e valida o \textit{token} JWT presente no \textit{cookie}. Caso ele seja válido, o usuário e o seu perfil são consultados no banco de dados, e o acesso é concedido de acordo com as suas permissões.
 
-Essa abordagem em camadas, combinando Spring Security, JWT, \textit{Cookies} e Angular \textit{Guards}, oferece uma solução de segurança, protegendo a aplicação contra acesso não autorizado e garantindo a integridade dos dados.
+No \textit{front-end}, um \textit{guard} de rota do Angular verifica se há um usuário autenticado antes de abrir o editor e, caso não haja, redireciona para a tela de \textit{login}. A documentação do Angular adverte que os \textit{guards} executados no cliente não devem ser a única forma de controle de acesso \cite{AngularGuards2026}; no protótipo, as permissões são verificadas no servidor.
+
+Nessa abordagem em camadas, o Spring Security e o JWT controlam o acesso no servidor, os \textit{cookies} transportam os \textit{tokens} e o \textit{guard} do Angular orienta a navegação no cliente.
 
 \subsection[Estratégia de Concorrência]{Estratégia de Concorrência}
 A colaboração em tempo real exige uma estratégia para as alterações simultâneas: sem ela, duas alterações feitas ao mesmo tempo podem entrar em conflito, e uma delas pode se perder. O protótipo combina dois mecanismos.
