@@ -131,12 +131,12 @@ Com a arquitetura macro definida, foram adotados padrões específicos para a or
 % https://sabrinabm94.medium.com/usando-o-mvc-no-angular-13081366019a
 % https://www.amazon.com.br/Iniciando-com-JavaScript-fundamentos-Aprendendo/dp/B0D25257DD
 %
-A escolha do padrão de arquitetura \textit{Model-View-Controller} (MVC) foi uma decisão estratégica para a organização do código-fonte, sendo aplicada tanto no \textit{back-end} quanto no \textit{front-end} da aplicação. Este padrão promove a separação de responsabilidades, dividindo a aplicação em três componentes interconectados, o que foi útil para gerenciar a complexidade do sistema.
+A escolha do padrão de arquitetura \textit{Model-View-Controller} (MVC) foi uma decisão estratégica para a organização do código-fonte, sendo aplicada tanto no \textit{back-end} quanto no \textit{front-end} da aplicação. Segundo \citeonline{Aniche2018}, o padrão é amplamente adotado no desenvolvimento \textit{web} e está na base de \textit{frameworks} como o Spring MVC, usado no protótipo. Ele separa as responsabilidades da aplicação em três camadas:
 
 \begin{itemize}
-    \item \textit{Model}: Camada de manipulação dos dados.
-    \item \textit{View}: Camada de interação do usuário.
-    \item \textit{Controller}: Camada de controle, responsável por ligar o \textit{model} e a \textit{view}, fazendo com que os \textit{models} possam ser repassados para as \textit{views} e vice-versa.
+    \item \textit{Model}: representa o modelo de negócio. Nela são comuns as entidades, que representam objetos do domínio; os repositórios, que encapsulam a persistência; e os serviços, que oferecem operações sem estado próprio \cite{Aniche2018}. No protótipo, essas três estruturas tratam dos usuários, dos projetos, das equipes e dos diagramas.
+    \item \textit{View}: apresenta os dados ao usuário.
+    \item \textit{Controller}: conduz o fluxo entre as outras duas camadas \cite{Aniche2018}, a partir das requisições recebidas.
 \end{itemize}
 
 A adoção do padrão MVC em ambas as camadas do sistema não foi uma mera formalidade, mas uma escolha deliberada para obter vantagens concretas no processo de desenvolvimento. Essa abordagem está alinhada com as melhores práticas da Engenharia de \textit{Software}, que destacam o MVC como um padrão que promove a coesão e o baixo acoplamento entre as partes de um sistema. Conforme aponta a literatura, a separação de interesses facilita o desenvolvimento paralelo, a reutilização de componentes e, crucialmente, a testabilidade e a manutenção do \textit{software} \cite{EngenhariaSoftware2021}.
