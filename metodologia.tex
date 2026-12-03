@@ -96,7 +96,7 @@ Optou-se pela arquitetura macro do tipo cliente-servidor, padrão para aplicaç�
 
 \subsubsection[Protocolo de Comunicação em Tempo Real]{Protocolo de Comunicação em Tempo Real}
 
-Para a colaboração em tempo real, o protocolo WebSocket foi escolhido para a comunicação contínua entre cliente e servidor. Com o HTTP, cada cliente precisaria consultar o servidor periodicamente para saber se houve alterações, com os problemas descritos na Seção~\ref{sec:comunicacao-tempo-real}. Com o WebSocket, a conexão aberta pelo cliente permanece disponível nos dois sentidos, e o servidor envia o novo estado do diagrama aos colaboradores conectados assim que o grava, sem esperar por uma consulta.
+Para a colaboração em tempo real, o protocolo WebSocket foi escolhido para a comunicação contínua entre cliente e servidor. Com o HTTP, cada cliente precisaria consultar o servidor periodicamente para saber se houve alterações, com os problemas descritos na Seção~\ref{sec:comunicacao-tempo-real}. Com o WebSocket, a conexão aberta pelo cliente permanece disponível nos dois sentidos, e o servidor envia o novo estado do diagrama aos colaboradores conectados assim que o grava, sem esperar por uma consulta. Segundo \citeonline{Souza2023}, com até 10 clientes conectados, escala avaliada neste trabalho, a escolha da tecnologia de comunicação é pouco significativa, de modo que as consultas periódicas também poderiam atender ao protótipo nessa escala. O WebSocket foi adotado por entregar cada alteração sem depender do intervalo entre as consultas e por ter mantido o desempenho, no mesmo estudo, com mais clientes conectados.
 
 \subsection[Modelagem das Bases de Dados]{Modelagem das Bases de Dados}
 \label{subsec:modelagem-bases}
