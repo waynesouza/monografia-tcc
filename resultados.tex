@@ -388,7 +388,7 @@ O editor de diagramas constitui o componente central do protótipo. Construído 
 
 \subsection{Colaboração em Tempo Real}
 
-A funcionalidade de colaboração permite que múltiplos usuários de uma mesma equipe trabalhem simultaneamente no mesmo diagrama. Ao abrir um projeto, o cliente estabelece uma conexão persistente com o servidor, autenticada pelo \textit{token} JWT, e passa a receber as alterações dos demais membros. O servidor só aceita a conexão de usuários autenticados e só entrega as alterações de um projeto aos seus membros. As ações pontuais de cada usuário são enviadas imediatamente e os reposicionamentos, 1,5 segundo depois do último movimento, contendo apenas os elementos alterados, e o servidor os combina com os dos demais antes de distribuí-los, conforme a estratégia descrita na Metodologia. Quando um usuário abre uma tabela para edição, os demais colaboradores são notificados do bloqueio e ficam impedidos de editá-la até que ele encerre a edição, que a sua conexão termine ou que a trava fique 5 minutos sem renovação.
+A funcionalidade de colaboração permite que múltiplos usuários de uma mesma equipe trabalhem simultaneamente no mesmo diagrama. Ao abrir um projeto, o cliente estabelece uma conexão persistente com o servidor, autenticada pelo \textit{token} JWT, e passa a receber as alterações dos demais membros. O servidor só aceita a conexão de usuários autenticados e só entrega as alterações de um projeto aos seus membros. O envio e a combinação das alterações e as travas de edição seguem a estratégia descrita na Subseção~\ref{subsec:estrategia-concorrencia}, e a Figura~\ref{fig:elemento-bloqueado} mostra como a interface indica uma tabela em edição por outro colaborador.
 
 \subsection{Importação e Exportação de Diagramas}
 \label{subsec:importacao-exportacao}
@@ -858,7 +858,7 @@ Quando um usuário acessa um projeto com o papel de \textit{Viewer}, o editor é
     \label{fig:perfil-viewer}
 \end{figure}
 
-O mecanismo de bloqueio de entidades garante a consistência do diagrama durante sessões colaborativas simultâneas. Quando um colaborador inicia a edição de uma entidade, ela é bloqueada para os demais usuários conectados ao projeto. A Figura~\ref{fig:elemento-bloqueado} ilustra esse comportamento. Nela, a entidade \textit{customers} exibe uma borda tracejada indicando que está sendo editada por outro usuário, e uma notificação é exibida no topo da tela identificando o colaborador responsável pela edição.
+Quando um colaborador inicia a edição de uma entidade, ela é bloqueada para os demais usuários conectados ao projeto, e a Figura~\ref{fig:elemento-bloqueado} mostra como a interface indica esse bloqueio. Nela, a entidade \textit{customers} exibe uma borda tracejada indicando que está sendo editada por outro usuário, e uma notificação é exibida no topo da tela identificando o colaborador responsável pela edição.
 
 \begin{figure}[H]
     \centering
