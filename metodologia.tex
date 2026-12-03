@@ -215,7 +215,7 @@ A validação do protótipo foi organizada em três níveis de teste, de escopo 
 Os testes unitários verificam cada unidade de código de forma isolada, com as dependências externas a ela, como os bancos de dados e a comunicação em tempo real, substituídas por versões simuladas. Os casos desse nível não foram derivados dos casos de uso. Eles foram escritos unidade a unidade, com o objetivo de exercitar todos os caminhos de execução de cada uma, e por isso a cobertura de código foi adotada como critério de completude, e o repositório rejeita qualquer atualização que reduza a cobertura abaixo de 100\%. No \textit{front-end}, o serviço de renderização dos diagramas e o componente que abre a conexão com o servidor, que dependem diretamente do GoJS e do SockJS, não fazem parte da medição. Esse critério indica que todo o código medido foi executado, mas não que os testes sejam eficazes em detectar defeitos \cite{Inozemtseva2014}; por isso, a eficácia deles foi avaliada à parte, pelo teste de mutação.
 
 \subsubsection{Testes de Integração}
-Por substituírem as dependências de cada unidade, os testes unitários não verificam se as partes do sistema funcionam em conjunto. Para o canal de comunicação em tempo real, núcleo da colaboração, foram escritos testes de integração que executam a aplicação completa. Neles, um cliente real se conecta ao servidor pelo protocolo WebSocket, apresentando o \textit{token} JWT da mesma forma que o navegador, e as permissões de cada usuário são lidas de um banco de dados relacional mantido em memória. Somente o banco de dados dos diagramas é substituído por uma versão simulada. Foram definidos cinco casos, que verificam as seguintes regras:
+Por substituírem as dependências de cada unidade, os testes unitários não verificam se as partes do sistema funcionam em conjunto. Para o canal de comunicação em tempo real, núcleo da colaboração, foram escritos testes de integração que executam a aplicação completa. Neles, um cliente real se conecta ao servidor pelo protocolo WebSocket, apresentando o \textit{token} JWT da mesma forma que o navegador, e as permissões de cada usuário são lidas de um banco de dados relacional mantido em memória. Somente o banco de dados dos diagramas é substituído por uma versão simulada. Foram definidos nove casos, que verificam as seguintes regras:
 
 \begin{itemize}
     \item Uma alteração feita por um \textit{Editor} chega aos demais membros do projeto.
@@ -223,6 +223,10 @@ Por substituírem as dependências de cada unidade, os testes unitários não ve
     \item Uma conexão sem \textit{token} válido é recusada.
     \item Um usuário de fora do projeto não recebe as alterações feitas nele.
     \item Alterações simultâneas de dois usuários em tabelas diferentes são ambas preservadas.
+    \item Uma importação de \textit{script} SQL chega aos colaboradores, e as alterações que eles calcularam sobre o diagrama anterior são descartadas.
+    \item Uma alteração atrasada não recria uma tabela já excluída.
+    \item A expiração de uma trava é comunicada aos membros do projeto.
+    \item A alteração de uma tabela travada por outro usuário é rejeitada, e o remetente é avisado.
 \end{itemize}
 
 \subsubsection{Testes de Sistema}
@@ -246,11 +250,19 @@ Os testes de sistema verificam o protótipo da forma como os usuários o utiliza
     \hline
     CT-04 & Visualizar Diagrama & Projeto com uma tabela, aberto pelo \textit{Owner} e pelo \textit{Viewer} & O \textit{Viewer} procura a opção de adicionar tabela e tenta abrir a tabela para edição & A opção não é exibida, a edição é recusada e o diagrama do \textit{Owner} não se altera \\
     \hline
-    CT-05 & Editar Diagrama\newline Editar Tabela & Projeto com duas tabelas, aberto pelo \textit{Owner} e pelo \textit{Editor} & Cada um renomeia uma tabela diferente, e os dois salvam dentro do mesmo intervalo de 1,5 segundo & Ao reabrir o projeto, os dois usuários veem os dois novos nomes \\
+    CT-05 & Editar Diagrama\newline Editar Tabela & Projeto com duas tabelas, aberto pelo \textit{Owner} e pelo \textit{Editor} & Cada um renomeia uma tabela diferente, e os dois salvam ao mesmo tempo, antes de receber a alteração do outro & Ao reabrir o projeto, os dois usuários veem os dois novos nomes \\
     \hline
     CT-06 & Visualizar Diagrama\newline Adicionar Tabela & Projeto vazio, aberto pelo \textit{Owner} & O \textit{Owner} adiciona duas tabelas e recarrega a página & As duas tabelas continuam no diagrama \\
     \hline
     CT-07 & Editar Tabela & Projeto com uma tabela, aberto pelo \textit{Owner} e pelo \textit{Editor} & O \textit{Editor} abre a tabela para edição e fecha o navegador sem encerrar a edição & O \textit{Owner} consegue abrir a tabela para edição \\
+    \hline
+    CT-08 & Editar Tabela\newline Remover Tabela & Projeto com duas tabelas, aberto pelo \textit{Owner} e pelo \textit{Editor} & O \textit{Editor} abre uma das tabelas para edição; o \textit{Owner} tenta excluí-la e, em seguida, exclui a outra; o \textit{Editor} renomeia a tabela que está editando & A primeira exclusão é recusada, com aviso ao \textit{Owner}, e a segunda é aceita; o novo nome aparece para o \textit{Owner}, e o \textit{Editor} não recebe nenhum aviso \\
+    \hline
+    CT-09 & Mover Elemento no Diagrama\newline Remover Tabela & Projeto com duas tabelas, aberto pelo \textit{Owner} e pelo \textit{Editor} & O \textit{Owner} move uma tabela e, antes que a nova posição seja enviada, o \textit{Editor} a exclui & A tabela continua excluída para os dois usuários, inclusive depois que o projeto é reaberto \\
+    \hline
+    CT-10 & Editar Diagrama\newline Adicionar Tabela & Projeto vazio, aberto pelo \textit{Owner} e pelo \textit{Editor} & O \textit{Owner} adiciona uma tabela & A tabela aparece para o \textit{Editor} em menos de 1 segundo \\
+    \hline
+    CT-11 & Editar Tabela\newline Adicionar Atributo & Projeto com uma tabela, aberto pelo \textit{Owner} & O \textit{Owner} acrescenta à tabela uma coluna \texttt{NOT NULL} e outra que aceita nulos, salva e recarrega a página & Ao reabrir a tabela, a chave primária e a primeira coluna nova estão marcadas como \texttt{NOT NULL}, e a segunda não \\
     \hline
     \end{tabular}%
 }
@@ -259,7 +271,7 @@ Os testes de sistema verificam o protótipo da forma como os usuários o utiliza
 \end{center}
 \end{table}
 
-O roteiro foi executado três vezes consecutivas em cada um dos ambientes descritos na Subseção~\ref{subsec:medicao-desempenho}, o local e o publicado, para descartar resultados que dependessem do tempo de execução. No caso CT-07, como o servidor só libera a tabela quando percebe que a conexão do \textit{Editor} terminou, o \textit{Owner} repete a tentativa de abri-la a cada segundo, por até 60 segundos, e o tempo até a liberação é registrado.
+O roteiro foi executado três vezes consecutivas em cada um dos ambientes descritos na Subseção~\ref{subsec:medicao-desempenho}, o local e o publicado, para descartar resultados que dependessem do tempo de execução. Ao fim de cada caso, todas as sessões do navegador são fechadas, e o roteiro aguarda que o servidor perceba o encerramento das conexões, por 1 segundo no ambiente local e por 35 segundos no publicado. Essa espera impede que um caso interfira no seguinte, pois o servidor libera as travas de um usuário quando uma das suas conexões termina (Seção~\ref{sec:limitacoes}), e uma sessão deixada aberta por um caso poderia liberar a trava obtida pelo mesmo usuário no caso seguinte. O intervalo do ambiente publicado foi definido a partir de quatro medições preliminares nesse ambiente, nas quais a trava de uma sessão encerrada foi liberada entre 30,1 e 30,7 segundos depois. No caso CT-07, como o servidor só libera a tabela quando percebe que a conexão do \textit{Editor} terminou, o \textit{Owner} repete a tentativa de abri-la a cada segundo, por até 60 segundos, e o tempo até a liberação é registrado.
 
 \subsubsection{Teste de Mutação}
 O teste de mutação, descrito na Subseção~\ref{subsec:conceitos-testes}, foi aplicado aos testes unitários. Foram usados o PIT no \textit{back-end} e o Stryker no \textit{front-end}, com os operadores de mutação padrão de cada ferramenta, sobre os mesmos arquivos considerados na medição de cobertura. No \textit{back-end}, os testes de integração não participaram da análise porque abrem conexões reais e aguardam intervalos de tempo, o que tornaria a execução de cada mutante muito mais longa.
@@ -272,7 +284,7 @@ A primeira é a latência de propagação, medida no nível do protocolo. Um \te
 
 A segunda é a latência percebida pelo usuário, medida como o intervalo entre o clique no botão de adicionar tabela no navegador de um membro e o aparecimento da tabela no navegador de outro membro, medido pelo Playwright em 30 amostras. Diferentemente da primeira, essa medida inclui o tratamento do clique no navegador de origem e o desenho do diagrama no de destino. Como a adição de uma tabela é enviada imediatamente, ela não inclui o intervalo de 1,5 segundo aplicado aos reposicionamentos.
 
-Os valores obtidos foram comparados aos limites de tempo de resposta propostos por \citeonline{Nielsen1993}: até 0,1 segundo, o usuário percebe a resposta como imediata; até 1 segundo, percebe o atraso, mas o seu fluxo de raciocínio não é interrompido. As medições foram feitas em dois ambientes. No ambiente local, todos os componentes do protótipo foram executados em \textit{containers} Docker no PC descrito na Subseção~\ref{subsec:equipamentos}, sem tráfego pela rede externa. No ambiente publicado, o protótipo foi executado na plataforma Render, no plano gratuito e na região da Virgínia, nos Estados Unidos \cite{RenderFree2026,RenderRegions2026}, com as medições feitas a partir do mesmo PC, no Brasil.
+Os valores obtidos foram comparados aos limites de tempo de resposta propostos por \citeonline{Nielsen1993}: até 0,1 segundo, o usuário percebe a resposta como imediata; até 1 segundo, percebe o atraso, mas o seu fluxo de raciocínio não é interrompido. As medições foram feitas em dois ambientes. No ambiente local, todos os componentes do protótipo foram executados em \textit{containers} Docker no MacBook Pro descrito na Subseção~\ref{subsec:equipamentos}, sem tráfego pela rede externa. No ambiente publicado, o protótipo foi executado na plataforma Render, no plano gratuito e na região da Virgínia, nos Estados Unidos \cite{RenderFree2026,RenderRegions2026}, com as medições feitas a partir do mesmo computador, no Brasil.
 
 \subsection[\textit{Design} da Interface do Usuário]{\textit{Design} da Interface do Usuário}
 \label{subsec:design-interface}
