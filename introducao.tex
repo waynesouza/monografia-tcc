@@ -33,6 +33,16 @@ A longo prazo, a adoção de uma abordagem colaborativa na modelagem de diagrama
 Considerando as demandas e desafios contemporâneos do mercado, o desenvolvimento de uma ferramenta colaborativa para modelagem de um diagrama EER não é apenas uma resposta adequada, mas uma iniciativa visionária, preparando o terreno para a necessidade futura da indústria.
 	
 %
+% == PERGUNTA DE PESQUISA E HIPÓTESE ==
+%
+\section{Pergunta de Pesquisa e Hipótese}
+\label{sec:pergunta-hipotese}
+
+Diante desse cenário, este trabalho busca responder à seguinte pergunta de pesquisa: como reunir, em uma única ferramenta gratuita, a modelagem interativa de diagramas EER, a edição simultânea do mesmo diagrama por múltiplos usuários com papéis de acesso distintos e a importação e exportação de esquemas em \textit{Structured Query Language} (SQL)?
+
+Parte-se da hipótese de que é possível reunir esses recursos em uma aplicação \textit{web} com comunicação em tempo real entre cliente e servidor e controle de concorrência sobre os elementos do diagrama, superando as limitações de custo, de suporte a diagramas EER e de restrição da edição a um único usuário identificadas nas ferramentas semelhantes.
+
+%
 % == OBJETIVOS ==
 %
 \section{Objetivos}
@@ -48,5 +58,5 @@ Desenvolver um protótipo de modelador de diagramas EER colaborativo para a mode
     \item Investigar a biblioteca GoJS, compreendendo suas capacidades, limitações e possíveis aplicações no contexto do modelador de diagramas EER colaborativo proposto.
     \item Desenvolver uma interface que permita a múltiplos usuários trabalharem simultaneamente no mesmo diagrama EER, visualizando atualizações em tempo real.
     \item Desenvolver mecanismos de autenticação e autorização, garantindo que apenas usuários autorizados possam acessar e modificar os diagramas.
-    \item Desenvolver a importação e a exportação de diagramas EER por meio de \textit{scripts} \textit{Structured Query Language} (SQL), permitindo construir o diagrama a partir de um esquema de banco de dados existente e obter o esquema correspondente a um diagrama modelado.
+    \item Desenvolver a importação e a exportação de diagramas EER por meio de \textit{scripts} SQL, permitindo construir o diagrama a partir de um esquema de banco de dados existente e obter o esquema correspondente a um diagrama modelado.
 \end{enumerate}
