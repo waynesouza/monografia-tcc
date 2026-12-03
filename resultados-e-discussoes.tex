@@ -1,8 +1,8 @@
 % ----------------------------------------------------------
-\chapter{Resultados e Discussões}
+\chapter{Discussão}
 % ----------------------------------------------------------
 
-Os resultados apresentados no capítulo anterior demonstram que o protótipo de modelador de diagramas EER colaborativo entregou um sistema funcional que integra modelagem de dados, colaboração em tempo real e controle de acesso em uma única plataforma \textit{web}. Este capítulo discute esses resultados sob quatro perspectivas: a comparação com ferramentas estabelecidas no mercado, a avaliação dos testes e do desempenho do protótipo, a estratégia de concorrência e o seu efeito para os usuários e a análise das dificuldades encontradas e das limitações do protótipo.
+Os resultados apresentados no capítulo anterior demonstram que o protótipo de modelador de diagramas EER colaborativo entregou um sistema funcional que integra modelagem de dados, colaboração em tempo real e controle de acesso em uma única plataforma \textit{web}. Este capítulo discute esses resultados. Ele compara o protótipo com as ferramentas analisadas no Capítulo~\ref{chap:fundamentacao}, avalia os testes e o desempenho do protótipo e discute os efeitos da estratégia de concorrência para os usuários. Em seguida, apresenta as ameaças à validade dos resultados, as dificuldades encontradas e as lições aprendidas, as limitações do protótipo e os trabalhos futuros.
 
 % ----------------------------------------------------------
 \section{Comparação com Ferramentas Existentes}
@@ -71,7 +71,7 @@ A latência percebida pelo usuário, medida na adição de uma tabela, teve méd
 A liberação das tabelas travadas por um usuário que se desconecta (caso CT-07) apresentou a maior diferença entre os ambientes, com tempos de 0,05 a 0,13 segundo no local e de 31,2 a 31,5 segundos no publicado, em uma medição por execução do roteiro. A tabela só é liberada quando o servidor percebe que a conexão terminou. No ambiente publicado, a conexão passa pelos servidores intermediários da plataforma, e os tempos observados indicam que o servidor demora a ser informado do seu encerramento. A causa exata não foi determinada neste trabalho, pois exigiria os registros internos da plataforma. Nesse intervalo, os demais colaboradores veem a tabela como travada. Se o servidor não for informado do encerramento, a liberação das travas não renovadas há mais de 5 minutos limita o pior caso.
 
 % ----------------------------------------------------------
-\section{Discussão da Estratégia de Concorrência}
+\section{Efeitos da Estratégia de Concorrência}
 \label{sec:discussao-concorrencia}
 % ----------------------------------------------------------
 
