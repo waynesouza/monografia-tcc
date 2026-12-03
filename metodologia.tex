@@ -59,11 +59,11 @@ Nesta seção, são listados os equipamentos de \textit{hardware} e as ferrament
 \label{subsec:testes}
 
 \begin{itemize}
-    \item JUnit \cite{JUnit2023} e Mockito \cite{Mockito2025}: testes unitários da lógica de negócio no \textit{back-end}.
+    \item JUnit \cite{JUnit2023} e Mockito \cite{Mockito2025}: testes de unidade da lógica de negócio no \textit{back-end}.
     \item Spring Boot \cite{SpringBoot2024} e H2 \cite{H2Database2024}: testes de integração do \textit{back-end}, que executam a aplicação completa sobre um banco de dados relacional mantido em memória.
-    \item Jasmine \cite{Jasmine2024} e Karma \cite{Karma2024}: testes unitários dos componentes e serviços do \textit{front-end}.
+    \item Jasmine \cite{Jasmine2024} e Karma \cite{Karma2024}: testes de unidade dos componentes e serviços do \textit{front-end}.
     \item Playwright \cite{Playwright2024}: testes de sistema, executados no navegador Google Chrome com sessões simultâneas de usuários distintos.
-    \item JaCoCo \cite{JaCoCo2024}: medição da cobertura de código dos testes unitários do \textit{back-end}.
+    \item JaCoCo \cite{JaCoCo2024}: medição da cobertura de código dos testes de unidade do \textit{back-end}.
     \item PIT \cite{PIT2024} e Stryker \cite{Stryker2024}: teste de mutação do \textit{back-end} e do \textit{front-end}, respectivamente.
     \item SonarQube \cite{SonarQube2024}: análise estática de qualidade e cobertura de código do \textit{back-end}.
     \item Postman \cite{Postman2024}: testes manuais das APIs REST do \textit{back-end}.
@@ -188,7 +188,7 @@ A escolha das travas em lugar da OT ou dos CRDTs está ligada à forma de ediç�
 
 \subsection[Estratégia de Testes]{Estratégia de Testes}
 \label{subsec:estrategia-testes}
-A validação do protótipo foi organizada em três níveis de teste, de escopo crescente (Subseção~\ref{subsec:conceitos-testes}), complementados por uma avaliação da eficácia dos testes unitários e por uma medição de desempenho da colaboração em tempo real. A Tabela~\ref{tab:niveis-teste} resume o que cada nível verifica, como os seus casos foram definidos e o que é exigido para considerá-lo aprovado.
+A validação do protótipo foi organizada em três níveis de teste, de escopo crescente (Subseção~\ref{subsec:conceitos-testes}), complementados por uma avaliação da eficácia dos testes de unidade e por uma medição de desempenho da colaboração em tempo real. A Tabela~\ref{tab:niveis-teste} resume o que cada nível verifica, como os seus casos foram definidos e o que é exigido para considerá-lo aprovado.
 
 \begin{table}[H]
 \centering
@@ -199,7 +199,7 @@ A validação do protótipo foi organizada em três níveis de teste, de escopo 
     \hline
     \textbf{Nível} & \textbf{O que verifica} & \textbf{Definição dos casos} & \textbf{Critério de aprovação} \\
     \hline
-    Unitário & Cada classe do \textit{back-end} e cada componente ou serviço do \textit{front-end}, isoladamente & Escritos unidade a unidade, com a cobertura de código como critério de completude & Todos os testes aprovados e cobertura de 100\% \\
+    Unidade & Cada classe do \textit{back-end} e cada componente ou serviço do \textit{front-end}, isoladamente & Escritos unidade a unidade, com a cobertura de código como critério de completude & Todos os testes aprovados e cobertura de 100\% \\
     \hline
     Integração & O canal de comunicação em tempo real, com a aplicação completa em execução & Um caso para cada regra de acesso e de propagação do canal & Todos os casos aprovados \\
     \hline
@@ -211,11 +211,11 @@ A validação do protótipo foi organizada em três níveis de teste, de escopo 
 \end{center}
 \end{table}
 
-\subsubsection{Testes Unitários}
-Os testes unitários verificam cada unidade de código de forma isolada, com as dependências externas a ela, como os bancos de dados e a comunicação em tempo real, substituídas por versões simuladas. Os casos desse nível não foram derivados dos casos de uso. Eles foram escritos unidade a unidade, com o objetivo de exercitar todos os caminhos de execução de cada uma, e por isso a cobertura de código foi adotada como critério de completude, e o repositório rejeita qualquer atualização que reduza a cobertura abaixo de 100\%. No \textit{front-end}, o serviço de renderização dos diagramas e o componente que abre a conexão com o servidor, que dependem diretamente do GoJS e do SockJS, não fazem parte da medição. Esse critério indica que todo o código medido foi executado, mas não que os testes sejam eficazes em detectar defeitos \cite{Inozemtseva2014}; por isso, a eficácia deles foi avaliada à parte, pelo teste de mutação.
+\subsubsection{Testes de Unidade}
+Os testes de unidade verificam cada unidade de código de forma isolada, com as dependências externas a ela, como os bancos de dados e a comunicação em tempo real, substituídas por versões simuladas. Os casos desse nível não foram derivados dos casos de uso. Eles foram escritos unidade a unidade, com o objetivo de exercitar todos os caminhos de execução de cada uma, e por isso a cobertura de código foi adotada como critério de completude, e o repositório rejeita qualquer atualização que reduza a cobertura abaixo de 100\%. No \textit{front-end}, o serviço de renderização dos diagramas e o componente que abre a conexão com o servidor, que dependem diretamente do GoJS e do SockJS, não fazem parte da medição. Esse critério indica que todo o código medido foi executado, mas não que os testes sejam eficazes em detectar defeitos \cite{Inozemtseva2014}; por isso, a eficácia deles foi avaliada à parte, pelo teste de mutação.
 
 \subsubsection{Testes de Integração}
-Por substituírem as dependências de cada unidade, os testes unitários não verificam se as partes do sistema funcionam em conjunto. Para o canal de comunicação em tempo real, núcleo da colaboração, foram escritos testes de integração que executam a aplicação completa. Neles, um cliente real se conecta ao servidor pelo protocolo WebSocket, apresentando o \textit{token} JWT da mesma forma que o navegador, e as permissões de cada usuário são lidas de um banco de dados relacional mantido em memória. Somente o banco de dados dos diagramas é substituído por uma versão simulada. Foram definidos nove casos, que verificam as seguintes regras:
+Por substituírem as dependências de cada unidade, os testes de unidade não verificam se as partes do sistema funcionam em conjunto. Para o canal de comunicação em tempo real, núcleo da colaboração, foram escritos testes de integração que executam a aplicação completa. Neles, um cliente real se conecta ao servidor pelo protocolo WebSocket, apresentando o \textit{token} JWT da mesma forma que o navegador, e as permissões de cada usuário são lidas de um banco de dados relacional mantido em memória. Somente o banco de dados dos diagramas é substituído por uma versão simulada. Foram definidos nove casos, que verificam as seguintes regras:
 
 \begin{itemize}
     \item Uma alteração feita por um \textit{Editor} chega aos demais membros do projeto.
@@ -274,7 +274,7 @@ Os testes de sistema verificam o protótipo da forma como os usuários o utiliza
 O roteiro foi executado três vezes consecutivas em cada um dos ambientes descritos na Subseção~\ref{subsec:medicao-desempenho}, o local e o publicado, para descartar resultados que dependessem do tempo de execução. Ao fim de cada caso, todas as sessões do navegador são fechadas, e o roteiro aguarda que o servidor perceba o encerramento das conexões, por 1 segundo no ambiente local e por 35 segundos no publicado. Essa espera impede que um caso interfira no seguinte, pois o servidor libera as travas de um usuário quando uma das suas conexões termina (Seção~\ref{sec:limitacoes}), e uma sessão deixada aberta por um caso poderia liberar a trava obtida pelo mesmo usuário no caso seguinte. O intervalo do ambiente publicado foi definido a partir de quatro medições preliminares nesse ambiente, nas quais a trava de uma sessão encerrada foi liberada entre 30,1 e 30,7 segundos depois. No caso CT-07, como o servidor só libera a tabela quando percebe que a conexão do \textit{Editor} terminou, o \textit{Owner} repete a tentativa de abri-la a cada segundo, por até 60 segundos, e o tempo até a liberação é registrado.
 
 \subsubsection{Teste de Mutação}
-O teste de mutação, descrito na Subseção~\ref{subsec:conceitos-testes}, foi aplicado aos testes unitários. Foram usados o PIT no \textit{back-end} e o Stryker no \textit{front-end}, com os operadores de mutação padrão de cada ferramenta, sobre os mesmos arquivos considerados na medição de cobertura. No \textit{back-end}, os testes de integração não participaram da análise porque abrem conexões reais e aguardam intervalos de tempo, o que tornaria a execução de cada mutante muito mais longa.
+O teste de mutação, descrito na Subseção~\ref{subsec:conceitos-testes}, foi aplicado aos testes de unidade. Foram usados o PIT no \textit{back-end} e o Stryker no \textit{front-end}, com os operadores de mutação padrão de cada ferramenta, sobre os mesmos arquivos considerados na medição de cobertura. No \textit{back-end}, os testes de integração não participaram da análise porque abrem conexões reais e aguardam intervalos de tempo, o que tornaria a execução de cada mutante muito mais longa.
 
 \subsubsection{Medição de Desempenho}
 \label{subsec:medicao-desempenho}
