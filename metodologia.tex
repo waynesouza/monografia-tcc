@@ -51,7 +51,7 @@ Nesta seção, são listados os equipamentos de \textit{hardware} e as ferrament
     \item Spring Data MongoDB \cite{SpringDataMongoDB2024}: camada de acesso a dados do MongoDB.
     \item Angular, versão 14 \cite{Angular2026}: construção da interface do usuário como \textit{Single-Page Application} (SPA).
     \item GoJS \cite{GoJS2024}: renderização e manipulação interativa dos diagramas EER.
-    \item stompjs \cite{StompJS2023} e SockJS \cite{SockJS2026}: comunicação via WebSocket no lado do cliente.
+    \item stompjs \cite{StompJS2023} e SockJS \cite{SockJS2026}: comunicação via WebSocket no lado do cliente, com o protocolo \textit{Simple Text Oriented Messaging Protocol} (STOMP).
     \item Node Package Manager (npm) \cite{NPM2024}: gestão das dependências do \textit{front-end}.
 \end{itemize}
 
@@ -203,7 +203,7 @@ A validação do protótipo foi organizada em três níveis de teste, de escopo 
     \hline
     Integração & O canal de comunicação em tempo real, com a aplicação completa em execução & Um caso para cada regra de acesso e de propagação do canal & Todos os casos aprovados \\
     \hline
-    Sistema & O comportamento percebido pelos usuários, em navegadores reais & Roteiro derivado dos casos de uso do \hyperref[anx:caso-de-uso]{Anexo A} & Resultado observado igual ao esperado em todos os casos, em três execuções \\
+    Sistema & O comportamento percebido pelos usuários, em navegadores reais & Roteiro derivado dos casos de uso do \hyperref[apx:caso-de-uso]{Apêndice A} & Resultado observado igual ao esperado em todos os casos, em três execuções \\
     \hline
     \end{tabulary}
 \begin{center}
@@ -226,7 +226,7 @@ Por substituírem as dependências de cada unidade, os testes unitários não ve
 \end{itemize}
 
 \subsubsection{Testes de Sistema}
-Os testes de sistema verificam o protótipo da forma como os usuários o utilizam. Cada caso foi derivado de um caso de uso do \hyperref[anx:caso-de-uso]{Anexo A}. Como a colaboração é o objetivo central do trabalho, a prioridade foi dada aos casos de uso que envolvem mais de um usuário, que são a visualização e a edição do diagrama, em especial a regra de que as alterações são propagadas aos demais usuários conectados ao projeto, e a inclusão e a edição de tabelas. Em cada caso, o Google Chrome é aberto em sessões independentes, uma para cada membro do projeto, cada uma autenticada pela tela de \textit{login}; as ações são executadas em uma sessão, e o resultado é verificado nas demais. Cada caso usa um projeto próprio, e as tabelas de que ele precisa como pré-condição são criadas antes da abertura dos navegadores, pela importação de um \textit{script} SQL. Assim, cada caso depende apenas do comportamento que verifica. O roteiro, apresentado na Tabela~\ref{tab:roteiro-testes}, identifica cada caso de teste pelo prefixo CT seguido de um número e é executado automaticamente pelo Playwright.
+Os testes de sistema verificam o protótipo da forma como os usuários o utilizam. Cada caso foi derivado de um caso de uso do \hyperref[apx:caso-de-uso]{Apêndice A}. Como a colaboração é o objetivo central do trabalho, a prioridade foi dada aos casos de uso que envolvem mais de um usuário, que são a visualização e a edição do diagrama, em especial a regra de que as alterações são propagadas aos demais usuários conectados ao projeto, e a inclusão e a edição de tabelas. Em cada caso, o Google Chrome é aberto em sessões independentes, uma para cada membro do projeto, cada uma autenticada pela tela de \textit{login}; as ações são executadas em uma sessão, e o resultado é verificado nas demais. Cada caso usa um projeto próprio, e as tabelas de que ele precisa como pré-condição são criadas antes da abertura dos navegadores, pela importação de um \textit{script} SQL. Assim, cada caso depende apenas do comportamento que verifica. O roteiro, apresentado na Tabela~\ref{tab:roteiro-testes}, identifica cada caso de teste pelo prefixo CT seguido de um número e é executado automaticamente pelo Playwright.
 
 \begin{table}[H]
 \centering

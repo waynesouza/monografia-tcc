@@ -204,6 +204,11 @@ Database modelling is a fundamental step in software system development, and Ent
 \listoffigures
 \cleardoublepage
 
+%------------ Lista de quadros
+\pdfbookmark[0]{\listofquadrosname}{loq}
+\listofquadros
+\cleardoublepage
+
 %------------ Lista de tabelas
 \pdfbookmark[0]{\listtablename}{lot}
 \listoftables
@@ -218,20 +223,25 @@ Database modelling is a fundamental step in software system development, and Ent
     \item[BSON] \textit{Binary JSON}
     \item[CRDT] \textit{Conflict-free Replicated Data Type}, ou Tipo de Dados Replicado Livre de Conflito
     \item[CSRF] \textit{Cross-Site Request Forgery}, ou Falsificação de Requisição entre Sites
+    \item[CSU] Caso de Uso
+    \item[CT] Caso de Teste
     \item[DDL] \textit{Data Definition Language}, ou Linguagem de Definição de Dados
     \item[EER] \textit{Enhanced Entity-Relationship}, ou Entidade-Relacionamento Estendido
     \item[ER] \textit{Entity-Relationship}, ou Entidade-Relacionamento
     \item[FIPS] \textit{Federal Information Processing Standards}
+    \item[FK] \textit{Foreign Key}, ou Chave Estrangeira
     \item[HTML] \textit{HyperText Markup Language}, ou Linguagem de Marcação de Hipertexto
     \item[HTTP] \textit{Hypertext Transfer Protocol}
     \item[IDE] \textit{Integrated Development Environment}, ou Ambiente de Desenvolvimento Integrado
     \item[IDEF1X] \textit{Integration Definition for Information Modeling}
+    \item[JPA] \textit{Java Persistence API}
     \item[JSON] \textit{JavaScript Object Notation}
     \item[JWT] \textit{JSON Web Token}
     \item[LWW] \textit{Last-Writer-Wins}, ou Última Gravação Prevalece
     \item[MVC] \textit{Model-View-Controller}, ou Modelo, Visão e Controle
     \item[NIST] \textit{National Institute of Standards and Technology}
     \item[NoSQL] \textit{Not Only SQL}
+    \item[npm] \textit{Node Package Manager}
     \item[OT] \textit{Operational Transformation}, ou Transformação Operacional
     \item[OWASP] \textit{Open Worldwide Application Security Project}
     \item[PC] \textit{Personal Computer}, ou Computador Pessoal
@@ -241,10 +251,12 @@ Database modelling is a fundamental step in software system development, and Ent
     \item[SPA] \textit{Single-Page Application}
     \item[SQL] \textit{Structured Query Language}
     \item[SSD] \textit{Solid State Drive}
+    \item[STOMP] \textit{Simple Text Oriented Messaging Protocol}
     \item[SVG] \textit{Scalable Vector Graphics}
     \item[TCP] \textit{Transmission Control Protocol}
     \item[UML] \textit{Unified Modeling Language}, ou Linguagem de Modelagem Unificada
     \item[URL] \textit{Uniform Resource Locator}
+    \item[UUID] \textit{Universally Unique Identifier}, ou Identificador Único Universal
     \item[VCS] \textit{Version Control System}, ou Sistema de Controle de Versão
     \item[XSS] \textit{Cross-Site Scripting}
 
@@ -288,11 +300,11 @@ Database modelling is a fundamental step in software system development, and Ent
 
 %------------ Apêndices
 
-%------------ Anexos
-\begin{anexosenv}
-\partanexos
+%------------ Apêndices
+\begin{apendicesenv}
+\partapendices
 \chapter{Expansão do Caso de Uso}
-\label{anx:caso-de-uso}
+\label{apx:caso-de-uso}
 % A primeira página do PDF (CSU-01) ocupa só a metade superior da folha;
 % ela é recortada e posicionada abaixo do título para não deixar a folha
 % do título em branco. As demais páginas entram inteiras. O recorte mantém a
@@ -303,7 +315,7 @@ Database modelling is a fundamental step in software system development, and Ent
     \includegraphics[page=1, trim=0 362 0 52, clip, width=\paperwidth]{anexos/Expansão de Caso de Uso.pdf}%
 }
 \includepdf[pages=2-]{anexos/Expansão de Caso de Uso.pdf}
-\end{anexosenv}
+\end{apendicesenv}
 
 % INDICE REMISSIVO
 \phantompart

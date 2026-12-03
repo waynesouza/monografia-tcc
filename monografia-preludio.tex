@@ -37,6 +37,11 @@
 \newif\ifabntinstref
 \DeclareRobustCommand{\abntinst}[1]{\ifabntinstref\MakeUppercase{#1}\else#1\fi}
 \AfterTheBibliography{\abntinstreftrue}
+
+% Largura reservada aos números de página no sumário: com o padrão (1,55em), o número
+% de três dígitos em negrito da entrada do Apêndice A excedia a margem.
+\setpnumwidth{1.8em}
+\setrmarg{2.8em}
 \usepackage{pdfpages}			% Saida em pdf
 
 %------------ Comandos úteis
