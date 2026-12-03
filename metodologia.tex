@@ -22,7 +22,7 @@ Nesta seção, são listados os equipamentos de \textit{hardware} e as ferrament
 
 \begin{itemize}
     \item \textit{Unified Modeling Language} (UML) \cite{OMG2017}: elaboração dos diagramas de caso de uso do sistema.
-    \item Excalidraw, com a biblioteca \textit{Shapes for UML and ER Diagrams}: criação dos diagramas de arquitetura e dos modelos de dados.
+    \item Excalidraw \cite{Excalidraw2026}, com a biblioteca \textit{Shapes for UML \& ER Diagrams} \cite{BjoernKW2021}: criação dos diagramas de arquitetura e dos modelos de dados.
 \end{itemize}
 
 \subsection[Persistência de dados]{Persistência de dados}
@@ -30,7 +30,7 @@ Nesta seção, são listados os equipamentos de \textit{hardware} e as ferrament
 \begin{itemize}
     \item PostgreSQL \cite{PostgreSQL2024}: persistência dos dados relacionais (usuários, projetos e permissões de acesso).
     \item MongoDB \cite{MongoDB2021}: persistência da estrutura dos diagramas EER.
-    \item DBeaver: administração, consulta e manipulação dos dados no PostgreSQL e no MongoDB.
+    \item DBeaver \cite{DBeaver2026}: administração, consulta e manipulação dos dados no PostgreSQL e no MongoDB, na fase inicial do projeto.
 \end{itemize}
 
 \subsection[Implementação]{Implementação}
@@ -51,7 +51,7 @@ Nesta seção, são listados os equipamentos de \textit{hardware} e as ferrament
     \item Spring Data MongoDB \cite{SpringDataMongoDB2024}: camada de acesso a dados do MongoDB.
     \item Angular, versão 14 \cite{Angular2026}: construção da interface do usuário como \textit{Single-Page Application} (SPA).
     \item GoJS \cite{GoJS2024}: renderização e manipulação interativa dos diagramas EER.
-    \item stompjs e SockJS \cite{StompJS2023}: comunicação via WebSocket no lado do cliente.
+    \item stompjs \cite{StompJS2023} e SockJS \cite{SockJS2026}: comunicação via WebSocket no lado do cliente.
     \item Node Package Manager (npm) \cite{NPM2024}: gestão das dependências do \textit{front-end}.
 \end{itemize}
 
@@ -272,13 +272,13 @@ A primeira é a latência de propagação, medida no nível do protocolo. Um \te
 
 A segunda é a latência percebida pelo usuário, medida como o intervalo entre o clique no botão de adicionar tabela no navegador de um membro e o aparecimento da tabela no navegador de outro membro, medido pelo Playwright em 30 amostras. Diferentemente da primeira, essa medida inclui o tratamento do clique no navegador de origem e o desenho do diagrama no de destino. Como a adição de uma tabela é enviada imediatamente, ela não inclui o intervalo de 1,5 segundo aplicado aos reposicionamentos.
 
-Os valores obtidos foram comparados aos limites de tempo de resposta propostos por \citeonline{Nielsen1993}: até 0,1 segundo, o usuário percebe a resposta como imediata; até 1 segundo, percebe o atraso, mas o seu fluxo de raciocínio não é interrompido. As medições foram feitas em dois ambientes. No ambiente local, todos os componentes do protótipo foram executados em \textit{containers} Docker no PC descrito na Subseção~\ref{subsec:equipamentos}, sem tráfego pela rede externa. No ambiente publicado, o protótipo foi executado na plataforma Render, no plano gratuito e na região da Virgínia, nos Estados Unidos, com as medições feitas a partir do mesmo PC, no Brasil.
+Os valores obtidos foram comparados aos limites de tempo de resposta propostos por \citeonline{Nielsen1993}: até 0,1 segundo, o usuário percebe a resposta como imediata; até 1 segundo, percebe o atraso, mas o seu fluxo de raciocínio não é interrompido. As medições foram feitas em dois ambientes. No ambiente local, todos os componentes do protótipo foram executados em \textit{containers} Docker no PC descrito na Subseção~\ref{subsec:equipamentos}, sem tráfego pela rede externa. No ambiente publicado, o protótipo foi executado na plataforma Render, no plano gratuito e na região da Virgínia, nos Estados Unidos \cite{RenderFree2026,RenderRegions2026}, com as medições feitas a partir do mesmo PC, no Brasil.
 
 \subsection[\textit{Design} da Interface do Usuário]{\textit{Design} da Interface do Usuário}
 \label{subsec:design-interface}
 O \textit{design} da interface da aplicação foi elaborado para garantir uma experiência de usuário intuitiva e eficaz, combinando a familiaridade de ferramentas de modelagem de dados estabelecidas com a usabilidade e a estética de aplicações \textit{web} modernas.
 
-A inspiração inicial para a estrutura geral da interface foi o MySQL Workbench. Esta escolha visou facilitar a transição para usuários já familiarizados com este ambiente de modelagem de dados. No entanto, a interface foi adaptada e enriquecida com padrões de \textit{design} modernos comumente encontrados em aplicações \textit{web}, tais como:
+A inspiração inicial para a estrutura geral da interface foi o MySQL Workbench \cite{OracleWorkbenchEER2026}. Esta escolha visou facilitar a transição para usuários já familiarizados com este ambiente de modelagem de dados. No entanto, a interface foi adaptada e enriquecida com padrões de \textit{design} modernos comumente encontrados em aplicações \textit{web}, tais como:
 
 \begin{itemize}
     \item Menu Lateral: Um menu lateral fixo oferece acesso rápido e fácil a todas as funcionalidades principais da aplicação.
