@@ -391,8 +391,68 @@ O editor de diagramas constitui o componente central do protótipo. Construído 
 A funcionalidade de colaboração permite que múltiplos usuários de uma mesma equipe trabalhem simultaneamente no mesmo diagrama. Ao abrir um projeto, o cliente estabelece uma conexão persistente com o servidor, autenticada pelo \textit{token} JWT, e passa a receber as alterações dos demais membros. O servidor só aceita a conexão de usuários autenticados e só entrega as alterações de um projeto aos seus membros. As ações pontuais de cada usuário são enviadas imediatamente e os reposicionamentos, 1,5 segundo depois do último movimento, contendo apenas os elementos alterados, e o servidor os combina com os dos demais antes de distribuí-los, conforme a estratégia descrita na Metodologia. Quando um usuário abre uma tabela para edição, os demais colaboradores são notificados do bloqueio e ficam impedidos de editá-la até que ele encerre a edição, que a sua conexão termine ou que a trava fique 5 minutos sem renovação.
 
 \subsection{Importação e Exportação de Diagramas}
+\label{subsec:importacao-exportacao}
 
-O protótipo suporta a interoperabilidade com outros ambientes por meio de operações SQL no dialeto MySQL. A exportação converte o modelo do diagrama em instruções SQL de criação de tabelas, enquanto a importação analisa um \textit{script} SQL fornecido pelo usuário para reconstruir o diagrama correspondente no \textit{canvas}. Ambas as operações são processadas pelo \textit{back-end} e o resultado é retornado ao usuário pela interface da aplicação.
+O protótipo suporta a interoperabilidade com outros ambientes por meio de operações SQL no dialeto MySQL. A exportação converte o modelo do diagrama em instruções SQL de criação de tabelas, enquanto a importação analisa um \textit{script} SQL fornecido pelo usuário para reconstruir o diagrama correspondente no \textit{canvas}. Ambas as operações são processadas pelo \textit{back-end}, em uma classe de leitura e uma de escrita, e o \textit{script} não é executado em um banco de dados.
+
+\subsubsection{Leitura do \textit{Script}}
+
+A importação é feita em quatro etapas:
+
+\begin{enumerate}
+    \item Separação das instruções: o \textit{script} é percorrido uma vez, e as suas instruções são separadas pelos pontos e vírgulas que estão fora de aspas e de comentários. Os comentários são descartados.
+    \item Seleção das instruções: expressões regulares reconhecem as instruções \texttt{CREATE TABLE} e \texttt{ALTER TABLE} e extraem o nome da tabela. As demais, como \texttt{INSERT} e \texttt{CREATE INDEX}, são ignoradas.
+    \item Análise sintática: as definições de colunas e as restrições são analisadas pelo JSqlParser, biblioteca de código aberto construída com o gerador de analisadores JavaCC, que converte uma instrução SQL em uma árvore de objetos Java \cite{JSqlParser}.
+    \item Conversão: os objetos obtidos são convertidos em tabelas e relacionamentos do diagrama. As chaves estrangeiras só são resolvidas depois que todo o \textit{script} é lido, de modo que podem se referir a tabelas declaradas depois delas.
+\end{enumerate}
+
+A primeira versão da importação usava apenas expressões regulares. Ela lia como colunas as restrições declaradas no corpo da tabela, como \texttt{KEY} e \texttt{UNIQUE}, e não aceitava os formatos gerados por ferramentas como o \texttt{mysqldump}, com nomes entre crases e opções após o fechamento da tabela. Por isso, a análise sintática passou a ser feita por uma biblioteca, em lugar de uma gramática própria, que teria de ser escrita e mantida para o dialeto MySQL.
+
+O JSqlParser, no entanto, rejeita a tabela inteira quando encontra uma construção que não reconhece. Duas decisões contornam esse comportamento. A primeira é um tratamento anterior à análise: as restrições \texttt{CHECK} e os índices espaciais, que o diagrama não representa, são removidos, e as formas \texttt{UNIQUE INDEX} e \texttt{FOREIGN KEY} nomeada são reescritas em formas equivalentes que a biblioteca aceita. A segunda é a análise por partes: se a tabela ainda for rejeitada, cada elemento dela é analisado em separado, acompanhado de uma coluna auxiliar que é descartada em seguida, e apenas os elementos que não podem ser lidos são perdidos.
+
+O que não pode ser representado é, em geral, informado em uma lista de avisos, exibida ao usuário depois da importação. Se nenhuma tabela puder ser lida, a importação é recusada e o diagrama não é alterado. Caso contrário, o conteúdo do \textit{script} substitui o diagrama inteiro, e as travas existentes são liberadas.
+
+\subsubsection{Escrita do \textit{Script}}
+
+A exportação percorre o modelo do diagrama e escreve, primeiro, uma instrução \texttt{CREATE TABLE} para cada tabela e, depois, uma instrução \texttt{ALTER TABLE} para cada chave estrangeira. Com as chaves separadas da criação das tabelas, a ordem em que estas são escritas é indiferente, inclusive quando uma se refere à outra. As demais decisões buscam um \textit{script} que o MySQL aceite sem alterações: os nomes são escritos entre crases, para que palavras reservadas, como \textit{order} e \textit{key}, possam ser usadas; os valores padrão são escritos de acordo com o tipo da coluna, com aspas nos textos e parênteses nas funções, exceto o \texttt{CURRENT\_TIMESTAMP} em colunas de data e hora; e as restrições recebem nomes formados pela tabela e pela coluna, sem repetição e limitados a 64 caracteres. Um relacionamento que não pode ser convertido em chave estrangeira, por exemplo porque a tabela referida não tem chave primária, é escrito como um comentário SQL.
+
+\subsubsection{Gramática Suportada}
+
+A Tabela~\ref{tab:gramatica-sql} apresenta o tratamento de cada elemento da linguagem nas duas operações. Os índices, as restrições \texttt{CHECK}, as ações referenciais (\texttt{ON DELETE} e \texttt{ON UPDATE}) e o tamanho dos tipos não fazem parte do modelo do diagrama. Eles são perdidos na importação sem que um aviso seja exibido, de modo que um esquema importado e exportado em seguida não é, necessariamente, igual ao original.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\caption{Tratamento dos elementos SQL na importação e na exportação}
+\label{tab:gramatica-sql}
+\small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{6.2cm}|>{\raggedright\arraybackslash}p{4.2cm}|}
+    \hline
+    \textbf{Elemento} & \textbf{Importação} & \textbf{Exportação} \\
+    \hline
+    Tipos de dados & Convertidos em tipos do editor, sem tamanho nem precisão. \texttt{FLOAT} e \texttt{DOUBLE} são lidos como \texttt{DECIMAL}, e os tipos sem correspondente, como \texttt{ENUM}, como \texttt{VARCHAR}, ambos com aviso & Tipo MySQL correspondente; \texttt{VARCHAR} sempre com 255 caracteres e \texttt{CHAR}, com 1 \\
+    \hline
+    \texttt{NOT NULL}, \texttt{UNIQUE}, \texttt{AUTO\_INCREMENT} e \texttt{DEFAULT} em uma coluna & Representados & Escritos na coluna \\
+    \hline
+    Chave primária de uma coluna & Representada & \texttt{PRIMARY KEY} \\
+    \hline
+    Chave primária composta & Todas as colunas são marcadas como chave, com aviso de que o editor só admite chaves de uma coluna & \texttt{PRIMARY KEY} com todas as colunas \\
+    \hline
+    Chave estrangeira de uma coluna & Relacionamento um-para-um, se a coluna for única ou a única da chave primária, ou um-para-muitos, nos demais casos & \texttt{ALTER TABLE ADD CONSTRAINT} \\
+    \hline
+    Chave estrangeira composta e \texttt{UNIQUE} de várias colunas & Não representadas, com aviso & --- \\
+    \hline
+    Índices (\texttt{KEY}, \texttt{INDEX}, \texttt{FULLTEXT} e \texttt{SPATIAL}) e \texttt{CHECK} & Ignorados, sem aviso & --- \\
+    \hline
+    \texttt{ON DELETE} e \texttt{ON UPDATE} & Ignorados, sem aviso & --- \\
+    \hline
+    \texttt{ALTER TABLE} & Lidas as operações \texttt{ADD} e \texttt{MODIFY}; as demais são ignoradas, com aviso & Apenas para as chaves estrangeiras \\
+    \hline
+    \end{tabular}
+\begin{center}
+    {\small Fonte: Elaborado pelo autor}
+\end{center}
+\end{table}
 
 \section{Testes e Validação do Protótipo}
 \label{sec:testes-validacao}
@@ -865,32 +925,32 @@ A exportação segue o caminho inverso. Ao acionar o botão de exportação, o d
 O Quadro~\ref{lst:ddl-exportado} apresenta o \textit{script} gerado pela exportação do diagrama da Figura~\ref{fig:diagrama-importado}. As tabelas são criadas com suas chaves primárias e, em seguida, os relacionamentos são declarados como restrições de chave estrangeira por meio de instruções \texttt{ALTER TABLE}.
 
 \begin{quadro}[H]
-    \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt]
-CREATE TABLE customers (
-    id INT AUTO_INCREMENT,
-    name VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    PRIMARY KEY (id)
+    \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt, breakatwhitespace=true]
+CREATE TABLE `customers` (
+    `id` INT AUTO_INCREMENT,
+    `name` VARCHAR(255) NOT NULL,
+    `email` VARCHAR(255) NOT NULL UNIQUE,
+    PRIMARY KEY (`id`)
 );
 
-CREATE TABLE orders (
-    id INT AUTO_INCREMENT,
-    customer_id INT NOT NULL,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (id)
+CREATE TABLE `orders` (
+    `id` INT AUTO_INCREMENT,
+    `customer_id` INT NOT NULL,
+    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`)
 );
 
-CREATE TABLE order_items (
-    id INT AUTO_INCREMENT,
-    order_id INT NOT NULL,
-    product_name VARCHAR(255) NOT NULL,
-    quantity INT NOT NULL,
-    PRIMARY KEY (id)
+CREATE TABLE `order_items` (
+    `id` INT AUTO_INCREMENT,
+    `order_id` INT NOT NULL,
+    `product_name` VARCHAR(255) NOT NULL,
+    `quantity` INT NOT NULL,
+    PRIMARY KEY (`id`)
 );
 
-ALTER TABLE orders ADD CONSTRAINT fk_orders_customers FOREIGN KEY (customer_id) REFERENCES customers(id);
+ALTER TABLE `orders` ADD CONSTRAINT `fk_orders_customer_id` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`);
 
-ALTER TABLE order_items ADD CONSTRAINT fk_order_items_orders FOREIGN KEY (order_id) REFERENCES orders(id);
+ALTER TABLE `order_items` ADD CONSTRAINT `fk_order_items_order_id` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`);
     \end{lstlisting}
     \caption{\textit{Script} SQL gerado pela exportação do diagrama}
     \begin{center}
