@@ -894,19 +894,19 @@ A importação é acionada pelo botão correspondente na barra de ferramentas la
     \label{fig:importacao-ddl}
 \end{figure}
 
-Após o processamento do arquivo, a aplicação informa que a importação foi concluída com sucesso e recarrega o diagrama, como mostra a Figura~\ref{fig:importacao-sucesso}.
+Após o processamento do arquivo, a aplicação informa quantas tabelas e relacionamentos foram importados e lista as partes do \textit{script} que não puderam ser representadas (Tabela~\ref{tab:gramatica-sql}), como mostra a Figura~\ref{fig:importacao-sucesso}. No exemplo, as colunas do tipo \texttt{ENUM} foram importadas como \texttt{VARCHAR}, e a restrição \texttt{UNIQUE} de duas colunas da tabela \textit{order\_items} não foi representada. Depois que o usuário confirma a mensagem, o diagrama é recarregado.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figuras/interface/import-success-alert.jpeg}
-    \caption{Confirmação de importação bem-sucedida}
+    \caption{Resumo da importação, com os avisos sobre as partes não representadas}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
     \end{center}
     \label{fig:importacao-sucesso}
 \end{figure}
 
-A Figura~\ref{fig:diagrama-importado} apresenta o diagrama resultante da importação de um \textit{script} com três tabelas relacionadas: \textit{customers}, \textit{orders} e \textit{order\_items}. As entidades, os atributos com seus tipos de dados e os relacionamentos definidos pelas chaves estrangeiras são reconstruídos automaticamente no \textit{canvas}, substituindo o conteúdo anterior do diagrama.
+A Figura~\ref{fig:diagrama-importado} apresenta parte do diagrama resultante dessa importação, com quatro das oito tabelas: \textit{customers}, \textit{addresses}, \textit{categories} e \textit{products}. A coluna \textit{address\_type}, declarada como \texttt{ENUM} no \textit{script}, aparece como \texttt{VARCHAR}, conforme o aviso da Figura~\ref{fig:importacao-sucesso}. As entidades, os atributos com seus tipos de dados e os relacionamentos definidos pelas chaves estrangeiras são reconstruídos automaticamente no \textit{canvas}, substituindo o conteúdo anterior do diagrama.
 
 \begin{figure}[H]
     \centering
@@ -918,19 +918,9 @@ A Figura~\ref{fig:diagrama-importado} apresenta o diagrama resultante da importa
     \label{fig:diagrama-importado}
 \end{figure}
 
-A exportação segue o caminho inverso. Ao acionar o botão de exportação, o diagrama é convertido em um \textit{script} SQL e o navegador solicita o local onde o arquivo será salvo, conforme a Figura~\ref{fig:exportacao-ddl}.
+A exportação segue o caminho inverso. Ao acionar o botão de exportação, o diagrama é convertido em um \textit{script} SQL, que o navegador baixa como um arquivo.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{figuras/interface/ddl-export-screen.jpeg}
-    \caption{Salvamento do \textit{script} SQL exportado}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
-    \label{fig:exportacao-ddl}
-\end{figure}
-
-O Quadro~\ref{lst:ddl-exportado} apresenta o \textit{script} gerado pela exportação do diagrama da Figura~\ref{fig:diagrama-importado}. As tabelas são criadas com suas chaves primárias e, em seguida, os relacionamentos são declarados como restrições de chave estrangeira por meio de instruções \texttt{ALTER TABLE}.
+O Quadro~\ref{lst:ddl-exportado} apresenta o \textit{script} gerado pela exportação de um diagrama com três tabelas, \textit{customers}, \textit{orders} e \textit{order\_items}. As tabelas são criadas com suas chaves primárias e, em seguida, os relacionamentos são declarados como restrições de chave estrangeira por meio de instruções \texttt{ALTER TABLE}.
 
 \begin{quadro}[H]
     \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt, breakatwhitespace=true]
