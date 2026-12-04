@@ -920,37 +920,46 @@ A Figura~\ref{fig:diagrama-importado} apresenta parte do diagrama resultante des
 
 A exportação segue o caminho inverso. Ao acionar o botão de exportação, o diagrama é convertido em um \textit{script} SQL, que o navegador baixa como um arquivo.
 
-O Quadro~\ref{lst:ddl-exportado} apresenta o \textit{script} gerado pela exportação de um diagrama com três tabelas, \textit{customers}, \textit{orders} e \textit{order\_items}. As tabelas são criadas com suas chaves primárias e, em seguida, os relacionamentos são declarados como restrições de chave estrangeira por meio de instruções \texttt{ALTER TABLE}.
+O Quadro~\ref{lst:ddl-exportado} apresenta um trecho do \textit{script} gerado pela exportação do diagrama da Figura~\ref{fig:diagrama-importado}, com as tabelas \textit{categories} e \textit{products} e as suas chaves estrangeiras, das quais a de \textit{categories} referencia a própria tabela. As tabelas são criadas com suas chaves primárias e, em seguida, os relacionamentos são declarados como restrições de chave estrangeira por meio de instruções \texttt{ALTER TABLE}.
 
 \begin{quadro}[H]
     \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt, breakatwhitespace=true]
-CREATE TABLE `customers` (
-    `id` INT AUTO_INCREMENT,
+[...]
+
+CREATE TABLE `categories` (
+    `category_id` INT NOT NULL AUTO_INCREMENT,
+    `parent_id` INT,
     `name` VARCHAR(255) NOT NULL,
-    `email` VARCHAR(255) NOT NULL UNIQUE,
-    PRIMARY KEY (`id`)
+    `slug` VARCHAR(255) NOT NULL UNIQUE,
+    `description` TEXT,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`category_id`)
 );
 
-CREATE TABLE `orders` (
-    `id` INT AUTO_INCREMENT,
-    `customer_id` INT NOT NULL,
-    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (`id`)
+CREATE TABLE `products` (
+    `product_id` INT NOT NULL AUTO_INCREMENT,
+    `category_id` INT NOT NULL,
+    `sku` VARCHAR(255) NOT NULL UNIQUE,
+    `name` VARCHAR(255) NOT NULL,
+    `description` TEXT,
+    `price` DECIMAL NOT NULL,
+    `stock_quantity` INT NOT NULL DEFAULT 0,
+    `weight_kg` DECIMAL,
+    `is_active` BOOLEAN NOT NULL DEFAULT 1,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`product_id`)
 );
 
-CREATE TABLE `order_items` (
-    `id` INT AUTO_INCREMENT,
-    `order_id` INT NOT NULL,
-    `product_name` VARCHAR(255) NOT NULL,
-    `quantity` INT NOT NULL,
-    PRIMARY KEY (`id`)
-);
+[...]
 
-ALTER TABLE `orders` ADD CONSTRAINT `fk_orders_customer_id` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`);
+ALTER TABLE `categories` ADD CONSTRAINT `fk_categories_parent_id` FOREIGN KEY (`parent_id`) REFERENCES `categories` (`category_id`);
 
-ALTER TABLE `order_items` ADD CONSTRAINT `fk_order_items_order_id` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`);
+ALTER TABLE `products` ADD CONSTRAINT `fk_products_category_id` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`);
+
+[...]
     \end{lstlisting}
-    \caption{\textit{Script} SQL gerado pela exportação do diagrama}
+    \caption{Trecho do \textit{script} SQL gerado pela exportação do diagrama}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
     \end{center}
