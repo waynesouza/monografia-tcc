@@ -1,14 +1,27 @@
 % Encoding: UTF-8
 
+% Opções do abnTeX2 para as citações e referências desta monografia, ativadas em
+% monografia-preludio.tex pela opção abnt-options-monografia do pacote abntex2cite.
+% - abnt-cite-style: chamadas de citação em maiúsculas e minúsculas (NBR 10520:2023).
+%   A entrada equivalente do abntex2-options.bib (abnt-cite-style=AuthorYEAR) é descartada
+%   pelo BibTeX, que não diferencia maiúsculas de minúsculas e a confunde com AUTHORYEAR.
+% - abnt-last-names: usa como entrada o sobrenome completo escrito antes da vírgula
+%   (ex.: Souza Neto, Koren Ivančević), e não apenas o último sobrenome. Fica na mesma
+%   entrada que abnt-cite-style porque só assim o abnTeX2 a aplica antes de gerar as chamadas.
+@abnt-options{abnt-options-monografia,
+  abnt-cite-style="(Author, YEAR)",
+  abnt-last-names="bibtex",
+  key="aaaa"}
+
 @misc{juliana2022,
-  author       = {MEDEIROS, J.},
+  author       = {Medeiros, J.},
   title        = {Investigando o Estado da Arte na Evolução de Bancos de Dados: Um Mapeamento Sistemático e a Criação de um Guideline},
   school       = {Universidade Federal do Pampa},
   year         = {2022},
 }
 
 @misc{debora2020,
-  author       = {FERNANDES, D. S. P.},
+  author       = {Fernandes, D. S. P.},
   title        = {Análise de Mercado para Elaboração de Plano de Negócio: Discovery Educação Financeira},
   school       = {Pontifícia Universidade Católica de Goiás},
   year         = {2020},
@@ -20,37 +33,43 @@
 %
 
 @article{Alves2022,
-  author  = {ALVES, L. N. and DELPHINO, M. A. L. and CAVICHIOLI, Q. S. and NAGAO, M. A. and MARTINS, M. F.},
+  author  = {Alves, L. N. and Delphino, M. A. L. and Cavichioli, Q. S. and Nagao, M. A. and Martins, M. F.},
   title   = {Inglês: o requisito fundamental na área da Tecnologia da Informação e Comunicação},
   journal = {Faculdade de Tecnologia de Botucatu},
   year    = {2022},
 }
 
 @article{Hsu2021,
-  author  = {HSU, T and ABELSON, H and PATTON, E and CHEN, S and CHANG, H.},
+  author  = {Hsu, T.-C. and Abelson, H. and Patton, E. and Chen, S.-C. and Chang, H.-N.},
   title   = {Self‑efficacy and behavior patterns of learners using a real‑time collaboration system developed for group programming},
   journal = {International Journal of Computer-Supported Collaborative Learning},
+  volume  = {16},
+  number  = {4},
+  pages   = {559--582},
   year    = {2021},
   note    = {Disponível em: \url{https://link.springer.com/article/10.1007/s11412-021-09357-3}. Acesso em: 30 out. 2023},
 }
 
-@article{Inoue2014,
-  author = {INOUE, C. R. and MAIA, C. M. and YASSUDA, S. N. and OLIVEIRA, A. P. R. and FAVATO, V. A. M. and BARBOSA, J. J. and VERNASCHI, T. C. B. and COITO, M. I. and JARDIM, L. O. and OSHIMA, M. A.},
+@inproceedings{Inoue2014,
+  author = {Inoue, C. R. and Maia, C. M. and Yassuda, S. N. and Oliveira, A. P. R. and Favato, V. A. M. and Barbosa, J. J. and Vernaschi, T. C. B. and Coito, M. I. and Jardim, L. O. and Oshima, M. A.},
   title   = {Uso de Ferramentas Colaborativas em Trabalho Coletivo},
-  journal = {XVIII Seminário Nacional de Bibliotecas Universitárias},
+  booktitle = {Anais do XVIII Seminário Nacional de Bibliotecas Universitárias},
+  pages   = {4637--4652},
   year    = {2014},
 }
 
 @article{Fuks2002,
-  author  = {FUKS, H and RAPOSO, A and GEROSA, M.},
+  author  = {Fuks, H and Raposo, A and Gerosa, M.},
   title   = {Engenharia de Groupware: Desenvolvimento de Aplicações Colaborativas},
   journal = {XXI Jornada de Atualização em Informática, Anais do XXII Congresso da Sociedade Brasileira de Computação},
+  volume  = {2},
+  pages   = {89--128},
   year    = {2002},
   note    = {Disponível em: \url{https://web.tecgraf.puc-rio.br/~abraposo/pubs/JAI2002/JAI2002.pdf}. Acesso em: 05 ago. 2023},
 }
 
 @article{Kitchenham2004,
-  author    = {KITCHENHAM, B.},
+  author    = {Kitchenham, B.},
   title     = {Procedures for Performing Systematic Reviews},
   journal = {Keele University Technical Report TR/SE-0401},
   year    = {2004},
@@ -58,7 +77,7 @@
 }
 
 @article{Peterson2011,
-  author    = {PETERSON, J. and WILSON, J. F. and O'CONNOR, E.},
+  author    = {Peterson, J. and Wilson, J. F. and O'Connor, E.},
   title     = {Methodology in Conducting a Systematic Review of Systematic Reviews of Healthcare Interventions},
   journal = {BMC Med Res Methodol},
   year    = {2011},
@@ -66,68 +85,41 @@
 }
 
 @article{Rivero2021,
-  author    = {RIVERO, L. and DIAS, D. and SILVA, I. and JUNIOR, G. B. and CUTRIM, P. and PAIVA, A. and ALVES, E. and OLIVEIRA, M.},
-  title     = {Implementando o Gitflow para Gerencia de Configuração em um Projeto de Desenvolvimento de Software Ágil: Um Relato de Experiência},
+  author    = {Rivero, L. and Dias, D. and Silva, I. and Junior, G. B. and Cutrim, P. and Paiva, A. and Alves, E. and Oliveira, M.},
+  title     = {Implementando o {Gitflow} para Gerencia de Configuração em um Projeto de Desenvolvimento de Software ágil: Um Relato de Experiência},
   journal   = {XII Computer on the Beach},
   year      = {2021},
 }
 
-@article{Bulgakova2020,
-  author    = {BULGAKOVA, O. S. and ZOSIMOV, V. V. and POPRAVKIN, P. D.},
-  title     = {Storing JWT Token in Local Variables},
-  journal   = {Control Systems \& Computers},
-  year      = {2020},
-}
 
 
 %
 % TCCs
 %
 
-@misc{Souza2023,
-  author       = {SOUZA, M. C.},
-  title        = {Comunicação em tempo real para jogo educativo Beer Game},
-  school       = {Universidade Federal de Santa Catarina},
-  year         = {2023},
-}
-
 @misc{Politowski2014,
-  author       = {POLITOWSKI, C. and MARAN, V.},
+  author       = {Politowski, C. and Maran, V.},
   title        = {Comparação de Performance entre PostgreSQL e MongoDB},
   school       = {Universidade Regional do Noroeste do Estado do Rio Grande do Sul},
   year         = {2014},
 }
 
 @misc{Lopes2025,
-  author       = {LOPES, P. and BORBA, P. and ACCIOLY, P. and MENEZES, V.},
+  author       = {Lopes, P. and Borba, P. and Accioly, P. and Menezes, V.},
   title        = {Choosing the Right Git Workflow: A Comparative Analysis of Trunk-based vs. Branch-based Approaches},
   school       = {Universidade Federal de Pernambuco},
   year         = {2025},
   note         = {Disponível em: \url{https://arxiv.org/pdf/2507.08943}. Acesso em: 06 ago. 2025}
 }
 
-@misc{Oliveira2024,
-  author       = {OLIVEIRA, C. and SANTANA, G. and REIS, G.},
-  title        = {Live Saver Locator: Sistema de Chamado e Controle de Ambulâncias},
-  school       = {Faculdade de Tecnologia de Praia Grande},
-  year         = {2024},
-  note         = {Disponível em: \url{http://ric-cps.eastus2.cloudapp.azure.com/bitstream/123456789/32958/1/ads_2024_1_caiorodrigodeoliveira_livesaverlocator.pdf}. Acesso em: 09 ago. 2025}
-}
-
-@misc{Filippo2005,
-  author       = {FILIPPO, D.},
-  title        = {Controle de Concorrência em Editores Colaborativos},
-  school       = {Pontifícia Universidade Católica do Rio de Janeiro},
-  year         = {2005},
-  note         = {Disponível em: \url{https://www-di.inf.puc-rio.br/~endler/courses/DA/Monografias/05/EdicaoColaborativa-Denise.pdf}. Acesso em: 09 ago. 2025}
-}
 
 %
 % LIVROS
 %
 @book{Fundamentos2017,
-  author    = {ELMASRI, R and NAVATHE, S.},
-  title     = {Fundamentals of Database Systems, 7th edition.},
+  author    = {Elmasri, R. and Navathe, S. B.},
+  title     = {Fundamentals of Database Systems},
+  edition   = {7},
   publisher = {Pearson India},
   address   = {Bengaluru},
   pages     = {1272},
@@ -135,7 +127,7 @@
 }
 
 @book{Metologia2015,
-  author    = {SILVA, E. L. and MENEZES, E. M.},
+  author    = {Silva, E. L. and Menezes, E. M.},
   title     = {Metodologia da Pesquisa e Elaboração de Dissertação, 4th edition.},
   publisher = {Universidade Federal de Santa Catarina - UFSC},
   address   = {Florianópolis},
@@ -144,7 +136,7 @@
 }
 
 @book{RevisaoSistematicaLeitura2016,
-  author    = {BOOTH, A. and PAPAIOANNOU, D. and SUTTON, A.},
+  author    = {Booth, A. and Papaioannou, D. and Sutton, A.},
   title     = {Systematic Approaches to a Successful Literature Review, 2nd edition.},
   publisher = {SAGE Publications Ltd},
   address   = {Thousand Oaks},
@@ -153,7 +145,7 @@
 }
 
 @book{CleanCode2009,
-  author    = {MARTIN, R. C.},
+  author    = {Martin, R. C.},
   title     = {Código Limpo: Habilidades Práticas do Agile Software},
   publisher = {Alta Books},
   address   = {Rio de Janeiro},
@@ -162,7 +154,7 @@
 }
 
 @article{Boehm1988,
-  author  = {BOEHM, B. W.},
+  author  = {Boehm, B. W.},
   title   = {A Spiral Model of Software Development and Enhancement},
   journal = {Computer},
   volume  = {21},
@@ -171,17 +163,28 @@
   year    = {1988},
 }
 
-@online{Schwaber2020,
-  author  = {SCHWABER, K. and SUTHERLAND, J.},
+@misc{Schwaber2020,
+  author  = {Schwaber, K. and Sutherland, J.},
   title   = {The Scrum Guide: The Definitive Guide to Scrum: The Rules of the Game},
   year    = {2020},
   url     = {https://scrumguides.org/scrum-guide.html},
-  urldate = {2026-10-28},
+  urlaccessdate = {28 out. 2026},
+}
+
+@article{Jacyntho2002,
+  author    = {Jacyntho, M. D. and Schwabe, D. and Rossi, G.},
+  title     = {A software architecture for structuring complex web applications},
+  journal   = {Journal of Web Engineering},
+  volume    = {1},
+  number    = {1},
+  pages     = {37--60},
+  year      = {2002},
 }
 
 @book{EngenhariaSoftware2021,
-  author    = {PRESSMAN, R. S. and MAXIM, B. R},
-  title     = {Engenharia de Software: uma abordagem profissional, 9ª edição},
+  author    = {Pressman, R. S. and Maxim, B. R.},
+  title     = {Engenharia de Software: uma abordagem profissional},
+  edition   = {9},
   publisher = {AMGH},
   address   = {Porto Alegre},
   pages     = {1305},
@@ -189,7 +192,7 @@
 }
 
 @book{Git2014,
-  author    = {AQUILES, A. and FERREIRA, R.},
+  author    = {Aquiles, A. and Ferreira, R.},
   title     = {Controlando Versões com Git e GitHub},
   publisher = {Casa do Código},
   pages     = {199},
@@ -201,254 +204,297 @@
 % SITES
 %
 
-@online{OracleMySQL2024,
-  author       = {{Oracle}},
+@misc{OracleMySQL2024,
+  author       = {{\abntinst{Oracle}}},
   title        = {O que é MySQL?},
   year         = {2024},
   url          = {https://www.oracle.com/br/mysql/what-is-mysql/},
-  urldate      = {2025-08-09},
+  urlaccessdate = {09 ago. 2025},
 }
 
-@online{UML2015,
-  author       = {VIEIRA, R.},
-  title        = {UML — Unified Modeling Language},
-  year         = {2015},
-  url          = {https://medium.com/operacionalti/uml-1f7b99dd15bb},
-  urldate      = {2025-07-27},
-}
 
 % SQL
 
 % NoSQL
 
-@online{PostgreSQL2024,
-  author       = {{PostgreSQL Global Development Group}},
+@misc{PostgreSQL2024,
+  author       = {{\abntinst{PostgreSQL Global Development Group}}},
   title        = {About PostgreSQL},
   year         = {2024},
   url          = {https://www.postgresql.org/about/},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
-@online{MongoDB2021,
-  author       = {{IBM}},
+@misc{MongoDB2021,
+  author       = {{\abntinst{IBM}}},
   title        = {O que é MongoDB?},
   year         = {2021},
   url          = {https://www.ibm.com/br-pt/think/topics/mongodb},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
 % DBeaver
+@misc{DBeaver2026,
+  author        = {{\abntinst{DBeaver}}},
+  title         = {{DBeaver} Community: free open-source database management tool},
+  year          = {2026},
+  url           = {https://dbeaver.io/},
+  urlaccessdate = {03 dez. 2026},
+}
 
-@online{Git2025,
-  author       = {{Git}},
+@misc{Excalidraw2026,
+  author        = {{\abntinst{Excalidraw}}},
+  title         = {{Excalidraw}: virtual whiteboard for sketching hand-drawn like diagrams},
+  year          = {2026},
+  url           = {https://github.com/excalidraw/excalidraw},
+  urlaccessdate = {03 dez. 2026},
+}
+
+@misc{BjoernKW2021,
+  author        = {BjoernKW},
+  title         = {Shapes for {UML} \& {ER} Diagrams},
+  year          = {2021},
+  url           = {https://libraries.excalidraw.com/},
+  urlaccessdate = {03 dez. 2026},
+}
+
+@misc{SockJS2026,
+  author        = {{\abntinst{SockJS}}},
+  title         = {{SockJS} client: {WebSocket} emulation},
+  year          = {2026},
+  url           = {https://github.com/sockjs/sockjs-client},
+  urlaccessdate = {03 dez. 2026},
+}
+
+@misc{RenderFree2026,
+  author        = {{\abntinst{Render}}},
+  title         = {Deploy for Free},
+  year          = {2026},
+  url           = {https://render.com/docs/free},
+  urlaccessdate = {03 dez. 2026},
+}
+
+@misc{RenderRegions2026,
+  author        = {{\abntinst{Render}}},
+  title         = {Regions},
+  year          = {2026},
+  url           = {https://render.com/docs/regions},
+  urlaccessdate = {03 dez. 2026},
+}
+
+@misc{Redis2026,
+  author        = {{\abntinst{Redis}}},
+  title         = {Get started with {Redis} Open Source},
+  year          = {2026},
+  url           = {https://redis.io/docs/latest/get-started/},
+  urlaccessdate = {03 dez. 2026},
+}
+
+@misc{RabbitMQ2026,
+  author        = {{\abntinst{Broadcom}}},
+  title         = {{RabbitMQ}: one broker to queue them all},
+  year          = {2026},
+  url           = {https://www.rabbitmq.com/},
+  urlaccessdate = {03 dez. 2026},
+}
+
+@misc{Git2025,
+  author       = {{\abntinst{Git}}},
   title        = {About Branching and Merging},
   year         = {2025},
   url          = {https://git-scm.com/about/branching-and-merging},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
-@online{GitHub2024,
-  author       = {{GitHub}},
+@misc{GitHub2024,
+  author       = {{\abntinst{GitHub}}},
   title        = {About GitHub},
   year         = {2024},
   url          = {https://github.com/about},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
-@online{GitHubCopilot2026,
-  author       = {{GitHub Copilot}},
+@misc{GitHubCopilot2026,
+  author       = {{\abntinst{GitHub Copilot}}},
   title        = {Seu agente de codificação de IA},
   year         = {2026},
   url          = {https://github.com/features/copilot},
-  urldate      = {2026-10-15},
+  urlaccessdate = {15 out. 2026},
 }
 
-@online{Docker2024,
-  author       = {{Docker}},
+@misc{Docker2024,
+  author       = {{\abntinst{Docker}}},
   title        = {About Docker},
   year         = {2024},
   url          = {https://www.docker.com/company/},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
-@online{IntelliJ2024,
-  author       = {{JetBrains}},
+@misc{IntelliJ2024,
+  author       = {{\abntinst{JetBrains}}},
   title        = {IntelliJ IDEA},
   year         = {2024},
   url          = {https://www.jetbrains.com/pt-br/idea/},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
-@online{WebStorm2024,
-  author       = {{JetBrains}},
+@misc{WebStorm2024,
+  author       = {{\abntinst{JetBrains}}},
   title        = {WebStorm},
   year         = {2024},
   url          = {https://www.jetbrains.com/pt-br/webstorm/},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
-@online{Java2024,
-  author       = {{Oracle}},
+@misc{Java2024,
+  author       = {{\abntinst{Oracle}}},
   title        = {O que é Java?},
   year         = {2024},
   url          = {https://www.java.com/pt-BR/download/help/whatis_java.html},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
-@online{SpringBoot2024,
-  author       = {{VMware}},
+@misc{SpringBoot2024,
+  author       = {{\abntinst{VMware}}},
   title        = {Spring Boot},
   year         = {2024},
   url          = {https://spring.io/projects/spring-boot},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
-@online{WebSockets2024,
-  author       = {{VMware}},
+@misc{WebSockets2024,
+  author       = {{\abntinst{VMware}}},
   title        = {WebSockets},
   year         = {2024},
   url          = {https://docs.spring.io/spring-framework/reference/web/websocket.html},
-  urldate      = {2025-07-26}
+  urlaccessdate = {26 jul. 2025}
 }
 
-@online{SpringSecurity2024,
-  author       = {{VMware}},
+@misc{SpringSecurity2024,
+  author       = {{\abntinst{VMware}}},
   title        = {Spring Security},
   year         = {2024},
   url          = {https://spring.io/projects/spring-security},
-  urldate      = {2025-07-26}
+  urlaccessdate = {26 jul. 2025}
 }
 
-@online{SpringDataJPA2024,
-  author       = {{VMware}},
+@misc{SpringDataJPA2024,
+  author       = {{\abntinst{VMware}}},
   title        = {Spring Data JPA},
   year         = {2024},
   url          = {https://spring.io/projects/spring-data-jpa},
-  urldate      = {2025-07-26}
+  urlaccessdate = {26 jul. 2025}
 }
 
-@online{SpringDataMongoDB2024,
-  author       = {{VMware}},
+@misc{SpringDataMongoDB2024,
+  author       = {{\abntinst{VMware}}},
   title        = {Spring Data MongoDB},
   year         = {2024},
   url          = {https://spring.io/projects/spring-data-mongodb},
-  urldate      = {2025-07-26}
+  urlaccessdate = {26 jul. 2025}
 }
 
-@online{Angular2022,
-  author       = {{Google}},
-  title        = {What is Angular?},
-  year         = {2022},
-  url          = {https://v14.angular.io/guide/what-is-angular},
-  urldate      = {2025-07-26}
-}
 
-@online{GoJS2024,
-  author       = {{Northwoods Software Corporation}},
+@misc{GoJS2024,
+  author       = {{\abntinst{Northwoods Software Corporation}}},
   title        = {GoJS and Angular},
   year         = {2024},
   url          = {https://gojs.net/latest/intro/angular.html},
-  urldate      = {2025-07-26}
+  urlaccessdate = {26 jul. 2025}
 }
 
-@online{StompJS2023,
-  author       = {{StompJS}},
+@misc{StompJS2023,
+  author       = {{\abntinst{StompJS}}},
   title        = {StompJS},
   year         = {2023},
   url          = {https://stomp-js.github.io/},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
-@online{NPM2024,
-  author       = {{GitHub}},
+@misc{NPM2024,
+  author       = {{\abntinst{GitHub}}},
   title        = {About npm},
   year         = {2024},
   url          = {https://www.npmjs.com/about},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
-@online{JUnit2023,
-  author       = {{JUnit}},
+@misc{JUnit2023,
+  author       = {{\abntinst{JUnit}}},
   title        = {JUnit 5},
   year         = {2023},
   url          = {https://junit.org/},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
-@online{Mockito2025,
-  author       = {{Mockito}},
+@misc{Mockito2025,
+  author       = {{\abntinst{Mockito}}},
   title        = {Mockito},
   year         = {2025},
   url          = {https://site.mockito.org/},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
-@online{Postman2024,
-  author       = {{Postman}},
+@misc{Postman2024,
+  author       = {{\abntinst{Postman}}},
   title        = {What is Postman?},
   year         = {2024},
   url          = {https://www.postman.com/product/what-is-postman/},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
-@online{GoogleChrome2025,
-  author       = {{Google}},
+@misc{GoogleChrome2025,
+  author       = {{\abntinst{Google}}},
   title        = {Google Chrome},
   year         = {2025},
   url          = {https://www.google.com/chrome/},
-  urldate      = {2025-07-26},
+  urlaccessdate = {26 jul. 2025},
 }
 
-@online{MozillaFirefox2026,
-  author       = {{Mozilla}},
+@misc{MozillaFirefox2026,
+  author       = {{\abntinst{Mozilla}}},
   title        = {Firefox},
   year         = {2026},
   url          = {https://www.mozilla.org/pt-BR/firefox/new/},
-  urldate      = {2026-10-15}
+  urlaccessdate = {15 out. 2026}
 }
 
-@online{Jasmine2024,
-  author       = {{Jasmine}},
+@misc{Jasmine2024,
+  author       = {{\abntinst{Jasmine}}},
   title        = {Jasmine},
   year         = {2024},
   url          = {https://jasmine.github.io/},
-  urldate      = {2026-08-30},
+  urlaccessdate = {30 ago. 2026},
 }
 
-@online{Karma2024,
-  author       = {{Karma}},
+@misc{Karma2024,
+  author       = {{\abntinst{Karma}}},
   title        = {Karma - Spectacular Test Runner for JavaScript},
   year         = {2024},
   url          = {https://karma-runner.github.io/},
-  urldate      = {2026-08-30},
+  urlaccessdate = {30 ago. 2026},
 }
 
-@online{JaCoCo2024,
-  author       = {{JaCoCo}},
+@misc{JaCoCo2024,
+  author       = {{\abntinst{JaCoCo}}},
   title        = {JaCoCo Java Code Coverage Library},
   year         = {2024},
   url          = {https://www.jacoco.org/jacoco/},
-  urldate      = {2026-08-30},
+  urlaccessdate = {30 ago. 2026},
 }
 
-@online{SonarQube2024,
-  author       = {{SonarSource}},
+@misc{SonarQube2024,
+  author       = {{\abntinst{SonarSource}}},
   title        = {SonarQube},
   year         = {2024},
   url          = {https://www.sonarsource.com/products/sonarqube/},
-  urldate      = {2026-08-30},
+  urlaccessdate = {30 ago. 2026},
 }
 
-@online{Hipolito2024,
-  author       = {HIPÓLITO, E.},
-  title        = {Dealing with Concurrency: Challenges and Solutions},
-  year         = {2024},
-  note         = {Disponível em: \url{https://medium.com/@estiverherrerahipolito/dealing-with-concurrency-challenges-and-solutions-fe8146b45c28}. Acesso em: 09 ago. 2025}
-}
 
 @article{KorenIvancevic2026,
-  author  = {KOREN IVANČEVIĆ, T. and JEŽIĆ, T. J. and STANIĆ LOKNAR, N.},
-  title   = {A Cross-Device and Cross-OS Benchmark of Modern Web Animation Systems},
+  author  = {Koren Ivan{\v{c}}evi{\'c}, T. and Je{\v{z}}i{\'c}, T. J. and Stani{\'c} Loknar, N.},
+  title   = {A Cross-Device and Cross-{OS} Benchmark of Modern Web Animation Systems},
   journal = {Journal of Imaging},
   volume  = {12},
   number  = {1},
@@ -458,7 +504,7 @@
 }
 
 @article{Mohagheghi2007,
-  author  = {MOHAGHEGHI, P. and CONRADI, R.},
+  author  = {Mohagheghi, P. and Conradi, R.},
   title   = {Quality, productivity and economic benefits of software reuse: a review of industrial studies},
   journal = {Empirical Software Engineering},
   volume  = {12},
@@ -469,7 +515,7 @@
 }
 
 @inproceedings{Zweihoff2019,
-  author    = {ZWEIHOFF, P. and NAUJOKAT, S. and STEFFEN, B.},
+  author    = {Zweihoff, P. and Naujokat, S. and Steffen, B.},
   title     = {Pyro: Generating Domain-Specific Collaborative Online Modeling Environments},
   booktitle = {Fundamental Approaches to Software Engineering (FASE 2019)},
   publisher = {Springer},
@@ -478,25 +524,25 @@
   note      = {Disponível em: \url{https://link.springer.com/chapter/10.1007/978-3-030-16722-6_6}. Acesso em: 19 out. 2026}
 }
 
-@online{JointJS2026,
-  author  = {{Client IO}},
+@misc{JointJS2026,
+  author  = {{\abntinst{Client IO}}},
   title   = {JointJS: JavaScript diagramming library},
   year    = {2026},
   url     = {https://www.jointjs.com/},
-  urldate = {2026-10-19},
+  urlaccessdate = {19 out. 2026},
 }
 
-@online{BrModeloWeb2026,
-  author  = {{brModeloWeb}},
+@misc{BrModeloWeb2026,
+  author  = {{\abntinst{brModeloWeb}}},
   title   = {brModeloWeb: ferramenta online de modelagem de banco de dados},
   year    = {2026},
   url     = {https://www.brmodeloweb.com},
-  urldate = {2026-10-21},
+  urlaccessdate = {21 out. 2026},
 }
 
 @inproceedings{SouzaNeto2026,
-  author    = {SOUZA NETO, M. B. and MELLO, R. S.},
-  title     = {brModeloWeb: Ten Years of History and a New Extension for the Logical Design of NoSQL Databases},
+  author    = {Souza Neto, M. B. and Mello, R. S.},
+  title     = {{brModeloWeb}: Ten Years of History and a New Extension for the Logical Design of {NoSQL} Databases},
   booktitle = {Anais Estendidos do XLI Simpósio Brasileiro de Banco de Dados (SBBD)},
   publisher = {Sociedade Brasileira de Computação},
   pages     = {215--220},
@@ -504,50 +550,98 @@
   note      = {Disponível em: \url{https://sol.sbc.org.br/index.php/sbbd_estendido/article/view/44134}. Acesso em: 21 out. 2026}
 }
 
-@online{SqlDBM2026,
-  author  = {{SqlDBM}},
+@misc{SqlDBM2026,
+  author  = {{\abntinst{SqlDBM}}},
   title   = {SqlDBM: Online Database Modeling},
   year    = {2026},
   url     = {https://sqldbm.com/data-modeling/},
-  urldate = {2026-10-21},
+  urlaccessdate = {21 out. 2026},
 }
 
-@online{Vertabelo2026,
-  author  = {{Redgate Software}},
+@misc{Vertabelo2026,
+  author  = {{\abntinst{Redgate Software}}},
   title   = {Redgate Data Modeler (formerly Vertabelo)},
   year    = {2026},
   url     = {https://www.red-gate.com/products/redgate-data-modeler/},
-  urldate = {2026-10-21},
+  urlaccessdate = {21 out. 2026},
 }
 
-@online{JointJSDemos,
-  author  = {{Client IO}},
+@misc{RedgateAcademicAccounts,
+  author  = {{\abntinst{Redgate Software}}},
+  title   = {Academic Accounts},
+  year    = {2026},
+  url     = {https://documentation.red-gate.com/rgdm/academic-accounts},
+  urlaccessdate = {03 dez. 2026},
+}
+
+@misc{RedgateStudents2022,
+  author  = {{\abntinst{Redgate Software}}},
+  title   = {What's the Best Database Modeling Tool for Students?},
+  year    = {2022},
+  url     = {https://www.red-gate.com/blog/best-database-modeling-tool-for-students/},
+  urlaccessdate = {03 dez. 2026},
+}
+
+@misc{JavaConcurrentHashMap,
+  author  = {{\abntinst{Oracle}}},
+  title   = {{ConcurrentHashMap} ({Java SE} 21 \& {JDK} 21)},
+  year    = {2025},
+  url     = {https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html},
+  urlaccessdate = {03 dez. 2026},
+}
+
+@misc{JLS21,
+  author  = {Gosling, James and Joy, Bill and Steele, Guy and Bracha, Gilad and Buckley, Alex and Smith, Daniel and Bierman, Gavin},
+  title   = {The {Java} Language Specification: {Java SE} 21 Edition},
+  year    = {2023},
+  url     = {https://docs.oracle.com/javase/specs/jls/se21/html/index.html},
+  urlaccessdate = {03 dez. 2026},
+}
+
+@misc{MongoDBAtomicity,
+  author  = {{\abntinst{MongoDB}}},
+  title   = {Atomicity and Transactions},
+  year    = {2026},
+  url     = {https://www.mongodb.com/docs/manual/core/write-operations-atomicity/},
+  urlaccessdate = {03 dez. 2026},
+}
+
+@misc{MongoDBUpdateOperators,
+  author  = {{\abntinst{MongoDB}}},
+  title   = {Update Operators},
+  year    = {2026},
+  url     = {https://www.mongodb.com/docs/manual/reference/operator/update/},
+  urlaccessdate = {03 dez. 2026},
+}
+
+@misc{JointJSDemos,
+  author  = {{\abntinst{Client IO}}},
   title   = {JointJS Demos},
   year    = {2026},
   url     = {https://www.jointjs.com/demos},
-  urldate = {2026-10-21},
+  urlaccessdate = {21 out. 2026},
 }
 
-@online{GoJSDeployment,
-  author  = {{Northwoods Software Corporation}},
+@misc{GoJSDeployment,
+  author  = {{\abntinst{Northwoods Software Corporation}}},
   title   = {GoJS Deployment},
   year    = {2026},
   url     = {https://gojs.net/latest/intro/deployment.html},
-  urldate = {2026-10-19},
+  urlaccessdate = {19 out. 2026},
 }
 
-@online{GoJSERSample,
-  author  = {{Northwoods Software Corporation}},
+@misc{GoJSERSample,
+  author  = {{\abntinst{Northwoods Software Corporation}}},
   title   = {GoJS Entity Relationship Sample},
   year    = {2026},
   url     = {https://gojs.net/latest/samples/entityRelationship.html},
-  urldate = {2026-10-19},
+  urlaccessdate = {19 out. 2026},
 }
 
 @Comment{jabref-meta: databaseType:bibtex;}
 
 @article{DeMillo1978,
-  author  = {DEMILLO, R. A. and LIPTON, R. J. and SAYWARD, F. G.},
+  author  = {DeMillo, R. A. and Lipton, R. J. and Sayward, F. G.},
   title   = {Hints on Test Data Selection: Help for the Practicing Programmer},
   journal = {Computer},
   volume  = {11},
@@ -557,7 +651,7 @@
 }
 
 @inproceedings{Inozemtseva2014,
-  author    = {INOZEMTSEVA, L. and HOLMES, R.},
+  author    = {Inozemtseva, L. and Holmes, R.},
   title     = {Coverage Is Not Strongly Correlated with Test Suite Effectiveness},
   booktitle = {Proceedings of the 36th International Conference on Software Engineering (ICSE 2014)},
   publisher = {ACM},
@@ -567,41 +661,211 @@
 }
 
 @book{Nielsen1993,
-  author    = {NIELSEN, J.},
+  author    = {Nielsen, J.},
   title     = {Usability Engineering},
   publisher = {Academic Press},
   address   = {Boston},
   year      = {1993},
 }
 
-@online{Playwright2024,
-  author  = {{Microsoft}},
+@misc{Playwright2024,
+  author  = {{\abntinst{Microsoft}}},
   title   = {Playwright: Fast and reliable end-to-end testing for modern web apps},
   year    = {2024},
   url     = {https://playwright.dev/},
-  urldate = {2026-10-28},
+  urlaccessdate = {28 out. 2026},
 }
 
-@online{PIT2024,
-  author  = {{PIT}},
+@misc{PIT2024,
+  author  = {{\abntinst{PIT}}},
   title   = {PIT Mutation Testing},
   year    = {2024},
   url     = {https://pitest.org/},
-  urldate = {2026-10-28},
+  urlaccessdate = {28 out. 2026},
 }
 
-@online{Stryker2024,
-  author  = {{Stryker Mutator}},
+@misc{Stryker2024,
+  author  = {{\abntinst{Stryker Mutator}}},
   title   = {Stryker Mutator: Test your tests with mutation testing},
   year    = {2024},
   url     = {https://stryker-mutator.io/},
-  urldate = {2026-10-28},
+  urlaccessdate = {28 out. 2026},
 }
 
-@online{H2Database2024,
-  author  = {{H2 Database Engine}},
+@misc{H2Database2024,
+  author  = {{\abntinst{H2 Database Engine}}},
   title   = {H2 Database Engine},
   year    = {2024},
   url     = {https://www.h2database.com/},
-  urldate = {2026-10-28},
+  urlaccessdate = {28 out. 2026},
+}
+
+
+%
+% Modelagem de dados: ER, EER e IDEF1X
+%
+@article{Chen1976,
+  author    = {Chen, P. P.},
+  title     = {The Entity-Relationship Model: Toward a Unified View of Data},
+  journal   = {ACM Transactions on Database Systems},
+  volume    = {1},
+  number    = {1},
+  pages     = {9--36},
+  year      = {1976},
+}
+
+@misc{IDEF1X,
+  author       = {{\abntinst{Knowledge Based Systems, Inc.}}},
+  title        = {{IDEF1X}: Data Modeling Method},
+  year         = {2001},
+  note         = {Disponível em: \url{https://www.idef.com/idef1x-data-modeling-method/}. Acesso em: 26 nov. 2026}
+}
+
+@misc{OracleWorkbenchEER2026,
+  author       = {{\abntinst{Oracle}}},
+  title        = {{MySQL} Workbench Manual: {EER} Diagram Editor},
+  year         = {2026},
+  note         = {Disponível em: \url{https://dev.mysql.com/doc/workbench/en/wb-eer-diagram-editor.html}. Acesso em: 26 nov. 2026}
+}
+
+@misc{OracleWorkbenchMenus2026,
+  author       = {{\abntinst{Oracle}}},
+  title        = {{MySQL} Workbench Manual: Modeling Menus},
+  year         = {2026},
+  note         = {Disponível em: \url{https://dev.mysql.com/doc/workbench/en/wb-data-modeling-menus.html}. Acesso em: 26 nov. 2026}
+}
+
+%
+% Fontes incluídas na revisão pós-defesa
+%
+@article{Aniche2018,
+  author    = {Aniche, M. and Bavota, G. and Treude, C. and Gerosa, M. A. and van Deursen, A.},
+  title     = {Code Smells for {Model-View-Controller} Architectures},
+  journal   = {Empirical Software Engineering},
+  volume    = {23},
+  number    = {4},
+  pages     = {2121--2157},
+  year      = {2018},
+}
+
+@inproceedings{David2021,
+  author    = {David, I. and Aslam, K. and Faridmoayer, S. and Malavolta, I. and Syriani, E. and Lago, P.},
+  title     = {Collaborative Model-Driven Software Engineering: A Systematic Update},
+  booktitle = {2021 ACM/IEEE 24th International Conference on Model Driven Engineering Languages and Systems (MODELS)},
+  publisher = {IEEE},
+  pages     = {273--284},
+  year      = {2021},
+}
+
+@misc{OMG2017,
+  author    = {{\abntinst{Object Management Group}}},
+  title     = {Unified Modeling Language Specification Version 2.5.1},
+  year      = {2017},
+  note      = {Disponível em: \url{https://www.omg.org/spec/UML/2.5.1/About-UML}. Acesso em: 02 dez. 2026}
+}
+
+@misc{Angular2026,
+  author    = {{\abntinst{Google}}},
+  title     = {What is Angular?},
+  year      = {2026},
+  note      = {Disponível em: \url{https://angular.dev/overview}. Acesso em: 02 dez. 2026}
+}
+
+@misc{AngularGuards2026,
+  author    = {{\abntinst{Google}}},
+  title     = {Control route access with guards},
+  year      = {2026},
+  note      = {Disponível em: \url{https://angular.dev/guide/routing/route-guards}. Acesso em: 02 dez. 2026}
+}
+
+@misc{OWASPSession,
+  author    = {{\abntinst{OWASP}}},
+  title     = {Session Management Cheat Sheet},
+  year      = {2026},
+  note      = {Disponível em: \url{https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html}. Acesso em: 02 dez. 2026}
+}
+
+@misc{OWASPHTML5,
+  author    = {{\abntinst{OWASP}}},
+  title     = {{HTML5} Security Cheat Sheet},
+  year      = {2026},
+  note      = {Disponível em: \url{https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html}. Acesso em: 02 dez. 2026}
+}
+
+@misc{OWASPCSRF,
+  author    = {{\abntinst{OWASP}}},
+  title     = {Cross-Site Request Forgery Prevention Cheat Sheet},
+  year      = {2026},
+  note      = {Disponível em: \url{https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html}. Acesso em: 02 dez. 2026}
+}
+
+@article{Sun2020,
+  author    = {Sun, D. and Sun, C. and Ng, A. and Cai, W.},
+  title     = {Real Differences between {OT} and {CRDT} in Correctness and Complexity for Consistency Maintenance in Co-Editors},
+  journal   = {Proceedings of the ACM on Human-Computer Interaction},
+  volume    = {4},
+  number    = {CSCW1},
+  pages     = {1--30},
+  year      = {2020},
+}
+
+@article{David2023,
+  author    = {David, I. and Syriani, E.},
+  title     = {Real-time collaborative multi-level modeling by conflict-free replicated data types},
+  journal   = {Software and Systems Modeling},
+  volume    = {22},
+  number    = {4},
+  pages     = {1131--1150},
+  year      = {2023},
+}
+
+@article{Lajam2022,
+  author    = {Lajam, O. and Mohammed, S.},
+  title     = {Revisiting Polyglot Persistence: From Principles to Practice},
+  journal   = {International Journal of Advanced Computer Science and Applications},
+  volume    = {13},
+  number    = {5},
+  pages     = {872--882},
+  year      = {2022},
+}
+
+@monography{Filippo2005,
+  author  = {Filippo, D. D. R.},
+  title   = {Controle de concorrência em editores colaborativos},
+  type    = {Disciplina de Algoritmos Distribuídos},
+  school  = {Pontifícia Universidade Católica do Rio de Janeiro},
+  address = {Rio de Janeiro},
+  year    = {2005},
+  note    = {Disponível em: \url{https://www-di.inf.puc-rio.br/~endler/courses/DA/Monografias/05/EdicaoColaborativa-Denise.pdf}. Acesso em: 02 dez. 2026},
+}
+
+@monography{Souza2023,
+  author  = {Souza, M. C.},
+  title   = {Comunicação em tempo real para jogo educativo {Beer Game}},
+  type    = {Bacharelado em Sistemas de Informação},
+  school  = {Universidade Federal de Santa Catarina},
+  address = {Florianópolis},
+  year    = {2023},
+  note    = {Disponível em: \url{https://repositorio.ufsc.br/handle/123456789/253321}. Acesso em: 02 dez. 2026},
+}
+
+@misc{RFC6455,
+  author    = {Fette, I. and Melnikov, A.},
+  title     = {{RFC} 6455: The {WebSocket} Protocol},
+  year      = {2011},
+  note      = {Disponível em: \url{https://www.rfc-editor.org/rfc/rfc6455}. Acesso em: 02 dez. 2026}
+}
+
+@misc{RFC7519,
+  author    = {Jones, M. and Bradley, J. and Sakimura, N.},
+  title     = {{RFC} 7519: {JSON} Web Token ({JWT})},
+  year      = {2015},
+  note      = {Disponível em: \url{https://www.rfc-editor.org/rfc/rfc7519}. Acesso em: 02 dez. 2026}
+}
+
+@misc{JSqlParser,
+  author    = {{\abntinst{JSQLParser}}},
+  title     = {{JSqlParser} 5.3},
+  year      = {2025},
+  note      = {Disponível em: \url{https://github.com/JSQLParser/JSqlParser/releases/tag/jsqlparser-5.3}. Acesso em: 03 dez. 2026}
 }

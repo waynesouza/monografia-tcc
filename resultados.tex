@@ -2,11 +2,11 @@
 \chapter{Resultados}
 % ----------------------------------------------------------
 
-Este capítulo apresenta os resultados obtidos ao longo do desenvolvimento do protótipo de modelador de diagramas ER colaborativo. Os resultados são organizados nas seguintes etapas: o diagrama de caso de uso, os modelos de dados, a investigação da biblioteca de diagramação, a arquitetura implementada e as funcionalidades do protótipo.
+Este capítulo apresenta os resultados obtidos ao longo do desenvolvimento do protótipo de modelador de diagramas EER colaborativo, na seguinte ordem: o diagrama de caso de uso, os modelos de dados, a investigação da biblioteca de diagramação, a arquitetura implementada, as funcionalidades do protótipo, os testes e a validação do protótipo, a interface do usuário e a disponibilidade do código-fonte e da aplicação.
 
 \section{Diagrama de Caso de Uso}
 
-O diagrama de caso de uso detalha as interações entre os atores e o sistema. Foram identificados três atores distintos, cada um representando um perfil de acesso diferente dentro da plataforma: \textit{Viewer}, \textit{Editor} e \textit{Owner}. Para preservar a legibilidade, os diagramas foram divididos em partes complementares, cada uma retomando o caso de uso que a conecta às demais. A especificação completa de cada caso de uso, identificado pelo prefixo CSU seguido de um número, encontra-se no \hyperref[anx:caso-de-uso]{Anexo A}.
+O diagrama de caso de uso detalha as interações entre os atores e o sistema. Foram identificados três atores distintos, cada um representando um perfil de acesso diferente dentro da plataforma: \textit{Viewer}, \textit{Editor} e \textit{Owner}. Para preservar a legibilidade, os diagramas foram divididos em partes complementares, cada uma retomando o caso de uso que a conecta às demais. A especificação completa de cada caso de uso, identificado pelo prefixo CSU seguido de um número, encontra-se no \hyperref[apx:caso-de-uso]{Apêndice A}.
 
 % Os links contêm "#", que não pode aparecer em \url dentro de \footnote
 \urldef{\urlCasoDeUsoViewer}\url{https://excalidraw.com/#json=3hPCWIRcAVBBXBanascky,2XErJH4B4bmNwDk8wUHDSQ}
@@ -25,7 +25,7 @@ O ator \textit{Viewer}, apresentado na Figura~\ref{fig:caso-de-uso-viewer}, repr
     \label{fig:caso-de-uso-viewer}
 \end{figure}
 
-O ator \textit{Editor} herda as capacidades do \textit{Viewer} e adiciona a permissão de editar diagramas. Como o conjunto de casos de uso desse ator é extenso, o diagrama foi dividido em cinco partes\footnote{O diagrama completo do ator \textit{Editor} pode ser acessado em: \urlCasoDeUsoEditor.}, apresentadas nas Figuras~\ref{fig:caso-de-uso-editor-p1} a~\ref{fig:caso-de-uso-editor-p5}. A Figura~\ref{fig:caso-de-uso-editor-p1} apresenta o fluxo principal: a listagem de projetos inclui o \textit{login} e é estendida pela visualização do diagrama. A visualização, por sua vez, é estendida pela exportação do \textit{script} SQL e pela edição do diagrama, caso de uso que concentra as operações de modelagem detalhadas nas partes seguintes.
+O ator \textit{Editor} herda as capacidades do \textit{Viewer} e adiciona a permissão de editar diagramas. Como o conjunto de casos de uso desse ator é extenso, o diagrama foi dividido em cinco partes\footnote{O diagrama completo do ator \textit{Editor} pode ser acessado em: \urlCasoDeUsoEditor.}, apresentadas nas Figuras~\ref{fig:caso-de-uso-editor-p1} a~\ref{fig:caso-de-uso-editor-p5}. A Figura~\ref{fig:caso-de-uso-editor-p1} apresenta o fluxo principal, em que a listagem de projetos inclui o \textit{login} e é estendida pela visualização do diagrama. A visualização, por sua vez, é estendida pela exportação do \textit{script} SQL e pela edição do diagrama, caso de uso que concentra as operações de modelagem detalhadas nas partes seguintes.
 
 \begin{figure}[H]
     \centering
@@ -85,7 +85,7 @@ Por fim, a Figura~\ref{fig:caso-de-uso-editor-p5} apresenta a importação do \t
     \label{fig:caso-de-uso-editor-p5}
 \end{figure}
 
-O ator \textit{Owner} possui o conjunto mais amplo de permissões: além de todos os casos de uso do \textit{Editor}, é o responsável pelo ciclo de vida dos projetos e pela gestão da equipe de colaboradores. Por reunir todas as funcionalidades do sistema, o seu diagrama foi dividido em sete partes\footnote{O diagrama completo do ator \textit{Owner} pode ser acessado em: \urlCasoDeUsoOwner.}, apresentadas nas Figuras~\ref{fig:caso-de-uso-owner-p1} a~\ref{fig:caso-de-uso-owner-p7}. A Figura~\ref{fig:caso-de-uso-owner-p1} mostra o ponto de partida: tanto a criação quanto a listagem de projetos incluem o \textit{login}, de modo que nenhuma ação é realizada sem autenticação.
+O ator \textit{Owner} possui o conjunto mais amplo de permissões. Além de todos os casos de uso do \textit{Editor}, é o responsável pelo ciclo de vida dos projetos e pela gestão da equipe de colaboradores. Por reunir todas as funcionalidades do sistema, o seu diagrama foi dividido em sete partes\footnote{O diagrama completo do ator \textit{Owner} pode ser acessado em: \urlCasoDeUsoOwner.}, apresentadas nas Figuras~\ref{fig:caso-de-uso-owner-p1} a~\ref{fig:caso-de-uso-owner-p7}. A Figura~\ref{fig:caso-de-uso-owner-p1} mostra o ponto de partida, em que tanto a criação quanto a listagem de projetos incluem o \textit{login}, de modo que nenhuma ação é realizada sem autenticação.
 
 \begin{figure}[H]
     \centering
@@ -170,10 +170,11 @@ Por fim, a Figura~\ref{fig:caso-de-uso-owner-p7} reúne as demais extensões do 
 \end{figure}
 
 \section{Modelos de Dados}
+\label{sec:modelos-dados}
 
-As figuras \ref{fig:modelo-conceitual}, \ref{fig:modelo-logico} e \ref{fig:modelo-nosql} apresentam, respectivamente, os artefatos de modelagem de dados produzidos no projeto: o modelo conceitual e o modelo lógico do banco de dados relacional, e o esquema não-relacional com MongoDB.
+As figuras \ref{fig:modelo-conceitual}, \ref{fig:modelo-logico} e \ref{fig:modelo-nosql} apresentam, respectivamente, os artefatos de modelagem de dados produzidos no projeto: o modelo conceitual e o modelo lógico do banco de dados relacional, e o esquema não relacional com MongoDB.
 
-O modelo conceitual define as entidades e relacionamentos de alto nível, representando a estrutura geral dos dados. Ao todo, sete entidades compõem o modelo (\textit{users}, \textit{teams}, \textit{projects}, \textit{diagrams}, \textit{entities}, \textit{attributes} e \textit{relationships}) conectadas por relações que refletem a hierarquia usuário-equipe-projeto-diagrama e a composição interna de cada diagrama em entidades, atributos e relacionamentos.
+O modelo conceitual define as entidades e relacionamentos de alto nível, representando a estrutura geral dos dados. Ao todo, sete entidades compõem o modelo (\textit{users}, \textit{teams}, \textit{projects}, \textit{diagrams}, \textit{entities}, \textit{attributes} e \textit{relationships}) conectadas por relações que refletem a hierarquia usuário-equipe-projeto-diagrama e a composição interna de cada diagrama em entidades, atributos e relacionamentos. Esse modelo descreve os dados do domínio sem considerar em qual SGBD cada um deles será armazenado.
 
 \begin{figure}[H]
     \centering
@@ -185,7 +186,40 @@ O modelo conceitual define as entidades e relacionamentos de alto nível, repres
     \label{fig:modelo-conceitual}
 \end{figure}
 
-O modelo lógico detalha a estrutura das tabelas e seus atributos, considerando as características do sistema de gerenciamento de banco de dados utilizado. O esquema relacional é composto por quatro tabelas (\textit{teams}, \textit{projects}, \textit{users} e \textit{refresh\_tokens}) relacionadas por chaves estrangeiras que garantem a integridade referencial entre usuários, equipes e projetos, além do controle de sessão por meio dos \textit{tokens} de renovação.
+A passagem do modelo conceitual para os modelos de implementação seguiu a estratégia de persistência poliglota descrita na Subseção~\ref{subsec:modelagem-bases}, que distribui as entidades entre os dois SGBDs conforme a natureza dos dados. As entidades \textit{users}, \textit{teams} e \textit{projects}, que exigem integridade referencial, foram mapeadas para tabelas do PostgreSQL. As entidades \textit{diagrams}, \textit{entities}, \textit{attributes} e \textit{relationships}, que descrevem o conteúdo de cada diagrama, foram reunidas em um único documento do MongoDB por projeto. Por isso, o modelo lógico relacional não contém tabelas para essas quatro entidades. A Tabela~\ref{tab:mapeamento-modelos} resume essa correspondência.
+
+O modelo lógico detalha a estrutura das tabelas e seus atributos, considerando as características do SGBD utilizado. O esquema relacional é composto por quatro tabelas (\textit{teams}, \textit{projects}, \textit{users} e \textit{refresh\_tokens}). A entidade \textit{teams}, que no modelo conceitual associa cada usuário a um projeto, tornou-se uma tabela com chaves estrangeiras para \textit{users} e \textit{projects} e com a coluna \textit{role}, que registra o papel do usuário naquele projeto (\textit{Owner}, \textit{Editor} ou \textit{Viewer}). A coluna \textit{role} da tabela \textit{users} tem outro propósito, o de registrar o perfil do usuário no sistema como um todo (\textit{USER}, atribuído no cadastro, ou \textit{ADMIN}), independentemente dos projetos de que ele participa. A tabela \textit{refresh\_tokens} não corresponde a uma entidade do domínio e, por isso, não aparece no modelo conceitual. Ela foi introduzida no modelo lógico para dar suporte ao mecanismo de autenticação descrito na Subseção~\ref{subsec:autenticacao}, armazenando o \textit{token} de renovação emitido para cada usuário autenticado, que é removido quando o usuário encerra a sessão. O modelo lógico também acrescenta atributos que não constam do modelo conceitual, como o nome e o sobrenome dos usuários (\textit{first\_name} e \textit{last\_name}) e a data de criação dos projetos (\textit{created\_at}).
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\caption{Correspondência entre o modelo conceitual e os modelos de implementação}
+\label{tab:mapeamento-modelos}
+    \begin{tabulary}{\textwidth}{|L|c|L|}
+    \hline
+    \textbf{Entidade do modelo conceitual} & \textbf{SGBD} & \textbf{Estrutura na implementação} \\
+    \hline
+    \textit{users}         & PostgreSQL & Tabela \textit{users} \\
+    \hline
+    \textit{teams}         & PostgreSQL & Tabela \textit{teams}, com chaves estrangeiras para \textit{users} e \textit{projects} \\
+    \hline
+    \textit{projects}      & PostgreSQL & Tabela \textit{projects} \\
+    \hline
+    \textit{diagrams}      & MongoDB    & Documento da coleção \textit{diagram}, um por projeto \\
+    \hline
+    \textit{entities}      & MongoDB    & Elementos do campo \textit{nodeData} \\
+    \hline
+    \textit{attributes}    & MongoDB    & Lista \textit{items} de cada elemento de \textit{nodeData} \\
+    \hline
+    \textit{relationships} & MongoDB    & Elementos do campo \textit{linkData} \\
+    \hline
+    Sem correspondente     & PostgreSQL & Tabela \textit{refresh\_tokens}, de suporte à autenticação \\
+    \hline
+    \end{tabulary}
+\begin{center}
+    {\small Fonte: Elaborado pelo autor}
+\end{center}
+\end{table}
 
 \begin{figure}[H]
     \centering
@@ -197,12 +231,12 @@ O modelo lógico detalha a estrutura das tabelas e seus atributos, considerando 
     \label{fig:modelo-logico}
 \end{figure}
 
-O esquema documental projetado para o MongoDB contempla as coleções, os campos e os tipos de dados. O esquema é composto por uma única coleção chamada \textit{diagram}, com cinco campos: o identificador, o discriminador de classe, a referência ao projeto e os campos \textit{linkData} e \textit{nodeData}, detalhados a seguir, que armazenam, respectivamente, os relacionamentos e as entidades do diagrama em formato serializado.
+O esquema documental projetado para o MongoDB é composto por uma única coleção, chamada \textit{diagram}, na qual cada documento corresponde à entidade \textit{diagrams} do modelo conceitual e reúne o conteúdo de um diagrama. O documento possui seis campos: o identificador, o discriminador de classe, a referência ao projeto (\textit{projectId}), o número de revisão (\textit{revision}), incrementado sempre que o diagrama inteiro é substituído, como na importação de um \textit{script} SQL, e os campos \textit{linkData} e \textit{nodeData}, detalhados a seguir, que armazenam, como listas de subdocumentos, respectivamente os relacionamentos e as entidades do diagrama. Cada elemento de \textit{nodeData} corresponde a uma entidade do diagrama. A sua posição na área de desenho, representada no modelo conceitual por \textit{position\_x} e \textit{position\_y}, é registrada no campo \textit{location}, com coordenadas numéricas, e os seus atributos, na lista \textit{items}, que acrescenta ao nome e ao tipo as restrições de cada atributo. Os elementos que representam tabelas associativas, criadas para relacionamentos muitos-para-muitos, registram também as duas entidades associadas (\textit{firstEntityId} e \textit{secondEntityId}). Cada elemento de \textit{linkData} corresponde a um relacionamento e registra as entidades de origem e de destino (\textit{from} e \textit{to}), o tipo de relacionamento e a cardinalidade exibidos na ligação (\textit{text} e \textit{toText}) e a coluna que atua como chave estrangeira (\textit{fromColumn}). Como \textit{projectId} referencia uma tabela de outro SGBD, a integridade entre o diagrama e o projeto não é garantida pelo banco de dados, mas pela aplicação, que remove o documento do diagrama antes de excluir o projeto.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=7cm]{figuras/erd-mongodb.png}
-    \caption{Esquema do banco de dados não-relacional}
+    \includegraphics[width=6cm]{figuras/erd-mongodb.png}
+    \caption{Esquema do banco de dados não relacional}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
     \end{center}
@@ -214,6 +248,7 @@ Os campos \textit{linkData} e \textit{nodeData} possuem, na devida ordem, os seg
 \begin{quadro}[H]
     \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt]
     {
+        "id": string,
         "from": string,
         "to": string,
         "text": string,
@@ -246,8 +281,8 @@ Os campos \textit{linkData} e \textit{nodeData} possuem, na devida ordem, os seg
             }
         ],
         "location": {
-            "x": string,
-            "y": string
+            "x": number,
+            "y": number
         }
     }
     \end{lstlisting}
@@ -261,17 +296,17 @@ Os campos \textit{linkData} e \textit{nodeData} possuem, na devida ordem, os seg
 \section{Investigação da Biblioteca de Diagramação}
 \label{sec:investigacao-biblioteca}
 
-A área de desenho concentra a representação visual das entidades, dos atributos e dos relacionamentos, bem como a interação do usuário com o diagrama. Para a sua construção, foram investigadas, na fase inicial do projeto, três alternativas: a biblioteca GoJS, a biblioteca JointJS e o desenvolvimento de elementos gráficos próprios diretamente sobre os recursos de desenho do navegador. As alternativas foram avaliadas segundo cinco critérios: a disponibilidade de recursos para a representação de diagramas ER, a disponibilidade de recursos de interação com o diagrama, a forma de representação dos dados do diagrama, a integração com o Angular e as condições de licenciamento.
+A área de desenho concentra a representação visual das entidades, dos atributos e dos relacionamentos, bem como a interação do usuário com o diagrama. Para a sua construção, foram investigadas, na fase inicial do projeto, três alternativas: a biblioteca GoJS, a biblioteca JointJS e o desenvolvimento de elementos gráficos próprios diretamente sobre os recursos de desenho do navegador. As alternativas foram avaliadas segundo cinco critérios: a disponibilidade de recursos para a representação de diagramas EER, a disponibilidade de recursos de interação com o diagrama, a forma de representação dos dados do diagrama, a integração com o Angular e as condições de licenciamento.
 
 O desenvolvimento de elementos próprios ofereceria controle total sobre a aparência e o comportamento do diagrama, além de dispensar qualquer custo de licença. Em contrapartida, exigiria implementar recursos que as bibliotecas de diagramação já oferecem, como a seleção de elementos, o arrastar e soltar, o \textit{zoom}, o traçado das linhas de relacionamento entre as entidades e o desfazer e refazer de ações. Conforme a revisão de estudos industriais conduzida por \citeonline{Mohagheghi2007}, o reuso sistemático de componentes de \textit{software} está associado a uma menor densidade de defeitos e a ganhos de produtividade. Considerando que o protótipo foi desenvolvido por um único desenvolvedor e dentro do prazo de um trabalho de conclusão de curso, essa alternativa foi descartada, de modo que o esforço do projeto pudesse ser direcionado à colaboração em tempo real, foco do objetivo geral deste trabalho.
 
-A JointJS é uma biblioteca de diagramação baseada em \textit{Scalable Vector Graphics} (SVG), cujo núcleo é distribuído sob licença de código aberto, enquanto recursos avançados de interface são oferecidos em uma versão comercial denominada JointJS+ \cite{JointJS2026}. O exemplo de diagrama ER disponibilizado pelo fabricante pertence a essa versão comercial \cite{JointJSDemos}. A biblioteca já foi empregada em ferramentas acadêmicas de modelagem colaborativa: \citeonline{Zweihoff2019} a utilizaram como camada de visualização do Pyro, um ambiente de modelagem colaborativa executado no navegador, no qual os elementos gráficos são manipulados de forma interativa. Por ser baseado em SVG, cada elemento do diagrama torna-se parte da estrutura da página, o que permite a sua inspeção pelas ferramentas do navegador e a sua leitura por tecnologias assistivas \cite{KorenIvancevic2026}.
+A JointJS é uma biblioteca de diagramação baseada em \textit{Scalable Vector Graphics} (SVG), cujo núcleo é distribuído sob licença de código aberto, enquanto recursos avançados de interface são oferecidos em uma versão comercial denominada JointJS+ \cite{JointJS2026}. O exemplo de diagrama ER disponibilizado pelo fabricante pertence a essa versão comercial \cite{JointJSDemos}. A biblioteca já foi empregada em ferramentas acadêmicas de modelagem colaborativa. \citeonline{Zweihoff2019}, por exemplo, a utilizaram como camada de visualização do Pyro, um ambiente de modelagem colaborativa executado no navegador, no qual os elementos gráficos são manipulados de forma interativa. Por ser baseado em SVG, cada elemento do diagrama torna-se parte da estrutura da página, o que permite a sua inspeção pelas ferramentas do navegador e a sua leitura por tecnologias assistivas \cite{KorenIvancevic2026}.
 
 A GoJS, por sua vez, é uma biblioteca comercial que realiza a renderização sobre o elemento \textit{canvas} do HTML. A investigação identificou um conjunto de capacidades diretamente aplicáveis ao modelador proposto. A biblioteca permite definir modelos visuais reutilizáveis para as entidades e para os relacionamentos, cuja aparência é vinculada automaticamente aos dados, de modo que uma alteração em um atributo é refletida no diagrama sem necessidade de redesenho manual. Ela dispõe ainda de um painel em formato de tabela, adequado à representação de uma entidade com a sua lista de atributos, e o fabricante disponibiliza um exemplo oficial de diagrama ER \cite{GoJSERSample}. Arrastar e soltar, \textit{zoom}, seleção, desfazer e refazer e o traçado das linhas de relacionamento são oferecidos pela própria biblioteca, e o fabricante mantém documentação específica para a integração com o Angular \cite{GoJS2024}.
 
-Dentre essas capacidades, a forma de representação dos dados teve papel central na escolha. A GoJS separa o modelo do diagrama da sua apresentação visual e serializa esse modelo em JSON, na forma de uma lista de nós e de uma lista de ligações. Essa estrutura foi aproveitada diretamente no esquema documental do MongoDB, nos campos \textit{linkData} e \textit{nodeData} apresentados nos Quadros~\ref{lst:link-data} e~\ref{lst:node-data}, sem a necessidade de conversões entre formatos. Além disso, as alterações no modelo são agrupadas em transações e notificadas pela biblioteca, o que permitiu capturar cada modificação realizada por um colaborador e propagá-la aos demais por meio da conexão WebSocket.
+Dentre essas capacidades, a forma de representação dos dados teve papel central na escolha. A GoJS separa o modelo do diagrama da sua apresentação visual e serializa esse modelo em JSON, na forma de uma lista de nós e de uma lista de ligações. Essa estrutura foi aproveitada diretamente no esquema documental do MongoDB, em que as listas de ligações e de nós correspondem aos campos \textit{linkData} e \textit{nodeData}, apresentados nos Quadros~\ref{lst:link-data} e~\ref{lst:node-data} e armazenados como listas de subdocumentos, sem que o modelo precise ser convertido em texto. Além disso, as alterações no modelo são agrupadas em transações e notificadas pela biblioteca, o que permitiu capturar cada modificação realizada por um colaborador e propagá-la aos demais por meio da conexão WebSocket.
 
-A investigação também evidenciou limitações da GoJS. A primeira é o licenciamento: a biblioteca não é de código aberto e, sem uma chave de licença, exibe uma marca d'água sobre o diagrama, havendo uma modalidade gratuita para fins acadêmicos e não comerciais \cite{GoJSDeployment}. Essa condição atende ao escopo deste trabalho, mas representa um custo para uma eventual adoção comercial, conforme discutido nas limitações do protótipo. A segunda decorre da renderização em \textit{canvas}: o conteúdo desenhado não fica disponível como elementos da página, de modo que não pode ser lido por tecnologias assistivas sem tratamento adicional \cite{KorenIvancevic2026} nem consultado pelos testes automatizados da mesma forma que os demais elementos da interface. Essa característica motivou o isolamento da renderização em componentes próprios, descrito na seção de testes, para que o restante da aplicação pudesse ser testado de forma independente. A terceira refere-se à integração com o mecanismo de detecção de mudanças do Angular, que exigiu cuidado adicional, conforme discutido no capítulo seguinte.
+A investigação também evidenciou limitações da GoJS. A primeira é o licenciamento, pois a biblioteca não é de código aberto e, sem uma chave de licença, exibe uma marca d'água sobre o diagrama, havendo uma modalidade gratuita para fins acadêmicos e não comerciais \cite{GoJSDeployment}. Essa condição atende ao escopo deste trabalho, mas representa um custo para uma eventual adoção comercial, conforme discutido nas limitações do protótipo. A segunda decorre da renderização em \textit{canvas}, na qual o conteúdo desenhado não fica disponível como elementos da página, de modo que não pode ser lido por tecnologias assistivas sem tratamento adicional \cite{KorenIvancevic2026} nem consultado pelos testes automatizados da mesma forma que os demais elementos da interface. Essa característica motivou o isolamento da renderização em componentes próprios, descrito na seção de testes, para que o restante da aplicação pudesse ser testado de forma independente. A terceira refere-se à integração com o mecanismo de detecção de mudanças do Angular, que exigiu cuidado adicional, conforme discutido no capítulo seguinte.
 
 A Tabela~\ref{tab:comparacao-bibliotecas} sintetiza a comparação entre as três alternativas investigadas.
 
@@ -300,7 +335,7 @@ A Tabela~\ref{tab:comparacao-bibliotecas} sintetiza a comparação entre as trê
 \end{center}
 \end{table}
 
-Diante desses resultados, a GoJS foi adotada como biblioteca de diagramação do protótipo. A decisão se justifica por ela reunir, sem custo no contexto acadêmico, os recursos utilizados na modelagem ER do protótipo e por oferecer um modelo de dados que se integrou diretamente tanto ao esquema de persistência quanto ao mecanismo de colaboração em tempo real. As limitações identificadas, especialmente o licenciamento comercial, foram consideradas aceitáveis para um protótipo e são retomadas na discussão dos resultados como pontos de atenção para trabalhos futuros.
+Diante desses resultados, a GoJS foi adotada como biblioteca de diagramação do protótipo. A decisão se justifica por ela reunir, sem custo no contexto acadêmico, os recursos utilizados na modelagem EER do protótipo e por oferecer um modelo de dados que se integrou diretamente tanto ao esquema de persistência quanto ao mecanismo de colaboração em tempo real. As limitações identificadas, especialmente o licenciamento comercial, foram consideradas aceitáveis para um protótipo e são retomadas na discussão dos resultados como pontos de atenção para trabalhos futuros.
 
 \section{Arquitetura do Protótipo}
 
@@ -308,7 +343,7 @@ O protótipo foi construído segundo a arquitetura cliente-servidor, composta po
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/desenho-da-arquitetura.png}
+    \includegraphics[width=15cm]{figuras/architecture-diagram.png}
     \caption{Arquitetura do protótipo}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
@@ -316,7 +351,7 @@ O protótipo foi construído segundo a arquitetura cliente-servidor, composta po
     \label{fig:arquitetura}
 \end{figure}
 
-A comunicação entre os módulos ocorre por dois canais distintos: requisições HTTP para as operações de persistência e autenticação, e uma conexão persistente via WebSocket para a sincronização colaborativa em tempo real.
+A comunicação entre os módulos ocorre por dois canais distintos, as requisições HTTP para as operações de persistência e autenticação, e uma conexão persistente via WebSocket para a sincronização colaborativa em tempo real.
 
 O \textit{back-end} foi organizado em camadas seguindo o padrão MVC, separando as responsabilidades de controle, regras de negócio e acesso a dados. A segurança da API é gerenciada por meio de \textit{tokens} JWT armazenados em \textit{cookies} no navegador do cliente, protegendo os recursos contra acesso não autorizado. A comunicação em tempo real é viabilizada por um servidor WebSocket dedicado, responsável por receber as ações dos colaboradores e propagá-las a todos os usuários conectados ao mesmo projeto. Essa escolha evita a sobrecarga de requisições HTTP repetidas (\textit{polling}) para manter os colaboradores sincronizados, reduzindo a latência percebida durante a edição simultânea do diagrama.
 
@@ -327,14 +362,15 @@ O \textit{front-end} é estruturado como uma SPA, com responsabilidades distribu
 As subseções a seguir descrevem as funcionalidades que compõem o protótipo desenvolvido, cada uma concebida para atender diretamente às necessidades dos perfis \textit{Viewer}, \textit{Editor} e \textit{Owner} apresentados anteriormente.
 
 \subsection{Autenticação e Autorização}
+\label{subsec:autenticacao}
 
-O protótipo implementa um fluxo de autenticação com credenciais de acesso. Após a autenticação bem-sucedida, o servidor emite dois \textit{tokens} de segurança: um de curta duração para as requisições e outro de renovação, ambos armazenados de forma segura no navegador do cliente. As rotas da aplicação são protegidas tanto no lado do cliente quanto no servidor, garantindo que apenas usuários autenticados acessem os recursos. Quando o \textit{token} de acesso expira, a renovação ocorre de forma automática e transparente ao usuário, sem necessidade de novo \textit{login}.
+O protótipo implementa um fluxo de autenticação com credenciais de acesso. Após a autenticação bem-sucedida, o servidor emite dois \textit{tokens} de segurança, um de curta duração para as requisições e outro de renovação, ambos armazenados em \textit{cookies} \textit{HttpOnly} no navegador do cliente. As rotas da aplicação são protegidas tanto no lado do cliente quanto no servidor, garantindo que apenas usuários autenticados acessem os recursos. Quando o \textit{token} de acesso expira, a renovação ocorre de forma automática e transparente ao usuário, sem necessidade de novo \textit{login}.
 
-A Figura~\ref{fig:arquitetura-autenticacao} ilustra a arquitetura de autenticação e autorização implementada no \textit{back-end}. Toda requisição originada pelo cliente passa pelo filtro JWT, que valida o \textit{token} presente no \textit{cookie}; caso inválido, a requisição é rejeitada com o código 401 (\textit{Unauthorized}). Requisições válidas avançam para duas camadas de autorização em série: a primeira verifica permissões com base na \textit{Uniform Resource Locator} (URL) acessada e a segunda aplica restrições mais granulares ao nível do método, controlando o acesso de acordo com o perfil do usuário autenticado. O descumprimento de qualquer uma dessas camadas resulta em resposta 403 (\textit{Forbidden}); somente após a aprovação em ambas a requisição alcança os controladores da aplicação.
+A Figura~\ref{fig:arquitetura-autenticacao} ilustra a arquitetura de autenticação e autorização implementada no \textit{back-end}. Toda requisição originada pelo cliente passa pelo filtro JWT, que valida o \textit{token} presente no \textit{cookie}; caso inválido, a requisição é rejeitada com o código 401 (\textit{Unauthorized}). Requisições válidas avançam para duas camadas de autorização em série. A primeira verifica permissões com base na \textit{Uniform Resource Locator} (URL) acessada e a segunda aplica restrições mais granulares ao nível do método, controlando o acesso de acordo com o perfil do usuário autenticado. O descumprimento de qualquer uma dessas camadas resulta em resposta 403 (\textit{Forbidden}); somente após a aprovação em ambas a requisição alcança os controladores da aplicação.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/desenho-da-arquitetura-de-autenticacao-e-autorizacao.png}
+    \includegraphics[width=\textwidth]{figuras/authentication-authorization-diagram.png}
     \caption{Arquitetura de autenticação e autorização do \textit{back-end}}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
@@ -346,17 +382,75 @@ A Figura~\ref{fig:arquitetura-autenticacao} ilustra a arquitetura de autenticaç
 
 O sistema permite ao usuário criar e gerenciar projetos de modelagem. Cada projeto possui uma equipe de colaboradores, para a qual o criador pode convidar outros usuários cadastrados na plataforma. A gestão de projetos e equipes é realizada por meio de uma interface de \textit{dashboard}, com operações de criação, leitura, atualização e exclusão comunicadas ao servidor e persistidas no banco de dados.
 
-\subsection{Editor de Diagramas ER}
+\subsection{Editor de Diagramas EER}
 
 O editor de diagramas constitui o componente central do protótipo. Construído com a biblioteca GoJS, o \textit{canvas} permite adicionar e remover entidades (tabelas), gerenciar seus atributos com configuração de tipo de dado, chave primária, chave estrangeira, unicidade, restrição não nulo, auto-incremento e valor padrão, criar e excluir relacionamentos entre entidades com definição de cardinalidade, além de reposicionar livremente os elementos na área de desenho. O estado completo do diagrama (entidades, atributos, relacionamentos e posicionamentos) é persistido na base de dados ao final de cada sequência de ações.
 
 \subsection{Colaboração em Tempo Real}
 
-A funcionalidade de colaboração permite que múltiplos usuários de uma mesma equipe trabalhem simultaneamente no mesmo diagrama. Ao abrir um projeto, o cliente estabelece uma conexão persistente com o servidor, autenticada pelo \textit{token} JWT, e passa a receber as alterações dos demais membros. O servidor só aceita a conexão de usuários autenticados e só entrega as alterações de um projeto aos seus membros. As alterações de cada usuário são enviadas 1,5 segundo depois da última edição, contendo apenas os elementos alterados, e o servidor as combina com as dos demais antes de distribuí-las, conforme a estratégia descrita na Metodologia. Quando um usuário abre uma tabela para edição, os demais colaboradores são notificados do bloqueio e ficam impedidos de editá-la até que ele encerre a edição, que a sua conexão termine ou que se passem 5 minutos.
+A funcionalidade de colaboração permite que múltiplos usuários de uma mesma equipe trabalhem simultaneamente no mesmo diagrama. Ao abrir um projeto, o cliente estabelece uma conexão persistente com o servidor, autenticada pelo \textit{token} JWT, e passa a receber as alterações dos demais membros. O servidor só aceita a conexão de usuários autenticados e só entrega as alterações de um projeto aos seus membros. O envio e a combinação das alterações e as travas de edição seguem a estratégia descrita na Subseção~\ref{subsec:estrategia-concorrencia}, e a Figura~\ref{fig:elemento-bloqueado} mostra como a interface indica uma tabela em edição por outro colaborador.
 
 \subsection{Importação e Exportação de Diagramas}
+\label{subsec:importacao-exportacao}
 
-O protótipo suporta a interoperabilidade com outros ambientes por meio de operações SQL no dialeto MySQL. A exportação converte o modelo do diagrama em instruções SQL de criação de tabelas, enquanto a importação analisa um \textit{script} SQL fornecido pelo usuário para reconstruir o diagrama correspondente no \textit{canvas}. Ambas as operações são processadas pelo \textit{back-end} e o resultado é retornado ao usuário pela interface da aplicação.
+O protótipo suporta a interoperabilidade com outros ambientes por meio de operações SQL no dialeto MySQL. A exportação converte o modelo do diagrama em instruções SQL de criação de tabelas, enquanto a importação analisa um \textit{script} SQL fornecido pelo usuário para reconstruir o diagrama correspondente no \textit{canvas}. Ambas as operações são processadas pelo \textit{back-end}, em uma classe de leitura e uma de escrita, e o \textit{script} não é executado em um banco de dados.
+
+\subsubsection{Leitura do \textit{Script}}
+
+A importação é feita em quatro etapas:
+
+\begin{enumerate}
+    \item Separação das instruções: o \textit{script} é percorrido uma vez, e as suas instruções são separadas pelos pontos e vírgulas que estão fora de aspas e de comentários. Os comentários são descartados.
+    \item Seleção das instruções: expressões regulares reconhecem as instruções \texttt{CREATE TABLE} e \texttt{ALTER TABLE} e extraem o nome da tabela. As demais, como \texttt{INSERT} e \texttt{CREATE INDEX}, são ignoradas.
+    \item Análise sintática: as definições de colunas e as restrições são analisadas pelo JSqlParser, biblioteca de código aberto construída com o gerador de analisadores JavaCC, que converte uma instrução SQL em uma árvore de objetos Java \cite{JSqlParser}.
+    \item Conversão: os objetos obtidos são convertidos em tabelas e relacionamentos do diagrama. As chaves estrangeiras só são resolvidas depois que todo o \textit{script} é lido, de modo que podem se referir a tabelas declaradas depois delas.
+\end{enumerate}
+
+A importação aceita tanto os \textit{scripts} escritos à mão quanto os gerados por ferramentas como o \texttt{mysqldump}, com nomes entre crases e opções após o fechamento da tabela. O JSqlParser, no entanto, rejeita a tabela inteira quando encontra uma construção que não reconhece. Duas decisões contornam esse comportamento. A primeira é um tratamento anterior à análise, no qual as restrições \texttt{CHECK} e os índices espaciais, que o diagrama não representa, são removidos, e as formas \texttt{UNIQUE INDEX} e \texttt{FOREIGN KEY} nomeada são reescritas em formas equivalentes que a biblioteca aceita. A segunda é a análise por partes. Se a tabela ainda for rejeitada, cada elemento dela é analisado em separado, acompanhado de uma coluna auxiliar que é descartada em seguida, e apenas os elementos que não podem ser lidos são perdidos.
+
+O que não pode ser representado é, em geral, informado em uma lista de avisos, exibida ao usuário depois da importação. Se nenhuma tabela puder ser lida, a importação é recusada e o diagrama não é alterado. Caso contrário, o conteúdo do \textit{script} substitui o diagrama inteiro, e as travas existentes são liberadas.
+
+\subsubsection{Escrita do \textit{Script}}
+
+A exportação percorre o modelo do diagrama e escreve, primeiro, uma instrução \texttt{CREATE TABLE} para cada tabela e, depois, uma instrução \texttt{ALTER TABLE} para cada chave estrangeira. Com as chaves separadas da criação das tabelas, a ordem em que estas são escritas é indiferente, inclusive quando uma se refere à outra. As demais decisões buscam um \textit{script} que o MySQL aceite sem alterações: os nomes são escritos entre crases, para que palavras reservadas, como \textit{order} e \textit{key}, possam ser usadas; os valores padrão são escritos de acordo com o tipo da coluna, com aspas nos textos e parênteses nas funções, exceto o \texttt{CURRENT\_TIMESTAMP} em colunas de data e hora; e as restrições recebem nomes formados pela tabela e pela coluna, sem repetição e limitados a 64 caracteres. Um relacionamento que não pode ser convertido em chave estrangeira, por exemplo porque a tabela referida não tem chave primária, é escrito como um comentário SQL.
+
+\subsubsection{Gramática Suportada}
+
+A Tabela~\ref{tab:gramatica-sql} apresenta o tratamento de cada elemento da linguagem nas duas operações. Os índices, as restrições \texttt{CHECK}, as ações referenciais (\texttt{ON DELETE} e \texttt{ON UPDATE}) e o tamanho dos tipos não fazem parte do modelo do diagrama. Eles são perdidos na importação sem que um aviso seja exibido, de modo que um esquema importado e exportado em seguida não é, necessariamente, igual ao original.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\caption{Tratamento dos elementos SQL na importação e na exportação}
+\label{tab:gramatica-sql}
+\small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{6.2cm}|>{\raggedright\arraybackslash}p{4.2cm}|}
+    \hline
+    \textbf{Elemento} & \textbf{Importação} & \textbf{Exportação} \\
+    \hline
+    Tipos de dados & Convertidos em tipos do editor, sem tamanho nem precisão. \texttt{FLOAT} e \texttt{DOUBLE} são lidos como \texttt{DECIMAL}, e os tipos sem correspondente, como \texttt{ENUM}, como \texttt{VARCHAR}, ambos com aviso & Tipo MySQL correspondente; \texttt{VARCHAR} sempre com 255 caracteres e \texttt{CHAR}, com 1 \\
+    \hline
+    \texttt{NOT NULL}, \texttt{UNIQUE}, \texttt{AUTO\_INCREMENT} e \texttt{DEFAULT} em uma coluna & Representados & Escritos na coluna \\
+    \hline
+    Chave primária de uma coluna & Representada & \texttt{PRIMARY KEY} \\
+    \hline
+    Chave primária composta & Todas as colunas são marcadas como chave, com aviso de que o editor só admite chaves de uma coluna & \texttt{PRIMARY KEY} com todas as colunas \\
+    \hline
+    Chave estrangeira de uma coluna & Relacionamento um-para-um, se a coluna for única ou a única da chave primária, ou um-para-muitos, nos demais casos & \texttt{ALTER TABLE ADD CONSTRAINT} \\
+    \hline
+    Chave estrangeira composta e \texttt{UNIQUE} de várias colunas & Não representadas, com aviso & --- \\
+    \hline
+    Índices (\texttt{KEY}, \texttt{INDEX}, \texttt{FULLTEXT} e \texttt{SPATIAL}) e \texttt{CHECK} & Ignorados, sem aviso & --- \\
+    \hline
+    \texttt{ON DELETE} e \texttt{ON UPDATE} & Ignorados, sem aviso & --- \\
+    \hline
+    \texttt{ALTER TABLE} & Lidas as operações \texttt{ADD} e \texttt{MODIFY}; as demais são ignoradas, com aviso & Apenas para as chaves estrangeiras \\
+    \hline
+    \end{tabular}
+\begin{center}
+    {\small Fonte: Elaborado pelo autor}
+\end{center}
+\end{table}
 
 \section{Testes e Validação do Protótipo}
 \label{sec:testes-validacao}
@@ -376,15 +470,15 @@ A Tabela~\ref{tab:testes-automatizados} apresenta a quantidade de testes automat
     \hline
     \textbf{Nível} & \textbf{Projeto} & \textbf{Ferramentas} & \textbf{Testes} \\
     \hline
-    Unitário & \textit{Back-end} & JUnit e Mockito & 350\textsuperscript{a} \\
+    Unidade & \textit{Back-end} & JUnit e Mockito & 481\textsuperscript{a} \\
     \hline
-    Integração & \textit{Back-end} & Spring Boot e H2 & 5 \\
+    Integração & \textit{Back-end} & Spring Boot e H2 & 9 \\
     \hline
-    Unitário & \textit{Front-end} & Jasmine e Karma & 636 \\
+    Unidade & \textit{Front-end} & Jasmine e Karma & 730 \\
     \hline
-    Sistema & Protótipo completo & Playwright & 7 \\
+    Sistema & Protótipo completo & Playwright & 11 \\
     \hline
-    \multicolumn{3}{|l|}{\textbf{Total}} & \textbf{998} \\
+    \multicolumn{3}{|l|}{\textbf{Total}} & \textbf{1.231} \\
     \hline
     \end{tabular}
 \begin{center}
@@ -404,39 +498,41 @@ A medição de cobertura atingiu 100\% em todos os indicadores nos dois projetos
     \hline
     \textbf{Pacote} & \textbf{Instruções} & \textbf{Ramos} & \textbf{Linhas} & \textbf{Métodos} & \textbf{Classes} \\
     \hline
-    com.erd.core.service           & 100\% & 100\% & 719/719 & 135/135 & 12/12 \\
+    com.erd.core.ddl               & 100\% & 100\% & 493/493 & 66/66 & 7/7 \\
     \hline
-    com.erd.core.config            & 100\% & 100\% & 131/131 & 31/31 & 8/8 \\
+    com.erd.core.service           & 100\% & 100\% & 670/670 & 164/164 & 15/15 \\
     \hline
-    com.erd.core.controller        & 100\% & 100\% & 136/136 & 36/36 & 7/7 \\
+    com.erd.core.config            & 100\% & 100\% & 132/132 & 32/32 & 8/8 \\
     \hline
-    com.erd.core.dto.response      & 100\% & --   & 130/130 & 71/71 & 7/7 \\
+    com.erd.core.controller        & 100\% & 100\% & 140/140 & 37/37 & 7/7 \\
     \hline
-    com.erd.core.dto.request       & 100\% & --   & 101/101 & 68/68 & 11/11 \\
+    com.erd.core.mapper            & 100\% & 100\% & 82/82 & 20/20 & 2/2 \\
+    \hline
+    com.erd.core.dto.response      & 100\% & --    & 142/142 & 77/77 & 8/8 \\
+    \hline
+    com.erd.core.dto.request       & 100\% & --    & 120/120 & 78/78 & 11/11 \\
+    \hline
+    com.erd.core.model.mongo       & 100\% & --    & 97/97 & 60/60 & 5/5 \\
     \hline
     com.erd.core.model             & 100\% & 100\% & 90/90 & 53/53 & 4/4 \\
     \hline
-    com.erd.core.dto               & 100\% & --   & 92/92 & 60/60 & 6/6 \\
+    com.erd.core.dto               & 100\% & --    & 92/92 & 60/60 & 6/6 \\
     \hline
     com.erd.core.filter            & 100\% & 100\% & 36/36 & 7/7 & 2/2 \\
     \hline
-    com.erd.core.mapper            & 100\% & --   & 28/28 & 11/11 & 4/4 \\
+    com.erd.core.dto.collaboration & 100\% & --    & 27/27 & 14/14 & 1/1 \\
     \hline
-    com.erd.core.dto.collaboration & 100\% & --   & 27/27 & 14/14 & 1/1 \\
+    com.erd.core.enumeration       & 100\% & --    & 6/6 & 3/3 & 3/3 \\
     \hline
-    com.erd.core.model.mongo       & 100\% & --   & 19/19 & 9/9 & 1/1 \\
+    com.erd.core.dto.error         & 100\% & --    & 11/11 & 6/6 & 1/1 \\
     \hline
-    com.erd.core.enumeration       & 100\% & --   & 4/4 & 2/2 & 2/2 \\
+    com.erd.core.exception         & 100\% & --    & 4/4 & 2/2 & 2/2 \\
     \hline
-    com.erd.core.dto.error         & 100\% & --   & 11/11 & 6/6 & 1/1 \\
+    com.erd.core.advice            & 100\% & --    & 2/2 & 2/2 & 1/1 \\
     \hline
-    com.erd.core.advice            & 100\% & --   & 2/2 & 2/2 & 1/1 \\
+    com.erd.core                   & 100\% & --    & 3/3 & 2/2 & 1/1 \\
     \hline
-    com.erd.core.exception         & 100\% & --   & 2/2 & 1/1 & 1/1 \\
-    \hline
-    com.erd.core                   & 100\% & --   & 3/3 & 2/2 & 1/1 \\
-    \hline
-    \textbf{Total} & \textbf{5.825/5.825} & \textbf{278/278} & \textbf{1.531/1.531} & \textbf{508/508} & \textbf{69/69} \\
+    \textbf{Total} & \textbf{9.029/9.029} & \textbf{556/556} & \textbf{2.147/2.147} & \textbf{683/683} & \textbf{84/84} \\
     \hline
     \end{tabular}%
 }
@@ -459,21 +555,19 @@ A Tabela~\ref{tab:cobertura-front-end} apresenta o relatório equivalente do \te
     \cline{2-9}
     & \textbf{Cob.} & \textbf{Qtd.} & \textbf{Cob.} & \textbf{Qtd.} & \textbf{Cob.} & \textbf{Qtd.} & \textbf{Cob.} & \textbf{Qtd.} \\
     \hline
-    app                              & 100\% & 23/23 & 100\% & 2/2 & 100\% & 10/10 & 100\% & 21/21 \\
+    app                              & 100\% & 22/22 & -- & 0/0 & 100\% & 10/10 & 100\% & 20/20 \\
     \hline
-    app/component/entity-edit-form   & 100\% & 55/55 & 100\% & 33/33 & 100\% & 15/15 & 100\% & 54/54 \\
+    app/component/entity-edit-form   & 100\% & 54/54 & 100\% & 33/33 & 100\% & 15/15 & 100\% & 53/53 \\
     \hline
     app/component/login              & 100\% & 18/18 & 100\% & 1/1 & 100\% & 5/5 & 100\% & 16/16 \\
     \hline
     app/component/modal/project      & 100\% & 194/194 & 100\% & 76/76 & 100\% & 48/48 & 100\% & 191/191 \\
     \hline
-    app/component/register           & 100\% & 22/22 & 100\% & 3/3 & 100\% & 5/5 & 100\% & 21/21 \\
-    \hline
-    app/component/side-bar           & 100\% & 95/95 & 100\% & 25/25 & 100\% & 33/33 & 100\% & 94/94 \\
+    app/component/side-bar           & 100\% & 94/94 & 100\% & 23/23 & 100\% & 33/33 & 100\% & 93/93 \\
     \hline
     app/component/table-editor       & 100\% & 30/30 & 100\% & 6/6 & 100\% & 9/9 & 100\% & 28/28 \\
     \hline
-    app/diagram                      & 100\% & 641/641 & 100\% & 228/228 & 100\% & 176/176 & 100\% & 592/592 \\
+    app/diagram                      & 100\% & 852/852 & 100\% & 296/296 & 100\% & 256/256 & 100\% & 779/779 \\
     \hline
     app/guards                       & 100\% & 27/27 & 100\% & 9/9 & 100\% & 7/7 & 100\% & 25/25 \\
     \hline
@@ -481,18 +575,18 @@ A Tabela~\ref{tab:cobertura-front-end} apresenta o relatório equivalente do \te
     \hline
     app/model/enum                   & 100\% & 13/13 & 100\% & 2/2 & 100\% & 1/1 & 100\% & 13/13 \\
     \hline
-    app/service                      & 100\% & 314/314 & 100\% & 112/112 & 100\% & 102/102 & 100\% & 295/295 \\
+    app/service                      & 100\% & 328/328 & 100\% & 117/117 & 100\% & 103/103 & 100\% & 309/309 \\
     \hline
-    app/shared                       & 100\% & 8/8 & 100\% & 0/0 & 100\% & 6/6 & 100\% & 7/7 \\
+    app/shared                       & 100\% & 8/8 & -- & 0/0 & 100\% & 6/6 & 100\% & 7/7 \\
     \hline
-    environments                     & 100\% & 1/1 & 100\% & 0/0 & 100\% & 0/0 & 100\% & 1/1 \\
+    environments                     & 100\% & 1/1 & -- & 0/0 & -- & 0/0 & 100\% & 1/1 \\
     \hline
-    \textbf{Total} & \textbf{100\%} & \textbf{1488/1488} & \textbf{100\%} & \textbf{512/512} & \textbf{100\%} & \textbf{428/428} & \textbf{100\%} & \textbf{1399/1399} \\
+    \textbf{Total} & \textbf{100\%} & \textbf{1.688/1.688} & \textbf{100\%} & \textbf{578/578} & \textbf{100\%} & \textbf{504/504} & \textbf{100\%} & \textbf{1.576/1.576} \\
     \hline
     \end{tabular}%
 }
 \begin{center}
-    {\small Cob.: cobertura; Qtd.: itens cobertos em relação ao total.}\\
+    {\small Cob.: cobertura; Qtd.: itens cobertos em relação ao total; --: diretório sem itens desse tipo.}\\
     {\small Fonte: Elaborado pelo autor}
 \end{center}
 \end{table}
@@ -510,25 +604,27 @@ A Tabela~\ref{tab:mutacao} apresenta o resultado do teste de mutação nos dois 
     \hline
     \textbf{Projeto} & \textbf{Mutantes avaliados} & \textbf{Mortos} & \textbf{Sobreviventes} & \textbf{\textit{Score}} \\
     \hline
-    \textit{Back-end} & 534 & 499 & 35 & 93,4\% \\
+    \textit{Back-end} & 952 & 921\textsuperscript{a} & 31 & 96,7\% \\
     \hline
-    \textit{Front-end} & 2.793\textsuperscript{a} & 2.253 & 540\textsuperscript{b} & 80,7\% \\
+    \textit{Front-end} & 3.071\textsuperscript{b} & 2.531 & 540\textsuperscript{c} & 82,4\% \\
     \hline
     \end{tabular}
 \begin{center}
-    {\small \textsuperscript{a} Dos 2.876 mutantes gerados, foram desconsiderados 49 que impediram a execução dos testes e 34 em trechos executados apenas no carregamento da aplicação, excluídos por configuração.}\\
-    {\small \textsuperscript{b} Inclui 2 mutantes em trechos que nenhum teste executa.}\\
+    {\small \textsuperscript{a} Inclui 9 mutantes que excederam o tempo limite de execução dos testes.}\\
+    {\small \textsuperscript{b} Dos 3.192 mutantes gerados, foram desconsiderados 86 que impediram a execução dos testes e 35 em trechos executados apenas no carregamento da aplicação, excluídos por configuração.}\\
+    {\small \textsuperscript{c} Inclui 2 mutantes em trechos que nenhum teste executa.}\\
     {\small Fonte: Elaborado pelo autor}
 \end{center}
 \end{table}
 
-No \textit{back-end}, os 35 mutantes sobreviventes se distribuem em quatro grupos: 14 removem chamadas que preenchem campos de objetos, como as que registram a unicidade, o valor padrão e a posição das tabelas na importação de \textit{scripts} SQL; 15 trocam o valor de retorno de um método por um valor vazio, nulo ou constante, entre eles dois que fazem verificações de permissão retornarem sempre verdadeiro; 5 invertem ou deslocam uma condição, entre elas a que define o instante de expiração do \textit{token} de renovação; e 1 altera um valor numérico usado no posicionamento das tabelas importadas.
+No \textit{back-end}, os 31 mutantes sobreviventes se distribuem em quatro grupos. Sete removem chamadas de métodos, das quais seis estão na configuração da aplicação, como a do provedor de autenticação e a do agendador dos sinais de atividade enviados pelo canal em tempo real, e uma registra o autoincremento das colunas na importação de \textit{scripts} SQL. Treze trocam o valor de retorno de um método por um valor vazio, nulo ou constante, entre eles dois que fazem verificações de permissão retornarem sempre verdadeiro. Dez deslocam o limite de uma comparação, oito delas na leitura e na escrita de \textit{scripts} SQL e duas na verificação da expiração do \textit{token} de renovação. O último altera uma operação aritmética usada na divisão de um \textit{script} SQL em comandos.
 
-No \textit{front-end}, os 540 mutantes não detectados concentram-se no componente do editor de diagramas (302) e no serviço que valida os \textit{scripts} SQL importados (72). Por tipo, 221 alteram o conteúdo de textos, dos quais 126 são mensagens escritas no console do navegador e os demais são valores como as cores associadas aos tipos de dados, os valores padrão dos atributos e os nomes usados para localizar chaves estrangeiras; 91 substituem uma condição por um valor fixo; 49 trocam chamadas de métodos sobre listas e textos; e os 179 restantes se distribuem entre outros 12 tipos de alteração.
+No \textit{front-end}, os 540 mutantes não detectados concentram-se no componente do editor de diagramas (305) e no serviço que valida os \textit{scripts} SQL importados (69). Por tipo, 221 alteram o conteúdo de textos, dos quais 127 estão em mensagens escritas no console do navegador e os demais em valores como as palavras reservadas verificadas na validação dos \textit{scripts} SQL, os valores iniciais dos formulários e dos atributos, os nomes usados para localizar chaves estrangeiras e as cores associadas aos tipos de dados; 88 substituem uma condição por um valor fixo; 47 trocam chamadas de métodos sobre listas e textos; e os 184 restantes se distribuem entre outros 12 tipos de alteração.
 
 \subsection{Testes de Sistema}
+\label{subsec:resultado-testes-sistema}
 
-A Tabela~\ref{tab:resultado-roteiro} apresenta o resultado do roteiro de testes de sistema (Tabela~\ref{tab:roteiro-testes}) nos ambientes local e publicado. Os sete casos foram aprovados nas três execuções em cada ambiente.
+A Tabela~\ref{tab:resultado-roteiro} apresenta o resultado do roteiro de testes de sistema (Tabela~\ref{tab:roteiro-testes}) nos ambientes local e publicado. Os onze casos foram aprovados nas três execuções em cada ambiente.
 
 \begin{table}[H]
 \centering
@@ -553,13 +649,21 @@ A Tabela~\ref{tab:resultado-roteiro} apresenta o resultado do roteiro de testes 
     \hline
     CT-07 & Aprovado (3/3) & Aprovado (3/3) \\
     \hline
+    CT-08 & Aprovado (3/3) & Aprovado (3/3) \\
+    \hline
+    CT-09 & Aprovado (3/3) & Aprovado (3/3) \\
+    \hline
+    CT-10 & Aprovado (3/3) & Aprovado (3/3) \\
+    \hline
+    CT-11 & Aprovado (3/3) & Aprovado (3/3) \\
+    \hline
     \end{tabular}
 \begin{center}
     {\small Fonte: Elaborado pelo autor}
 \end{center}
 \end{table}
 
-No caso CT-07, o tempo entre o encerramento da conexão do \textit{Editor} e a liberação da tabela para o \textit{Owner} foi registrado. No ambiente local, foi de 0,07 a 0,17 segundo em 6 medições. No ambiente publicado, as 9 medições se dividiram em dois grupos: 3 entre 4,5 e 6,6 segundos e 6 entre 31,0 e 31,1 segundos.
+No caso CT-07, o tempo entre o encerramento da conexão do \textit{Editor} e a liberação da tabela para o \textit{Owner} foi registrado em cada execução. Ele foi de 0,05 a 0,13 segundo no ambiente local e de 31,2 a 31,5 segundos no publicado. No caso CT-10, a tabela adicionada pelo \textit{Owner} apareceu para o \textit{Editor} em 46 milissegundos nas três execuções no ambiente local e entre 218 e 345 milissegundos no publicado, abaixo do limite de 1 segundo exigido pelo caso.
 
 \subsection{Desempenho da Colaboração em Tempo Real}
 
@@ -575,17 +679,17 @@ A Tabela~\ref{tab:latencia-protocolo} apresenta a latência de propagação medi
     \hline
     \textbf{Ambiente} & \textbf{Usuários} & \textbf{Entregas} & \textbf{Média} & \textbf{Desvio padrão} & \textbf{Mediana} & \textbf{P95} & \textbf{P99} & \textbf{Máximo} & \textbf{Perdas} \\
     \hline
-    Local & 2 & 100 & 8,1 & 0,7 & 7,9 & 9,4 & 10,8 & 11,1 & 0 \\
+    Local & 2 & 100 & 13,6 & 1,3 & 13,6 & 15,7 & 16,4 & 18,3 & 0 \\
     \hline
-    Local & 5 & 400 & 7,8 & 0,5 & 7,7 & 8,8 & 9,2 & 10,2 & 0 \\
+    Local & 5 & 400 & 13,3 & 1,3 & 13,5 & 15,0 & 16,1 & 16,5 & 0 \\
     \hline
-    Local & 10 & 900 & 7,9 & 1,1 & 7,7 & 8,8 & 14,9 & 15,2 & 0 \\
+    Local & 10 & 900 & 13,5 & 1,6 & 13,8 & 15,2 & 16,2 & 16,6 & 0 \\
     \hline
-    Publicado & 2 & 100 & 187,2 & 5,6 & 185,3 & 196,3 & 200,6 & 221,7 & 0 \\
+    Publicado & 2 & 100 & 168,5 & 9,6 & 166,0 & 177,8 & 181,7 & 252,7 & 0 \\
     \hline
-    Publicado & 5 & 400 & 178,6 & 19,6 & 178,9 & 192,3 & 251,9 & 481,9 & 0 \\
+    Publicado & 5 & 400 & 173,7 & 40,8 & 164,7 & 176,6 & 373,6 & 395,3 & 0 \\
     \hline
-    Publicado & 10 & 900 & 168,3 & 13,5 & 169,2 & 180,2 & 191,0 & 468,2 & 0 \\
+    Publicado & 10 & 900 & 172,0 & 23,5 & 168,4 & 183,8 & 364,1 & 466,4 & 0 \\
     \hline
     \end{tabular}%
 }
@@ -595,7 +699,7 @@ A Tabela~\ref{tab:latencia-protocolo} apresenta a latência de propagação medi
 \end{center}
 \end{table}
 
-Como referência para o ambiente publicado, o tempo de ida e volta de uma requisição simples ao servidor, pelo mesmo caminho, teve mediana de 204 milissegundos em 20 requisições. A Tabela~\ref{tab:latencia-percebida} apresenta a latência percebida pelo usuário, do clique em um navegador ao aparecimento da tabela no outro.
+Como referência para o ambiente publicado, o tempo de ida e volta de uma requisição simples ao servidor, pelo mesmo caminho, teve mediana de 192,5 milissegundos, com valores entre 176,1 e 222,3 milissegundos, em 20 requisições feitas por uma conexão já aberta, de modo que o tempo de abertura da conexão não está incluído. A Tabela~\ref{tab:latencia-percebida} apresenta a latência percebida pelo usuário, do clique em um navegador ao aparecimento da tabela no outro.
 
 \begin{table}[H]
 \centering
@@ -607,9 +711,9 @@ Como referência para o ambiente publicado, o tempo de ida e volta de uma requis
     \hline
     \textbf{Ambiente} & \textbf{Amostras} & \textbf{Média} & \textbf{Desvio padrão} & \textbf{Mediana} & \textbf{P95} & \textbf{Mínimo} & \textbf{Máximo} \\
     \hline
-    Local & 30 & 1.532 & 9 & 1.530 & 1.547 & 1.517 & 1.551 \\
+    Local & 30 & 26,9 & 6,2 & 26,5 & 36 & 17 & 49 \\
     \hline
-    Publicado & 30 & 1.707 & 10 & 1.706 & 1.720 & 1.691 & 1.722 \\
+    Publicado & 30 & 193,4 & 7,4 & 192,0 & 207 & 178 & 209 \\
     \hline
     \end{tabular}%
 }
@@ -631,7 +735,7 @@ A Figura~\ref{fig:tela-login} apresenta a tela de entrada da aplicação. O usu�
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/tela-de-login.jpeg}
+    \includegraphics[width=\textwidth]{figuras/interface/login-screen.jpeg}
     \caption{Tela de \textit{login}}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
@@ -666,7 +770,7 @@ Após o \textit{login}, o usuário é direcionado à tela principal da aplicaç�
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/tela-principal.jpeg}
+    \includegraphics[width=\textwidth]{figuras/interface/main-screen.jpeg}
     \caption{Tela principal com listagem de projetos}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
@@ -678,7 +782,7 @@ Ao acionar o botão de criação, é exibido o \textit{modal} apresentado na Fig
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/modal-de-criacao-de-projeto.jpeg}
+    \includegraphics[width=\textwidth]{figuras/interface/create-project-modal.jpeg}
     \caption{\textit{Modal} de criação de projeto}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
@@ -690,7 +794,7 @@ A Figura~\ref{fig:edicao-projeto} ilustra o \textit{modal} de edição de projet
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/modal-de-edicao-de-projeto.jpeg}
+    \includegraphics[width=\textwidth]{figuras/interface/edit-project-modal.jpeg}
     \caption{\textit{Modal} de edição de projeto e gerenciamento de equipe}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
@@ -702,7 +806,7 @@ A adição de um novo membro é realizada por meio de um \textit{modal} secundá
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/modal-de-adicao-de-membro-no-projeto.jpeg}
+    \includegraphics[width=\textwidth]{figuras/interface/add-project-member-modal.jpeg}
     \caption{\textit{Modal} de adição de membro ao projeto}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
@@ -714,11 +818,11 @@ A adição de um novo membro é realizada por meio de um \textit{modal} secundá
 \subsection{Editor de Diagramas}
 % ----------------------------------------------------------
 
-Ao selecionar um projeto no menu lateral, o usuário acessa o editor de diagramas. A Figura~\ref{fig:diagrama-vazio} apresenta o editor com um diagrama composto por três entidades e seus respectivos relacionamentos. A barra de ferramentas lateral disponibiliza as ações de modelagem: adição de entidade, definição do tipo de relacionamento e operações de importação e exportação SQL. No topo da tela, o papel do usuário no projeto é exibido em destaque.
+Ao selecionar um projeto no menu lateral, o usuário acessa o editor de diagramas. A Figura~\ref{fig:diagrama-vazio} apresenta o editor com um diagrama composto por seis entidades e seus respectivos relacionamentos. A barra de ferramentas lateral disponibiliza as ações de modelagem: adição de entidade, definição do tipo de relacionamento e operações de importação e exportação SQL. No topo da tela, o papel do usuário no projeto é exibido em destaque.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/tela-com-diagrama-simples.jpeg}
+    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-screen.jpeg}
     \caption{Editor de diagramas com entidades e relacionamentos}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
@@ -730,7 +834,7 @@ Ao adicionar ou selecionar uma entidade no \textit{canvas}, o \textit{modal} de 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/modal-de-edicao-da-tabela.jpeg}
+    \includegraphics[width=\textwidth]{figuras/interface/edit-table-modal.jpeg}
     \caption{\textit{Modal} de edição de entidade}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
@@ -742,7 +846,7 @@ A Figura~\ref{fig:diagrama-com-entidades} exibe o mesmo diagrama com a legenda v
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/tela-com-diagrama-simples-e-com-legendas.jpeg}
+    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-with-legend-screen.jpeg}
     \caption{Editor de diagramas com legenda de tipos de dados}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
@@ -754,7 +858,7 @@ Quando um usuário acessa um projeto com o papel de \textit{Viewer}, o editor é
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/tela-com-diagrama-simples-no-perfil-viewer.jpeg}
+    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-viewer-role-screen.jpeg}
     \caption{Editor de diagramas no perfil \textit{Viewer}}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
@@ -762,11 +866,11 @@ Quando um usuário acessa um projeto com o papel de \textit{Viewer}, o editor é
     \label{fig:perfil-viewer}
 \end{figure}
 
-O mecanismo de bloqueio de entidades garante a consistência do diagrama durante sessões colaborativas simultâneas. Quando um colaborador inicia a edição de uma entidade, ela é bloqueada para os demais usuários conectados ao projeto. A Figura~\ref{fig:elemento-bloqueado} ilustra esse comportamento: a entidade \textit{employee} exibe uma borda tracejada indicando que está sendo editada por outro usuário, e uma notificação é exibida no topo da tela identificando o colaborador responsável pela edição.
+Quando um colaborador inicia a edição de uma entidade, ela é bloqueada para os demais usuários conectados ao projeto, e a Figura~\ref{fig:elemento-bloqueado} mostra como a interface indica esse bloqueio. Nela, a entidade \textit{customers} exibe uma borda tracejada indicando que está sendo editada por outro usuário, e uma notificação é exibida no topo da tela identificando o colaborador responsável pela edição.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/tela-com-diagrama-simples-mostrando-elemento-bloqueado-por-outro-usuario.jpeg}
+    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-locked-element-screen.jpeg}
     \caption{Entidade bloqueada por outro colaborador durante edição simultânea}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
@@ -782,7 +886,7 @@ A importação é acionada pelo botão correspondente na barra de ferramentas la
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/tela-de-importacao-ddl.jpeg}
+    \includegraphics[width=\textwidth]{figuras/interface/ddl-import-screen.jpeg}
     \caption{Seleção do \textit{script} SQL para importação}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
@@ -790,23 +894,23 @@ A importação é acionada pelo botão correspondente na barra de ferramentas la
     \label{fig:importacao-ddl}
 \end{figure}
 
-Após o processamento do arquivo, a aplicação informa que a importação foi concluída com sucesso e recarrega o diagrama, como mostra a Figura~\ref{fig:importacao-sucesso}.
+Após o processamento do arquivo, a aplicação informa quantas tabelas e relacionamentos foram importados, como mostra a Figura~\ref{fig:importacao-sucesso}. Depois que o usuário confirma a mensagem, o diagrama é recarregado.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/alert-da-importacao-bem-sucedida.jpeg}
-    \caption{Confirmação de importação bem-sucedida}
+    \includegraphics[width=\textwidth]{figuras/interface/import-success-alert.jpeg}
+    \caption{Confirmação da importação, com o número de tabelas e de relacionamentos importados}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
     \end{center}
     \label{fig:importacao-sucesso}
 \end{figure}
 
-A Figura~\ref{fig:diagrama-importado} apresenta o diagrama resultante da importação de um \textit{script} com três tabelas relacionadas: \textit{customers}, \textit{orders} e \textit{order\_items}. As entidades, os atributos com seus tipos de dados e os relacionamentos definidos pelas chaves estrangeiras são reconstruídos automaticamente no \textit{canvas}, substituindo o conteúdo anterior do diagrama.
+A Figura~\ref{fig:diagrama-importado} apresenta o diagrama resultante dessa importação, com três tabelas relacionadas: \textit{customers}, \textit{products} e \textit{orders}. As entidades, os atributos com seus tipos de dados e os relacionamentos definidos pelas chaves estrangeiras são reconstruídos automaticamente no \textit{canvas}, substituindo o conteúdo anterior do diagrama.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/tela-com-diagrama-importado.jpeg}
+    \includegraphics[width=\textwidth]{figuras/interface/imported-diagram-screen.jpeg}
     \caption{Diagrama reconstruído a partir do \textit{script} SQL importado}
     \begin{center}
         {\small Fonte: Elaborado pelo autor}
@@ -814,47 +918,39 @@ A Figura~\ref{fig:diagrama-importado} apresenta o diagrama resultante da importa
     \label{fig:diagrama-importado}
 \end{figure}
 
-A exportação segue o caminho inverso. Ao acionar o botão de exportação, o diagrama é convertido em um \textit{script} SQL e o navegador solicita o local onde o arquivo será salvo, conforme a Figura~\ref{fig:exportacao-ddl}.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{figuras/interface/tela-de-exportacao-ddl.jpeg}
-    \caption{Salvamento do \textit{script} SQL exportado}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
-    \label{fig:exportacao-ddl}
-\end{figure}
+A exportação segue o caminho inverso. Ao acionar o botão de exportação, o diagrama é convertido em um \textit{script} SQL, que o navegador baixa como um arquivo.
 
 O Quadro~\ref{lst:ddl-exportado} apresenta o \textit{script} gerado pela exportação do diagrama da Figura~\ref{fig:diagrama-importado}. As tabelas são criadas com suas chaves primárias e, em seguida, os relacionamentos são declarados como restrições de chave estrangeira por meio de instruções \texttt{ALTER TABLE}.
 
 \begin{quadro}[H]
-    \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt]
-CREATE TABLE customers (
-    id INT AUTO_INCREMENT,
-    name VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    PRIMARY KEY (id)
+    \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt, breakatwhitespace=true]
+CREATE TABLE `customers` (
+    `id` INT AUTO_INCREMENT,
+    `name` VARCHAR(255) NOT NULL,
+    `email` VARCHAR(255) NOT NULL,
+    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`)
 );
 
-CREATE TABLE orders (
-    id INT AUTO_INCREMENT,
-    customer_id INT NOT NULL,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (id)
+CREATE TABLE `products` (
+    `id` INT AUTO_INCREMENT,
+    `name` VARCHAR(255) NOT NULL,
+    `price` DECIMAL NOT NULL,
+    PRIMARY KEY (`id`)
 );
 
-CREATE TABLE order_items (
-    id INT AUTO_INCREMENT,
-    order_id INT NOT NULL,
-    product_name VARCHAR(255) NOT NULL,
-    quantity INT NOT NULL,
-    PRIMARY KEY (id)
+CREATE TABLE `orders` (
+    `id` INT AUTO_INCREMENT,
+    `customer_id` INT NOT NULL,
+    `product_id` INT NOT NULL,
+    `quantity` INT NOT NULL DEFAULT 1,
+    `order_date` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`)
 );
 
-ALTER TABLE orders ADD CONSTRAINT fk_orders_customers FOREIGN KEY (customer_id) REFERENCES customers(id);
+ALTER TABLE `orders` ADD CONSTRAINT `fk_orders_customer_id` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`);
 
-ALTER TABLE order_items ADD CONSTRAINT fk_order_items_orders FOREIGN KEY (order_id) REFERENCES orders(id);
+ALTER TABLE `orders` ADD CONSTRAINT `fk_orders_product_id` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`);
     \end{lstlisting}
     \caption{\textit{Script} SQL gerado pela exportação do diagrama}
     \begin{center}
@@ -872,7 +968,7 @@ O código-fonte do protótipo está organizado em dois repositórios públicos n
     \item \textbf{\textit{Front-end}:} \url{https://github.com/waynesouza/erd-client}
 \end{itemize}
 
-A aplicação foi publicada na plataforma Render e pode ser acessada pelo navegador no endereço \url{https://erd-client.onrender.com}. Essa publicação é temporária: a aplicação permanecerá disponível até a conclusão deste trabalho e, após esse período, será retirada do ar. O código-fonte continuará disponível nos repositórios indicados acima.
+A aplicação foi publicada na plataforma Render \cite{RenderFree2026} e pode ser acessada pelo navegador no endereço \url{https://erd-client.onrender.com}. Essa publicação é temporária, e a aplicação será retirada do ar após a conclusão deste trabalho. O código-fonte continuará disponível nos repositórios indicados acima.
 
 Para a avaliação do protótipo, foram cadastradas as contas de teste apresentadas na Tabela~\ref{tab:usuarios-teste}.
 

@@ -3,37 +3,39 @@
 %
 \chapter{Introdução}
 
-O diagrama Entidade-Relacionamento (ER) é uma representação gráfica usada para projetar e modelar um banco de dados. Ele auxilia na visualização das entidades (objetos, coisas ou conceitos) envolvidas em um sistema, bem como os relacionamentos entre essas entidades. 
-Um diagrama ER é composto por entidades, atributos e relacionamentos. Segundo \cite{Fundamentos2017}, as entidades são representadas por retângulos e correspondem a objetos do mundo real, como pessoa, lugar, objeto e assim por diante. Os atributos são características dessa entidade, como nome, idade, entre outros. Os relacionamentos são representados por linhas que mostram como a entidade está conectada com outras.
+O modelo Entidade-Relacionamento (ER), proposto por \citeonline{Chen1976} como base para uma visão unificada dos dados, descreve-os por meio de entidades, atributos e relacionamentos. \citeonline{Fundamentos2017} tratam-no como um modelo conceitual de dados e apresentam também o modelo Entidade-Relacionamento Estendido (EER), que acrescenta ao modelo ER conceitos como especialização e generalização.
 
-Existem diferentes tipos de relacionamentos em um diagrama ER, como relacionamento um-para-um, um-para-muitos e muitos-para-muitos. Esses relacionamentos ajudam a definir como as entidades estão associadas entre si.
-Além disso, é possível adicionar restrições e regras específicas ao diagrama, como chaves primária e estrangeira, que garantem a integridade dos registros no banco de dados.
+O termo EER é empregado ainda por ferramentas de projeto de bancos de dados, como o MySQL Workbench, para designar os diagramas em que os objetos do banco de dados são manipulados graficamente \cite{OracleWorkbenchEER2026}. É nesse sentido que o termo é adotado neste trabalho, conforme detalhado no Capítulo~\ref{chap:fundamentacao}. Nos diagramas EER construídos no protótipo, as entidades correspondem a tabelas, descritas por suas colunas, tipos de dados e chaves primárias e estrangeiras, e os relacionamentos entre elas podem ser do tipo um-para-um, um-para-muitos ou muitos-para-muitos.
 
-Dada a rapidez com a qual os dados estão crescendo no cenário atual, a evolução da modelagem de um banco de dados tornou-se cada vez mais imperativa. Com o avanço da tecnologia e o aumento significativo na geração de dados, torna-se essencial que as ferramentas usadas para modelar esses bancos estejam alinhadas às demandas modernas.
+A modelagem de um banco de dados faz parte do desenvolvimento de \textit{software} e, como outras atividades desse processo, pode ser realizada em equipe. Tanto para desenvolver a capacidade de programação quanto para participar de projetos maiores, as oportunidades de trabalho em equipe são frequentes e indispensáveis \cite{Hsu2021}. Segundo os autores, a colaboração em tempo real supera dificuldades do trabalho em grupo entre pessoas que não estão no mesmo local e, com isso, reduz as barreiras ao desenvolvimento de \textit{software} por vários usuários e em regiões diferentes.
 
-No ambiente de desenvolvimento e projeto, a colaboração em tempo real tornou-se essencial, segundo \cite{Hsu2021}. Isso permite uma maior interação e comunicação entre os membros da equipe, independentemente da distância física. Com as ferramentas adequadas, é possível compartilhar informações de maneira eficaz, colaborar na criação de conteúdo e acompanhar o progresso do projeto em tempo real.
+\citeonline{Inoue2014} descrevem a experiência de um grupo de bibliotecários que passou a trabalhar com ferramentas colaborativas, como as de videoconferência e de edição simultânea de documentos. Segundo os autores, as ferramentas escolhidas deram agilidade ao andamento dos trabalhos, que se tornaram visíveis para todos os membros, e instantaneidade à comunicação, além de encurtar distâncias e reduzir custos, como os das reuniões presenciais.
 
-Essas ferramentas colaborativas agilizam a troca de ideias, o trabalho em equipe e a resolução de problemas \cite{Inoue2014}. Permitem, por exemplo, a realização de reuniões virtuais, o debate de ideias, o compartilhamento de documentos e atualizações instantâneas. Com isso, membros da equipe permanecem alinhados e informados, evitando atrasos e retrabalhos.
+Conhecer o progresso do trabalho dos companheiros também é importante para \citeonline{Fuks2002}. Os autores afirmam que, ao trabalhar colaborativamente, um grupo pode, ao menos potencialmente, produzir resultados melhores do que os de seus membros atuando individualmente, mas que isso demanda um esforço adicional de coordenação.
 
-Ademais, a colaboração em tempo real promove a transparência e a visibilidade do projeto, uma vez que todos os envolvidos têm acesso à informação e podem acompanhar o progresso das atividades. Esse dinamismo contribui para um ambiente de trabalho mais eficiente, minimizando custos e otimizando a produtividade, conforme \cite{Fuks2002}.
+Esses trabalhos motivam o desenvolvimento de um modelador de diagramas EER colaborativo, no qual os membros de uma equipe possam editar o mesmo diagrama ao mesmo tempo e acompanhar as alterações uns dos outros.
 
- Portanto, o desenvolvimento de um modelador de diagramas ER colaborativo não é apenas oportuno, mas essencial para atender às demandas contemporâneas dos projetos de desenvolvimento de aplicações, garantindo que as soluções de banco de dados sejam robustas, eficientes e alinhadas com as necessidades de negócios em constante evolução.
- 
 %
 % == JUSTIFICATIVA ==
 %
 \section{Justificativa}
 
-Em um mundo digitalizado e interconectado, a excelência no projeto depende, em grande parte, da colaboração eficaz entre profissionais. A modelagem de um banco de dados, fundamental na arquitetura de um sistema, destaca-se nesse contexto. No entanto, o cenário atual revela uma carência de uma ferramenta acessível e colaborativa para a modelagem de diagramas ER. As alternativas disponíveis apresentam restrições, quer sejam de natureza funcional ou financeira. Por exemplo, algumas ferramentas, mesmo em seus pacotes mais elementares, possuem um custo elevado de aquisição e não disponibilizam todas as funcionalidades. Outras, em sua versão básica, não contemplam a opção para diagramas ER. Adicionalmente, a colaboração em tempo real, em certos casos, é limitada a um único usuário, relegando os demais a uma posição de mera visualização.
+Há poucas ferramentas acessíveis para a modelagem colaborativa de diagramas EER, pois as alternativas disponíveis apresentam restrições de natureza funcional ou financeira. Algumas cobram pelo uso mesmo em seus planos mais simples, que não incluem todas as funcionalidades. Outras, em sua versão básica, não oferecem diagramas EER. Em certos casos, ainda, a edição em tempo real é restrita a um único usuário, e os demais apenas visualizam o diagrama.
 
-Diante da velocidade da inovação tecnológica e da complexidade crescente dos sistemas, uma ferramenta que permite a simultaneidade de contribuição de vários usuários é essencial. Ela não apenas potencializa o tempo de desenvolvimento, mas também favorece a identificação de inconsistências ou pontos de melhorias. Esta agilidade torna-se ainda mais crucial considerando a expansão da solução em nuvem e banco de dados distribuído, onde a colaboração remota é uma realidade inevitável.
+Uma ferramenta que permita a contribuição simultânea de vários usuários pode reduzir o tempo de modelagem e favorecer a identificação de inconsistências e de pontos de melhoria, pois cada participante acompanha as alterações dos demais à medida que são feitas.
 
-O espectro dos beneficiários de tal ferramenta é vasto. Abrange desde um desenvolvedor ou arquiteto de sistema até o gestor de projeto, todos buscando um processo de modelagem mais ágil e coeso. Uma empresa com equipe dispersa geograficamente ou que opera sob metodologia ágil certamente verá um valor imensurável em uma plataforma que elimina barreira de comunicação e facilita a sinergia.
+Entre os potenciais usuários dessa ferramenta estão desenvolvedores, arquitetos de sistema e gestores de projeto que participam da modelagem de dados, em especial os que integram equipes geograficamente dispersas ou que adotam métodos ágeis.
 
-A longo prazo, a adoção de uma abordagem colaborativa na modelagem de diagramas ER tem o potencial de estabelecer um novo padrão na área. Com o reconhecimento de seu benefício, é provável que presenciemos uma transição para um método mais integrado, gerando transparência, eficácia e inovação. Ademais, à medida que uma tecnologia emergente, como a Inteligência Artificial, se integra ao processo, é plausível imaginar uma ferramenta que não apenas facilite a colaboração, mas também forneça sugestões e otimização automática, elevando a prática a um patamar inédito de sofisticação.
+%
+% == PERGUNTA DE PESQUISA E HIPÓTESE ==
+%
+\section{Pergunta de Pesquisa e Hipótese}
+\label{sec:pergunta-hipotese}
 
-Considerando as demandas e desafios contemporâneos do mercado, o desenvolvimento de uma ferramenta colaborativa para modelagem de um diagrama ER não é apenas uma resposta adequada, mas uma iniciativa visionária, preparando o terreno para a necessidade futura da indústria.
-	
+Diante desse cenário, este trabalho busca responder à seguinte pergunta de pesquisa: como reunir, em uma única ferramenta gratuita, a modelagem interativa de diagramas EER, a edição simultânea do mesmo diagrama por múltiplos usuários com papéis de acesso distintos e a importação e exportação de esquemas em \textit{Structured Query Language} (SQL)?
+
+Parte-se da hipótese de que é possível reunir esses recursos em uma aplicação \textit{web} com comunicação em tempo real entre cliente e servidor e controle de concorrência sobre os elementos do diagrama, superando as limitações de custo, de suporte a diagramas EER e de restrição da edição a um único usuário identificadas nas ferramentas semelhantes.
+
 %
 % == OBJETIVOS ==
 %
@@ -41,14 +43,14 @@ Considerando as demandas e desafios contemporâneos do mercado, o desenvolviment
 
 \subsection{Objetivo Geral}
 
-Desenvolver um protótipo de modelador de diagramas ER colaborativo para a modelagem de bancos de dados, permitindo contribuições simultâneas de diversos usuários.
+Desenvolver um protótipo de modelador de diagramas EER colaborativo para a modelagem de bancos de dados, permitindo contribuições simultâneas de diversos usuários.
 
 \subsection{Objetivos Específicos}	
 
 \begin{enumerate}
     \item Modelar os dados de tabelas, relacionamentos, atributos, tipos de dados, posicionamento dos elementos na tela e outros. Além disso, persistir os dados em uma base de dados após a conclusão de uma sequência de ações.
-    \item Investigar a biblioteca GoJS, compreendendo suas capacidades, limitações e possíveis aplicações no contexto do modelador de diagramas ER colaborativo proposto.
-    \item Desenvolver uma interface que permita a múltiplos usuários trabalharem simultaneamente no mesmo diagrama ER, visualizando atualizações em tempo real.
+    \item Investigar bibliotecas de diagramação, compreendendo suas capacidades, limitações e possíveis aplicações no contexto do modelador de diagramas EER colaborativo proposto, para selecionar a que será adotada.
+    \item Desenvolver uma interface que permita a múltiplos usuários trabalharem simultaneamente no mesmo diagrama EER, visualizando atualizações em tempo real.
     \item Desenvolver mecanismos de autenticação e autorização, garantindo que apenas usuários autorizados possam acessar e modificar os diagramas.
-    \item Desenvolver a importação e a exportação de diagramas ER por meio de \textit{scripts} \textit{Structured Query Language} (SQL), permitindo construir o diagrama a partir de um esquema de banco de dados existente e obter o esquema correspondente a um diagrama modelado.
+    \item Desenvolver a importação e a exportação de diagramas EER por meio de \textit{scripts} SQL, permitindo construir o diagrama a partir de um esquema de banco de dados existente e obter o esquema correspondente a um diagrama modelado.
 \end{enumerate}
