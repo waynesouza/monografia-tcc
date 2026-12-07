@@ -186,15 +186,15 @@ O modelo conceitual define as entidades e relacionamentos de alto nível, repres
     \end{center}
 \end{figure}
 
-A passagem do modelo conceitual para os modelos de implementação seguiu a estratégia de persistência poliglota descrita na Subseção~\ref{subsec:modelagem-bases}, que distribui as entidades entre os dois SGBDs conforme a natureza dos dados. As entidades \textit{users}, \textit{teams} e \textit{projects}, que exigem integridade referencial, foram mapeadas para tabelas do PostgreSQL. As entidades \textit{diagrams}, \textit{entities}, \textit{attributes} e \textit{relationships}, que descrevem o conteúdo de cada diagrama, foram reunidas em um único documento do MongoDB por projeto. Por isso, o modelo lógico relacional não contém tabelas para essas quatro entidades. A Tabela~\ref{tab:mapeamento-modelos} resume essa correspondência.
+A passagem do modelo conceitual para os modelos de implementação seguiu a estratégia de persistência poliglota descrita na Subseção~\ref{subsec:modelagem-bases}, que distribui as entidades entre os dois SGBDs conforme a natureza dos dados. As entidades \textit{users}, \textit{teams} e \textit{projects}, que exigem integridade referencial, foram mapeadas para tabelas do PostgreSQL. As entidades \textit{diagrams}, \textit{entities}, \textit{attributes} e \textit{relationships}, que descrevem o conteúdo de cada diagrama, foram reunidas em um único documento do MongoDB por projeto. Por isso, o modelo lógico relacional não contém tabelas para essas quatro entidades. O Quadro~\ref{quadro:mapeamento-modelos} resume essa correspondência.
 
 O modelo lógico detalha a estrutura das tabelas e seus atributos, considerando as características do SGBD utilizado. O esquema relacional é composto por quatro tabelas (\textit{teams}, \textit{projects}, \textit{users} e \textit{refresh\_tokens}). A entidade \textit{teams}, que no modelo conceitual associa cada usuário a um projeto, tornou-se uma tabela com chaves estrangeiras para \textit{users} e \textit{projects} e com a coluna \textit{role}, que registra o papel do usuário naquele projeto (\textit{Owner}, \textit{Editor} ou \textit{Viewer}). A coluna \textit{role} da tabela \textit{users} tem outro propósito, o de registrar o perfil do usuário no sistema como um todo (\textit{USER}, atribuído no cadastro, ou \textit{ADMIN}), independentemente dos projetos de que ele participa. A tabela \textit{refresh\_tokens} não corresponde a uma entidade do domínio e, por isso, não aparece no modelo conceitual. Ela foi introduzida no modelo lógico para dar suporte ao mecanismo de autenticação descrito na Subseção~\ref{subsec:autenticacao}, armazenando o \textit{token} de renovação emitido para cada usuário autenticado, que é removido quando o usuário encerra a sessão. O modelo lógico também acrescenta atributos que não constam do modelo conceitual, como o nome e o sobrenome dos usuários (\textit{first\_name} e \textit{last\_name}) e a data de criação dos projetos (\textit{created\_at}).
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \renewcommand{\arraystretch}{1.5}
 \caption{Correspondência entre o modelo conceitual e os modelos de implementação}
-\label{tab:mapeamento-modelos}
+\label{quadro:mapeamento-modelos}
     \begin{tabulary}{\textwidth}{|L|c|L|}
     \hline
     \textbf{Entidade do modelo conceitual} & \textbf{SGBD} & \textbf{Estrutura na implementação} \\
@@ -219,7 +219,7 @@ O modelo lógico detalha a estrutura das tabelas e seus atributos, considerando 
 \begin{center}
     {\footnotesize Fonte: Elaborado pelo autor}
 \end{center}
-\end{table}
+\end{quadro}
 
 \begin{figure}[H]
     \centering
@@ -308,13 +308,13 @@ Dentre essas capacidades, a forma de representação dos dados teve papel centra
 
 A investigação também evidenciou limitações da GoJS. A primeira é o licenciamento, pois a biblioteca não é de código aberto e, sem uma chave de licença, exibe uma marca d'água sobre o diagrama, havendo uma modalidade gratuita para fins acadêmicos e não comerciais \cite{GoJSDeployment}. Essa condição atende ao escopo deste trabalho, mas representa um custo para uma eventual adoção comercial, conforme discutido nas limitações do protótipo. A segunda decorre da renderização em \textit{canvas}, na qual o conteúdo desenhado não fica disponível como elementos da página, de modo que não pode ser lido por tecnologias assistivas sem tratamento adicional \cite{KorenIvancevic2026} nem consultado pelos testes automatizados da mesma forma que os demais elementos da interface. Essa característica motivou o isolamento da renderização em componentes próprios, descrito na seção de testes, para que o restante da aplicação pudesse ser testado de forma independente. A terceira refere-se à integração com o mecanismo de detecção de mudanças do Angular, que exigiu cuidado adicional, conforme discutido no capítulo seguinte.
 
-A Tabela~\ref{tab:comparacao-bibliotecas} sintetiza a comparação entre as três alternativas investigadas.
+O Quadro~\ref{quadro:comparacao-bibliotecas} sintetiza a comparação entre as três alternativas investigadas.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \renewcommand{\arraystretch}{1.5}
 \caption{Comparação entre as alternativas investigadas para a área de desenho}
-\label{tab:comparacao-bibliotecas}
+\label{quadro:comparacao-bibliotecas}
     \begin{tabulary}{\textwidth}{|L|C|C|C|}
     \hline
     \textbf{Critério} & \textbf{GoJS} & \textbf{JointJS} & \textbf{Elementos próprios} \\
@@ -333,7 +333,7 @@ A Tabela~\ref{tab:comparacao-bibliotecas} sintetiza a comparação entre as trê
 \begin{center}
     {\footnotesize Fonte: Elaborado pelo autor}
 \end{center}
-\end{table}
+\end{quadro}
 
 Diante desses resultados, a GoJS foi adotada como biblioteca de diagramação do protótipo. A decisão se justifica por ela reunir, sem custo no contexto acadêmico, os recursos utilizados na modelagem EER do protótipo e por oferecer um modelo de dados que se integrou diretamente tanto ao esquema de persistência quanto ao mecanismo de colaboração em tempo real. As limitações identificadas, especialmente o licenciamento comercial, foram consideradas aceitáveis para um protótipo e são retomadas na discussão dos resultados como pontos de atenção para trabalhos futuros.
 
@@ -416,13 +416,13 @@ A exportação percorre o modelo do diagrama e escreve, primeiro, uma instruçã
 
 \subsubsection{Gramática Suportada}
 
-A Tabela~\ref{tab:gramatica-sql} apresenta o tratamento de cada elemento da linguagem nas duas operações. Os índices, as restrições \texttt{CHECK}, as ações referenciais (\texttt{ON DELETE} e \texttt{ON UPDATE}) e o tamanho dos tipos não fazem parte do modelo do diagrama. Eles são perdidos na importação sem que um aviso seja exibido, de modo que um esquema importado e exportado em seguida não é, necessariamente, igual ao original.
+O Quadro~\ref{quadro:gramatica-sql} apresenta o tratamento de cada elemento da linguagem nas duas operações. Os índices, as restrições \texttt{CHECK}, as ações referenciais (\texttt{ON DELETE} e \texttt{ON UPDATE}) e o tamanho dos tipos não fazem parte do modelo do diagrama. Eles são perdidos na importação sem que um aviso seja exibido, de modo que um esquema importado e exportado em seguida não é, necessariamente, igual ao original.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \renewcommand{\arraystretch}{1.3}
 \caption{Tratamento dos elementos SQL na importação e na exportação}
-\label{tab:gramatica-sql}
+\label{quadro:gramatica-sql}
 \small
     \begin{tabular}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{6.2cm}|>{\raggedright\arraybackslash}p{4.2cm}|}
     \hline
@@ -450,7 +450,7 @@ A Tabela~\ref{tab:gramatica-sql} apresenta o tratamento de cada elemento da ling
 \begin{center}
     {\footnotesize Fonte: Elaborado pelo autor}
 \end{center}
-\end{table}
+\end{quadro}
 
 \section{Testes e Validação do Protótipo}
 \label{sec:testes-validacao}
@@ -592,7 +592,7 @@ No \textit{front-end}, os 540 mutantes não detectados concentram-se no componen
 \subsection{Testes de Sistema}
 \label{subsec:resultado-testes-sistema}
 
-A Tabela~\ref{tab:resultado-roteiro} apresenta o resultado do roteiro de testes de sistema (Tabela~\ref{tab:roteiro-testes}) nos ambientes local e publicado. Os onze casos foram aprovados nas três execuções em cada ambiente.
+A Tabela~\ref{tab:resultado-roteiro} apresenta o resultado do roteiro de testes de sistema (Quadro~\ref{quadro:roteiro-testes}) nos ambientes local e publicado. Os onze casos foram aprovados nas três execuções em cada ambiente.
 
 \begin{table}[H]
 \centering
@@ -922,13 +922,13 @@ O código-fonte do protótipo está organizado em dois repositórios públicos n
 
 A aplicação foi publicada na plataforma Render \cite{RenderFree2026} e pode ser acessada pelo navegador no endereço \url{https://erd-client.onrender.com}. Essa publicação é temporária, e a aplicação será retirada do ar após a conclusão deste trabalho. O código-fonte continuará disponível nos repositórios indicados acima.
 
-Para a avaliação do protótipo, foram cadastradas as contas de teste apresentadas na Tabela~\ref{tab:usuarios-teste}.
+Para a avaliação do protótipo, foram cadastradas as contas de teste apresentadas no Quadro~\ref{quadro:usuarios-teste}.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \renewcommand{\arraystretch}{1.4}
 \caption{Contas de teste do protótipo}
-\label{tab:usuarios-teste}
+\label{quadro:usuarios-teste}
     \begin{tabular}{|l|l|l|}
     \hline
     \textbf{Perfil} & \textbf{\textit{E-mail}} & \textbf{Senha} \\
@@ -943,4 +943,4 @@ Para a avaliação do protótipo, foram cadastradas as contas de teste apresenta
 \begin{center}
     {\footnotesize Fonte: Elaborado pelo autor}
 \end{center}
-\end{table}
+\end{quadro}

@@ -188,13 +188,13 @@ As travas foram escolhidas em lugar da OT ou dos CRDTs, em primeiro lugar, pela 
 
 \subsection[Estratégia de Testes]{Estratégia de Testes}
 \label{subsec:estrategia-testes}
-A validação do protótipo foi organizada em três níveis de teste, de escopo crescente (Subseção~\ref{subsec:conceitos-testes}), complementados por uma avaliação da eficácia dos testes de unidade e por uma medição de desempenho da colaboração em tempo real. A Tabela~\ref{tab:niveis-teste} resume o que cada nível verifica, como os seus casos foram definidos e o que é exigido para considerá-lo aprovado.
+A validação do protótipo foi organizada em três níveis de teste, de escopo crescente (Subseção~\ref{subsec:conceitos-testes}), complementados por uma avaliação da eficácia dos testes de unidade e por uma medição de desempenho da colaboração em tempo real. O Quadro~\ref{quadro:niveis-teste} resume o que cada nível verifica, como os seus casos foram definidos e o que é exigido para considerá-lo aprovado.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \renewcommand{\arraystretch}{1.4}
 \caption{Níveis de teste do protótipo}
-\label{tab:niveis-teste}
+\label{quadro:niveis-teste}
     \begin{tabulary}{\textwidth}{|l|L|L|L|}
     \hline
     \textbf{Nível} & \textbf{O que verifica} & \textbf{Definição dos casos} & \textbf{Critério de aprovação} \\
@@ -209,7 +209,7 @@ A validação do protótipo foi organizada em três níveis de teste, de escopo 
 \begin{center}
     {\footnotesize Fonte: Elaborado pelo autor}
 \end{center}
-\end{table}
+\end{quadro}
 
 \subsubsection{Testes de Unidade}
 Os testes de unidade verificam cada unidade de código de forma isolada, com as dependências externas a ela, como os bancos de dados e a comunicação em tempo real, substituídas por versões simuladas. Os casos desse nível não foram derivados dos casos de uso. Eles foram escritos unidade a unidade, com o objetivo de exercitar todos os caminhos de execução de cada uma, e por isso a cobertura de código foi adotada como critério de completude, e o repositório rejeita qualquer atualização que reduza a cobertura abaixo de 100\%. No \textit{front-end}, o serviço de renderização dos diagramas e o componente que abre a conexão com o servidor, que dependem diretamente do GoJS e do SockJS, não fazem parte da medição. Esse critério indica que todo o código medido foi executado, mas não que os testes sejam eficazes em detectar defeitos \cite{Inozemtseva2014}; por isso, a eficácia deles foi avaliada à parte, pelo teste de mutação.
@@ -230,13 +230,13 @@ Por substituírem as dependências de cada unidade, os testes de unidade não ve
 \end{itemize}
 
 \subsubsection{Testes de Sistema}
-Os testes de sistema verificam o protótipo da forma como os usuários o utilizam. Cada caso foi derivado de um caso de uso do \hyperref[apx:caso-de-uso]{Apêndice A}. Como a colaboração é o objetivo central do trabalho, a prioridade foi dada aos casos de uso que envolvem mais de um usuário, que são a visualização e a edição do diagrama, em especial a regra de que as alterações são propagadas aos demais usuários conectados ao projeto, e a inclusão e a edição de tabelas. Em cada caso, o Google Chrome é aberto em sessões independentes, uma para cada membro do projeto, cada uma autenticada pela tela de \textit{login}; as ações são executadas em uma sessão, e o resultado é verificado nas demais. Cada caso usa um projeto próprio, e as tabelas de que ele precisa como pré-condição são criadas antes da abertura dos navegadores, pela importação de um \textit{script} SQL. Assim, cada caso depende apenas do comportamento que verifica. O roteiro, apresentado na Tabela~\ref{tab:roteiro-testes}, identifica cada caso de teste pelo prefixo CT seguido de um número e é executado automaticamente pelo Playwright.
+Os testes de sistema verificam o protótipo da forma como os usuários o utilizam. Cada caso foi derivado de um caso de uso do \hyperref[apx:caso-de-uso]{Apêndice A}. Como a colaboração é o objetivo central do trabalho, a prioridade foi dada aos casos de uso que envolvem mais de um usuário, que são a visualização e a edição do diagrama, em especial a regra de que as alterações são propagadas aos demais usuários conectados ao projeto, e a inclusão e a edição de tabelas. Em cada caso, o Google Chrome é aberto em sessões independentes, uma para cada membro do projeto, cada uma autenticada pela tela de \textit{login}; as ações são executadas em uma sessão, e o resultado é verificado nas demais. Cada caso usa um projeto próprio, e as tabelas de que ele precisa como pré-condição são criadas antes da abertura dos navegadores, pela importação de um \textit{script} SQL. Assim, cada caso depende apenas do comportamento que verifica. O roteiro, apresentado no Quadro~\ref{quadro:roteiro-testes}, identifica cada caso de teste pelo prefixo CT seguido de um número e é executado automaticamente pelo Playwright.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \renewcommand{\arraystretch}{1.4}
 \caption{Roteiro dos testes de sistema}
-\label{tab:roteiro-testes}
+\label{quadro:roteiro-testes}
 \resizebox{\textwidth}{!}{%
     \begin{tabular}{|l|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{4.6cm}|}
     \hline
@@ -269,7 +269,7 @@ Os testes de sistema verificam o protótipo da forma como os usuários o utiliza
 \begin{center}
     {\footnotesize Fonte: Elaborado pelo autor}
 \end{center}
-\end{table}
+\end{quadro}
 
 O roteiro foi executado três vezes consecutivas em cada um dos ambientes descritos na Subseção~\ref{subsec:medicao-desempenho}, o local e o publicado, para descartar resultados que dependessem do tempo de execução. Ao fim de cada caso, todas as sessões do navegador são fechadas, e o roteiro aguarda que o servidor perceba o encerramento das conexões, por 1 segundo no ambiente local e por 35 segundos no publicado. Essa espera impede que um caso interfira no seguinte, pois o servidor libera as travas de um usuário quando uma das suas conexões termina (Seção~\ref{sec:limitacoes}), e uma sessão deixada aberta por um caso poderia liberar a trava obtida pelo mesmo usuário no caso seguinte. O intervalo do ambiente publicado foi definido a partir de medições preliminares, nesse ambiente, do tempo que o servidor leva para liberar a trava de uma sessão encerrada. No caso CT-07, como o servidor só libera a tabela quando percebe que a conexão do \textit{Editor} terminou, o \textit{Owner} repete a tentativa de abri-la a cada segundo, por até 60 segundos, e o tempo até a liberação é registrado (Subseção~\ref{subsec:resultado-testes-sistema}).
 
