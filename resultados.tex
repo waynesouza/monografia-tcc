@@ -17,156 +17,156 @@ O ator \textit{Viewer}, apresentado na Figura~\ref{fig:caso-de-uso-viewer}, repr
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/viewer.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Viewer}}
+    \label{fig:caso-de-uso-viewer}
+    \includegraphics[width=15cm]{figuras/viewer.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:caso-de-uso-viewer}
 \end{figure}
 
 O ator \textit{Editor} herda as capacidades do \textit{Viewer} e adiciona a permissão de editar diagramas. Como o conjunto de casos de uso desse ator é extenso, o diagrama foi dividido em cinco partes\footnote{O diagrama completo do ator \textit{Editor} pode ser acessado em: \urlCasoDeUsoEditor.}, apresentadas nas Figuras~\ref{fig:caso-de-uso-editor-p1} a~\ref{fig:caso-de-uso-editor-p5}. A Figura~\ref{fig:caso-de-uso-editor-p1} apresenta o fluxo principal, em que a listagem de projetos inclui o \textit{login} e é estendida pela visualização do diagrama. A visualização, por sua vez, é estendida pela exportação do \textit{script} SQL e pela edição do diagrama, caso de uso que concentra as operações de modelagem detalhadas nas partes seguintes.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/editor-part1.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Editor} destacando o fluxo principal}
+    \label{fig:caso-de-uso-editor-p1}
+    \includegraphics[width=15cm]{figuras/editor-part1.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:caso-de-uso-editor-p1}
 \end{figure}
 
 A Figura~\ref{fig:caso-de-uso-editor-p2} detalha as operações sobre tabelas que estendem o CSU-07: adicionar, editar e remover. A edição de uma tabela sempre inclui a listagem dos seus atributos e pode ser estendida pela adição de um novo atributo.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/editor-part2.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Editor} destacando o gerenciamento de tabelas}
+    \label{fig:caso-de-uso-editor-p2}
+    \includegraphics[width=15cm]{figuras/editor-part2.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:caso-de-uso-editor-p2}
 \end{figure}
 
 A Figura~\ref{fig:caso-de-uso-editor-p3} dá continuidade ao CSU-20 da parte anterior, apresentando a edição e a remoção de atributos como extensões da listagem.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/editor-part3.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Editor} destacando o gerenciamento de atributos}
+    \label{fig:caso-de-uso-editor-p3}
+    \includegraphics[width=15cm]{figuras/editor-part3.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:caso-de-uso-editor-p3}
 \end{figure}
 
 A Figura~\ref{fig:caso-de-uso-editor-p4} retoma o CSU-07 e apresenta outras extensões da edição do diagrama: a adição e a remoção de relacionamentos entre entidades e o reposicionamento de elementos na área de desenho.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/editor-part4.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Editor} destacando o gerenciamento de relacionamentos e a movimentação de elementos}
+    \label{fig:caso-de-uso-editor-p4}
+    \includegraphics[width=15cm]{figuras/editor-part4.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:caso-de-uso-editor-p4}
 \end{figure}
 
 Por fim, a Figura~\ref{fig:caso-de-uso-editor-p5} apresenta a importação do \textit{script} SQL, que também estende o CSU-07.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/editor-part5.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Editor} destacando a importação SQL}
+    \label{fig:caso-de-uso-editor-p5}
+    \includegraphics[width=15cm]{figuras/editor-part5.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:caso-de-uso-editor-p5}
 \end{figure}
 
 O ator \textit{Owner} possui o conjunto mais amplo de permissões. Além de todos os casos de uso do \textit{Editor}, é o responsável pelo ciclo de vida dos projetos e pela gestão da equipe de colaboradores. Por reunir todas as funcionalidades do sistema, o seu diagrama foi dividido em sete partes\footnote{O diagrama completo do ator \textit{Owner} pode ser acessado em: \urlCasoDeUsoOwner.}, apresentadas nas Figuras~\ref{fig:caso-de-uso-owner-p1} a~\ref{fig:caso-de-uso-owner-p7}. A Figura~\ref{fig:caso-de-uso-owner-p1} mostra o ponto de partida, em que tanto a criação quanto a listagem de projetos incluem o \textit{login}, de modo que nenhuma ação é realizada sem autenticação.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/owner-part1.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Owner} destacando o \textit{login} e a criação e listagem de projetos}
+    \label{fig:caso-de-uso-owner-p1}
+    \includegraphics[width=15cm]{figuras/owner-part1.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:caso-de-uso-owner-p1}
 \end{figure}
 
 A Figura~\ref{fig:caso-de-uso-owner-p2} apresenta as extensões da listagem de projetos voltadas à sua gestão: a remoção e a edição do projeto. A edição sempre inclui a listagem dos membros da equipe e pode ser estendida pela adição de novos membros. A listagem de membros, por sua vez, é estendida pela edição e pela remoção de um membro.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/owner-part2.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Owner} destacando a gestão do projeto e da equipe}
+    \label{fig:caso-de-uso-owner-p2}
+    \includegraphics[width=15cm]{figuras/owner-part2.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:caso-de-uso-owner-p2}
 \end{figure}
 
 A Figura~\ref{fig:caso-de-uso-owner-p3} dá continuidade ao CSU-09 e mostra que a edição de um membro é estendida pela alteração do seu papel de acesso no projeto.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/owner-part3.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Owner} destacando o gerenciamento de membros}
+    \label{fig:caso-de-uso-owner-p3}
+    \includegraphics[width=15cm]{figuras/owner-part3.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:caso-de-uso-owner-p3}
 \end{figure}
 
 A partir da Figura~\ref{fig:caso-de-uso-owner-p4}, o diagrama percorre as operações de modelagem, que são as mesmas do \textit{Editor}. A visualização do diagrama estende a listagem de projetos e é estendida pela exportação do \textit{script} SQL e pela edição do diagrama.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/owner-part4.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Owner} destacando a visualização e a edição do diagrama}
+    \label{fig:caso-de-uso-owner-p4}
+    \includegraphics[width=15cm]{figuras/owner-part4.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:caso-de-uso-owner-p4}
 \end{figure}
 
 A Figura~\ref{fig:caso-de-uso-owner-p5} apresenta as extensões do CSU-07 relativas às tabelas (adicionar, editar e remover) e a adição de relacionamentos. A edição de uma tabela sempre inclui a listagem dos seus atributos e pode ser estendida pela adição de um novo atributo.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/owner-part5.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Owner} destacando o gerenciamento de tabelas}
+    \label{fig:caso-de-uso-owner-p5}
+    \includegraphics[width=15cm]{figuras/owner-part5.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:caso-de-uso-owner-p5}
 \end{figure}
 
 A Figura~\ref{fig:caso-de-uso-owner-p6} dá continuidade ao CSU-20, apresentando a edição e a remoção de atributos como extensões da listagem.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/owner-part6.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Owner} destacando o gerenciamento de atributos}
+    \label{fig:caso-de-uso-owner-p6}
+    \includegraphics[width=15cm]{figuras/owner-part6.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:caso-de-uso-owner-p6}
 \end{figure}
 
 Por fim, a Figura~\ref{fig:caso-de-uso-owner-p7} reúne as demais extensões do CSU-07: a remoção de relacionamentos, o reposicionamento de elementos na área de desenho e a importação do \textit{script} SQL.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/owner-part7.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Owner} destacando relacionamentos, movimentação de elementos e importação SQL}
+    \label{fig:caso-de-uso-owner-p7}
+    \includegraphics[width=15cm]{figuras/owner-part7.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:caso-de-uso-owner-p7}
 \end{figure}
 
 \section{Modelos de Dados}
@@ -178,12 +178,12 @@ O modelo conceitual define as entidades e relacionamentos de alto nível, repres
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/erd-conceptual-model.png}
     \caption{Modelo conceitual do banco de dados}
+    \label{fig:modelo-conceitual}
+    \includegraphics[width=15cm]{figuras/erd-conceptual-model.png}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:modelo-conceitual}
 \end{figure}
 
 A passagem do modelo conceitual para os modelos de implementação seguiu a estratégia de persistência poliglota descrita na Subseção~\ref{subsec:modelagem-bases}, que distribui as entidades entre os dois SGBDs conforme a natureza dos dados. As entidades \textit{users}, \textit{teams} e \textit{projects}, que exigem integridade referencial, foram mapeadas para tabelas do PostgreSQL. As entidades \textit{diagrams}, \textit{entities}, \textit{attributes} e \textit{relationships}, que descrevem o conteúdo de cada diagrama, foram reunidas em um único documento do MongoDB por projeto. Por isso, o modelo lógico relacional não contém tabelas para essas quatro entidades. A Tabela~\ref{tab:mapeamento-modelos} resume essa correspondência.
@@ -223,29 +223,31 @@ O modelo lógico detalha a estrutura das tabelas e seus atributos, considerando 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/erd-diagram.png}
     \caption{Modelo lógico do banco de dados}
+    \label{fig:modelo-logico}
+    \includegraphics[width=15cm]{figuras/erd-diagram.png}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:modelo-logico}
 \end{figure}
 
 O esquema documental projetado para o MongoDB é composto por uma única coleção, chamada \textit{diagram}, na qual cada documento corresponde à entidade \textit{diagrams} do modelo conceitual e reúne o conteúdo de um diagrama. O documento possui seis campos: o identificador, o discriminador de classe, a referência ao projeto (\textit{projectId}), o número de revisão (\textit{revision}), incrementado sempre que o diagrama inteiro é substituído, como na importação de um \textit{script} SQL, e os campos \textit{linkData} e \textit{nodeData}, detalhados a seguir, que armazenam, como listas de subdocumentos, respectivamente os relacionamentos e as entidades do diagrama. Cada elemento de \textit{nodeData} corresponde a uma entidade do diagrama. A sua posição na área de desenho, representada no modelo conceitual por \textit{position\_x} e \textit{position\_y}, é registrada no campo \textit{location}, com coordenadas numéricas, e os seus atributos, na lista \textit{items}, que acrescenta ao nome e ao tipo as restrições de cada atributo. Os elementos que representam tabelas associativas, criadas para relacionamentos muitos-para-muitos, registram também as duas entidades associadas (\textit{firstEntityId} e \textit{secondEntityId}). Cada elemento de \textit{linkData} corresponde a um relacionamento e registra as entidades de origem e de destino (\textit{from} e \textit{to}), o tipo de relacionamento e a cardinalidade exibidos na ligação (\textit{text} e \textit{toText}) e a coluna que atua como chave estrangeira (\textit{fromColumn}). Como \textit{projectId} referencia uma tabela de outro SGBD, a integridade entre o diagrama e o projeto não é garantida pelo banco de dados, mas pela aplicação, que remove o documento do diagrama antes de excluir o projeto.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=6cm]{figuras/erd-mongodb.png}
     \caption{Esquema do banco de dados não relacional}
+    \label{fig:modelo-nosql}
+    \includegraphics[width=6cm]{figuras/erd-mongodb.png}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:modelo-nosql}
 \end{figure}
 
 Os campos \textit{linkData} e \textit{nodeData} possuem, na devida ordem, os seguintes formatos:
 
 \begin{quadro}[H]
+    \caption{Estrutura de dados do campo \textit{linkData}}
+    \label{lst:link-data}
     \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt]
     {
         "id": string,
@@ -256,14 +258,14 @@ Os campos \textit{linkData} e \textit{nodeData} possuem, na devida ordem, os seg
         "fromColumn": string      
     }
     \end{lstlisting}
-    \caption{Estrutura de dados do campo \textit{linkData}}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{lst:link-data}
 \end{quadro}
 
 \begin{quadro}[H]
+    \caption{Estrutura de dados do campo \textit{nodeData}}
+    \label{lst:node-data}
     \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt]
     {
         "id": string,
@@ -286,11 +288,9 @@ Os campos \textit{linkData} e \textit{nodeData} possuem, na devida ordem, os seg
         }
     }
     \end{lstlisting}
-    \caption{Estrutura de dados do campo \textit{nodeData}}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{lst:node-data}
 \end{quadro}
 
 \section{Investigação da Biblioteca de Diagramação}
@@ -343,12 +343,12 @@ O protótipo foi construído segundo a arquitetura cliente-servidor, composta po
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/architecture-diagram.png}
     \caption{Arquitetura do protótipo}
+    \label{fig:arquitetura}
+    \includegraphics[width=15cm]{figuras/architecture-diagram.png}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:arquitetura}
 \end{figure}
 
 A comunicação entre os módulos ocorre por dois canais distintos, as requisições HTTP para as operações de persistência e autenticação, e uma conexão persistente via WebSocket para a sincronização colaborativa em tempo real.
@@ -370,12 +370,12 @@ A Figura~\ref{fig:arquitetura-autenticacao} ilustra a arquitetura de autenticaç
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/authentication-authorization-diagram.png}
     \caption{Arquitetura de autenticação e autorização do \textit{back-end}}
+    \label{fig:arquitetura-autenticacao}
+    \includegraphics[width=\textwidth]{figuras/authentication-authorization-diagram.png}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:arquitetura-autenticacao}
 \end{figure}
 
 \subsection{Gerenciamento de Projetos e Equipes}
@@ -735,15 +735,17 @@ A Figura~\ref{fig:tela-login} apresenta a tela de entrada da aplicação. O usu�
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/login-screen.jpeg}
     \caption{Tela de \textit{login}}
+    \label{fig:tela-login}
+    \includegraphics[width=\textwidth]{figuras/interface/login-screen.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:tela-login}
 \end{figure}
 
 \begin{quadro}[H]
+    \caption{Comando para cadastro de usuário via API}
+    \label{lst:curl-cadastro}
     \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt]
 curl -X POST https://erd-core.onrender.com/api/user \
     -H "Content-Type: application/json" \
@@ -755,11 +757,9 @@ curl -X POST https://erd-core.onrender.com/api/user \
       "role": "USER"
     }'
     \end{lstlisting}
-    \caption{Comando para cadastro de usuário via API}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{lst:curl-cadastro}
 \end{quadro}
 
 % ----------------------------------------------------------
@@ -770,48 +770,48 @@ Após o \textit{login}, o usuário é direcionado à tela principal da aplicaç�
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/main-screen.jpeg}
     \caption{Tela principal com listagem de projetos}
+    \label{fig:tela-principal}
+    \includegraphics[width=\textwidth]{figuras/interface/main-screen.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:tela-principal}
 \end{figure}
 
 Ao acionar o botão de criação, é exibido o \textit{modal} apresentado na Figura~\ref{fig:criacao-projeto}. O usuário informa o nome e a descrição do projeto e confirma a operação. O projeto criado passa a aparecer imediatamente no menu lateral.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/create-project-modal.jpeg}
     \caption{\textit{Modal} de criação de projeto}
+    \label{fig:criacao-projeto}
+    \includegraphics[width=\textwidth]{figuras/interface/create-project-modal.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:criacao-projeto}
 \end{figure}
 
 A Figura~\ref{fig:edicao-projeto} ilustra o \textit{modal} de edição de projeto, que reúne em uma única tela a edição dos dados do projeto e o gerenciamento da equipe de colaboradores. A seção \textit{Team Members} lista os membros com seus respectivos papéis de acesso, e o \textit{Owner} pode adicionar ou remover colaboradores e alterar seus papéis. A tela também disponibiliza a opção de excluir o projeto.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/edit-project-modal.jpeg}
     \caption{\textit{Modal} de edição de projeto e gerenciamento de equipe}
+    \label{fig:edicao-projeto}
+    \includegraphics[width=\textwidth]{figuras/interface/edit-project-modal.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:edicao-projeto}
 \end{figure}
 
 A adição de um novo membro é realizada por meio de um \textit{modal} secundário, apresentado na Figura~\ref{fig:adicionar-membro}. O \textit{Owner} informa o \textit{e-mail} do colaborador e seleciona o papel de acesso a ser atribuído (\textit{Viewer} ou \textit{Editor}).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/add-project-member-modal.jpeg}
     \caption{\textit{Modal} de adição de membro ao projeto}
+    \label{fig:adicionar-membro}
+    \includegraphics[width=\textwidth]{figuras/interface/add-project-member-modal.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:adicionar-membro}
 \end{figure}
 
 % ----------------------------------------------------------
@@ -822,60 +822,60 @@ Ao selecionar um projeto no menu lateral, o usuário acessa o editor de diagrama
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-screen.jpeg}
     \caption{Editor de diagramas com entidades e relacionamentos}
+    \label{fig:diagrama-vazio}
+    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-screen.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:diagrama-vazio}
 \end{figure}
 
 Ao adicionar ou selecionar uma entidade no \textit{canvas}, o \textit{modal} de edição apresentado na Figura~\ref{fig:edicao-entidade} é exibido. O usuário define o nome da entidade e gerencia seus atributos por meio de uma tabela interativa. Para cada atributo, é possível configurar o nome, o tipo de dado e as restrições aplicáveis: chave primária, unicidade, obrigatoriedade, auto-incremento e valor padrão. Novos atributos são adicionados por meio do botão disponível no rodapé do \textit{modal}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/edit-table-modal.jpeg}
     \caption{\textit{Modal} de edição de entidade}
+    \label{fig:edicao-entidade}
+    \includegraphics[width=\textwidth]{figuras/interface/edit-table-modal.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:edicao-entidade}
 \end{figure}
 
 A Figura~\ref{fig:diagrama-com-entidades} exibe o mesmo diagrama com a legenda visível no \textit{canvas}. A legenda descreve o código de cores utilizado para representar os tipos de dados dos atributos e indica os marcadores de chave primária. O diagrama reflete em tempo real as alterações realizadas por qualquer colaborador conectado ao projeto.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-with-legend-screen.jpeg}
     \caption{Editor de diagramas com legenda de tipos de dados}
+    \label{fig:diagrama-com-entidades}
+    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-with-legend-screen.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:diagrama-com-entidades}
 \end{figure}
 
 Quando um usuário acessa um projeto com o papel de \textit{Viewer}, o editor é exibido em modo somente leitura. Conforme ilustra a Figura~\ref{fig:perfil-viewer}, a barra lateral de ferramentas é substituída por um indicador de visualização, impedindo qualquer operação de criação ou edição no diagrama. O papel atribuído ao usuário é exibido no topo da tela.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-viewer-role-screen.jpeg}
     \caption{Editor de diagramas no perfil \textit{Viewer}}
+    \label{fig:perfil-viewer}
+    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-viewer-role-screen.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:perfil-viewer}
 \end{figure}
 
 Quando um colaborador inicia a edição de uma entidade, ela é bloqueada para os demais usuários conectados ao projeto, e a Figura~\ref{fig:elemento-bloqueado} mostra como a interface indica esse bloqueio. Nela, a entidade \textit{customers} exibe uma borda tracejada indicando que está sendo editada por outro usuário, e uma notificação é exibida no topo da tela identificando o colaborador responsável pela edição.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-locked-element-screen.jpeg}
     \caption{Entidade bloqueada por outro colaborador durante edição simultânea}
+    \label{fig:elemento-bloqueado}
+    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-locked-element-screen.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:elemento-bloqueado}
 \end{figure}
 
 % ----------------------------------------------------------
@@ -886,36 +886,36 @@ A importação é acionada pelo botão correspondente na barra de ferramentas la
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/ddl-import-screen.jpeg}
     \caption{Seleção do \textit{script} SQL para importação}
+    \label{fig:importacao-ddl}
+    \includegraphics[width=\textwidth]{figuras/interface/ddl-import-screen.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:importacao-ddl}
 \end{figure}
 
 Após o processamento do arquivo, a aplicação informa quantas tabelas e relacionamentos foram importados, como mostra a Figura~\ref{fig:importacao-sucesso}. Depois que o usuário confirma a mensagem, o diagrama é recarregado.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/import-success-alert.jpeg}
     \caption{Confirmação da importação, com o número de tabelas e de relacionamentos importados}
+    \label{fig:importacao-sucesso}
+    \includegraphics[width=\textwidth]{figuras/interface/import-success-alert.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:importacao-sucesso}
 \end{figure}
 
 A Figura~\ref{fig:diagrama-importado} apresenta o diagrama resultante dessa importação, com três tabelas relacionadas: \textit{customers}, \textit{products} e \textit{orders}. As entidades, os atributos com seus tipos de dados e os relacionamentos definidos pelas chaves estrangeiras são reconstruídos automaticamente no \textit{canvas}, substituindo o conteúdo anterior do diagrama.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/imported-diagram-screen.jpeg}
     \caption{Diagrama reconstruído a partir do \textit{script} SQL importado}
+    \label{fig:diagrama-importado}
+    \includegraphics[width=\textwidth]{figuras/interface/imported-diagram-screen.jpeg}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{fig:diagrama-importado}
 \end{figure}
 
 A exportação segue o caminho inverso. Ao acionar o botão de exportação, o diagrama é convertido em um \textit{script} SQL, que o navegador baixa como um arquivo.
@@ -923,6 +923,8 @@ A exportação segue o caminho inverso. Ao acionar o botão de exportação, o d
 O Quadro~\ref{lst:ddl-exportado} apresenta o \textit{script} gerado pela exportação do diagrama da Figura~\ref{fig:diagrama-importado}. As tabelas são criadas com suas chaves primárias e, em seguida, os relacionamentos são declarados como restrições de chave estrangeira por meio de instruções \texttt{ALTER TABLE}.
 
 \begin{quadro}[H]
+    \caption{\textit{Script} SQL gerado pela exportação do diagrama}
+    \label{lst:ddl-exportado}
     \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt, breakatwhitespace=true]
 CREATE TABLE `customers` (
     `id` INT AUTO_INCREMENT,
@@ -952,11 +954,9 @@ ALTER TABLE `orders` ADD CONSTRAINT `fk_orders_customer_id` FOREIGN KEY (`custom
 
 ALTER TABLE `orders` ADD CONSTRAINT `fk_orders_product_id` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`);
     \end{lstlisting}
-    \caption{\textit{Script} SQL gerado pela exportação do diagrama}
     \begin{center}
         {\footnotesize Fonte: Elaborado pelo autor}
     \end{center}
-    \label{lst:ddl-exportado}
 \end{quadro}
 
 \section{Disponibilidade do Código-Fonte e da Aplicação}
