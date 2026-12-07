@@ -3,7 +3,7 @@
 \label{chap:fundamentacao}
 % ----------------------------------------------------------
 
-Este capítulo apresenta os conceitos que fundamentam o trabalho. As Seções~\ref{sec:modelagem-dados} e~\ref{sec:edicao-colaborativa} tratam da modelagem de dados e da edição colaborativa, com destaque para o controle de concorrência. As Seções~\ref{sec:comunicacao-tempo-real} a~\ref{sec:praticas-engenharia} reúnem os conceitos ligados à construção do protótipo: a comunicação em tempo real, a persistência de dados, a autenticação e as práticas de Engenharia de \textit{Software}. As decisões tomadas a partir deles são apresentadas no Capítulo~\ref{chap:metodologia}. Por fim, a Seção~\ref{sec:ferramentas-modelagem} descreve as ferramentas de modelagem de dados semelhantes, comparadas na Seção~\ref{sec:analise-comparativa}.
+Esta seção apresenta os conceitos que fundamentam o trabalho. As Seções~\ref{sec:modelagem-dados} e~\ref{sec:edicao-colaborativa} tratam da modelagem de dados e da edição colaborativa, com destaque para o controle de concorrência. As Seções~\ref{sec:comunicacao-tempo-real} a~\ref{sec:praticas-engenharia} reúnem os conceitos ligados à construção do protótipo: a comunicação em tempo real, a persistência de dados, a autenticação e as práticas de Engenharia de \textit{Software}. As decisões tomadas a partir deles são apresentadas na Seção~\ref{chap:metodologia}. Por fim, a Seção~\ref{sec:ferramentas-modelagem} descreve as ferramentas de modelagem de dados semelhantes, comparadas na Seção~\ref{sec:analise-comparativa}.
 
 \section[Modelagem de Dados e Diagramas EER]{Modelagem de Dados e Diagramas EER}
 \label{sec:modelagem-dados}
@@ -56,7 +56,7 @@ No \textit{Hypertext Transfer Protocol} (HTTP), a comunicação segue um ciclo d
 
 O WebSocket, padronizado em 2011, usa uma única conexão \textit{Transmission Control Protocol} (TCP) para o tráfego nos dois sentidos. A conexão começa com um \textit{handshake} e, depois dele, cada lado pode enviar dados quando quiser, independentemente do outro, o que permite ao servidor enviar mensagens sem que o cliente as solicite. A especificação cita, entre as aplicações a que o protocolo se destina, as de múltiplos usuários com edição simultânea \cite{RFC6455}.
 
-A vantagem do WebSocket depende da escala. Em um trabalho que comparou as abordagens por simulação, com 1 a 100 clientes, \citeonline{Souza2023} concluiu que a escolha da tecnologia de comunicação é pouco significativa com até 10 clientes conectados simultaneamente. Acima disso, o \textit{polling} e o \textit{long polling} passaram a apresentar menor vazão de mensagens e maior tempo de resposta e uso de recursos, enquanto o WebSocket manteve o desempenho. Com 100 clientes, a latência do \textit{long polling} ultrapassou 1.000~ms em dois minutos de simulação, e a do WebSocket permaneceu abaixo de 100~ms.
+A vantagem do WebSocket depende da escala. Em um trabalho que comparou as abordagens por simulação, com um a 100 clientes, \citeonline{Souza2023} concluiu que a escolha da tecnologia de comunicação é pouco significativa com até 10 clientes conectados simultaneamente. Acima disso, o \textit{polling} e o \textit{long polling} passaram a apresentar menor vazão de mensagens e maior tempo de resposta e uso de recursos, enquanto o WebSocket manteve o desempenho. Com 100 clientes, a latência do \textit{long polling} ultrapassou 1.000~ms em dois minutos de simulação, e a do WebSocket permaneceu abaixo de 100~ms.
 
 \section[Persistência de Dados]{Persistência de Dados}
 \label{sec:persistencia-dados}
@@ -133,11 +133,11 @@ O Vertabelo é uma ferramenta de modelagem de dados \textit{online} que engloba 
 
 A análise das ferramentas brModeloWeb, SqlDBM e Vertabelo revela diferentes abordagens para a modelagem de dados colaborativa. Enquanto o brModeloWeb oferece uma solução mais simples e focada em modelagem básica, o SqlDBM e o Vertabelo apresentam funcionalidades mais avançadas de colaboração, como edição em tempo real e controle de versão.
 
-\begin{table}[H]
+\begin{quadro}[H]
     \centering
     \renewcommand{\arraystretch}{1.5}
     \caption{Comparativo das Ferramentas}
-    \label{tabela:comparativo-ferramentas}
+    \label{quadro:comparativo-ferramentas}
         \begin{tabulary}{\textwidth}{|L|C|C|C|}
         \hline
         \textbf{Funcionalidade} & \textbf{brModeloWeb} & \textbf{SqlDBM} & \textbf{Vertabelo} \\
@@ -152,7 +152,7 @@ A análise das ferramentas brModeloWeb, SqlDBM e Vertabelo revela diferentes abo
         \hline
         \end{tabulary}
     \begin{center}
-        {\small \textsuperscript{a} Há licença acadêmica para estudantes e professores, mediante comprovação do vínculo com uma instituição de ensino.}\\
-        {\small Fonte: Elaborado pelo autor}
+        {\footnotesize \textsuperscript{a} Há licença acadêmica para estudantes e professores, mediante comprovação do vínculo com uma instituição de ensino.}\\
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
     \end{center}
-\end{table}
+\end{quadro}

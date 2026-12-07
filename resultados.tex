@@ -1,12 +1,13 @@
 % ----------------------------------------------------------
 \chapter{Resultados}
+\label{chap:resultados}
 % ----------------------------------------------------------
 
-Este capítulo apresenta os resultados obtidos ao longo do desenvolvimento do protótipo de modelador de diagramas EER colaborativo, na seguinte ordem: o diagrama de caso de uso, os modelos de dados, a investigação da biblioteca de diagramação, a arquitetura implementada, as funcionalidades do protótipo, os testes e a validação do protótipo, a interface do usuário e a disponibilidade do código-fonte e da aplicação.
+Esta seção apresenta os resultados obtidos ao longo do desenvolvimento do protótipo de modelador de diagramas EER colaborativo, na seguinte ordem: o diagrama de caso de uso, os modelos de dados, a investigação da biblioteca de diagramação, a arquitetura implementada, as funcionalidades do protótipo, os testes e a validação do protótipo, a interface do usuário e a disponibilidade do código-fonte e da aplicação.
 
 \section{Diagrama de Caso de Uso}
 
-O diagrama de caso de uso detalha as interações entre os atores e o sistema. Foram identificados três atores distintos, cada um representando um perfil de acesso diferente dentro da plataforma: \textit{Viewer}, \textit{Editor} e \textit{Owner}. Para preservar a legibilidade, os diagramas foram divididos em partes complementares, cada uma retomando o caso de uso que a conecta às demais. A especificação completa de cada caso de uso, identificado pelo prefixo CSU seguido de um número, encontra-se no \hyperref[apx:caso-de-uso]{Apêndice A}.
+O diagrama de caso de uso detalha as interações entre os atores e o sistema. Foram identificados três atores distintos, cada um representando um perfil de acesso diferente dentro da plataforma: \textit{Viewer}, \textit{Editor} e \textit{Owner}. Para preservar a legibilidade, os diagramas foram divididos em partes complementares, cada uma retomando o caso de uso que a conecta às demais. A especificação completa de cada caso de uso, identificado pelo prefixo CSU seguido de um número, encontra-se no \hyperref[apx:caso-de-uso]{APÊNDICE A}.
 
 % Os links contêm "#", que não pode aparecer em \url dentro de \footnote
 \urldef{\urlCasoDeUsoViewer}\url{https://excalidraw.com/#json=3hPCWIRcAVBBXBanascky,2XErJH4B4bmNwDk8wUHDSQ}
@@ -17,156 +18,160 @@ O ator \textit{Viewer}, apresentado na Figura~\ref{fig:caso-de-uso-viewer}, repr
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/viewer.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Viewer}}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:caso-de-uso-viewer}
+    \includegraphics[width=15cm]{figuras/viewer.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 O ator \textit{Editor} herda as capacidades do \textit{Viewer} e adiciona a permissão de editar diagramas. Como o conjunto de casos de uso desse ator é extenso, o diagrama foi dividido em cinco partes\footnote{O diagrama completo do ator \textit{Editor} pode ser acessado em: \urlCasoDeUsoEditor.}, apresentadas nas Figuras~\ref{fig:caso-de-uso-editor-p1} a~\ref{fig:caso-de-uso-editor-p5}. A Figura~\ref{fig:caso-de-uso-editor-p1} apresenta o fluxo principal, em que a listagem de projetos inclui o \textit{login} e é estendida pela visualização do diagrama. A visualização, por sua vez, é estendida pela exportação do \textit{script} SQL e pela edição do diagrama, caso de uso que concentra as operações de modelagem detalhadas nas partes seguintes.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/editor-part1.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Editor} destacando o fluxo principal}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:caso-de-uso-editor-p1}
+    \includegraphics[width=15cm]{figuras/editor-part1.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 A Figura~\ref{fig:caso-de-uso-editor-p2} detalha as operações sobre tabelas que estendem o CSU-07: adicionar, editar e remover. A edição de uma tabela sempre inclui a listagem dos seus atributos e pode ser estendida pela adição de um novo atributo.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/editor-part2.jpeg}
-    \caption{Diagrama de caso de uso do ator \textit{Editor} destacando o gerenciamento de tabelas}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
+    % Na lista de ilustrações, a entrada é quebrada antes da última palavra: inteira,
+    % ela ocupa a linha até o número da página, sem a linha pontilhada.
+    \caption[Diagrama de caso de uso do ator \textit{Editor} destacando o gerenciamento de\protect\newline tabelas]{Diagrama de caso de uso do ator \textit{Editor} destacando o gerenciamento de tabelas}
     \label{fig:caso-de-uso-editor-p2}
+    \includegraphics[width=15cm]{figuras/editor-part2.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 A Figura~\ref{fig:caso-de-uso-editor-p3} dá continuidade ao CSU-20 da parte anterior, apresentando a edição e a remoção de atributos como extensões da listagem.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/editor-part3.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Editor} destacando o gerenciamento de atributos}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:caso-de-uso-editor-p3}
+    \includegraphics[width=15cm]{figuras/editor-part3.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 A Figura~\ref{fig:caso-de-uso-editor-p4} retoma o CSU-07 e apresenta outras extensões da edição do diagrama: a adição e a remoção de relacionamentos entre entidades e o reposicionamento de elementos na área de desenho.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/editor-part4.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Editor} destacando o gerenciamento de relacionamentos e a movimentação de elementos}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:caso-de-uso-editor-p4}
+    \includegraphics[width=15cm]{figuras/editor-part4.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 Por fim, a Figura~\ref{fig:caso-de-uso-editor-p5} apresenta a importação do \textit{script} SQL, que também estende o CSU-07.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/editor-part5.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Editor} destacando a importação SQL}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:caso-de-uso-editor-p5}
+    \includegraphics[width=15cm]{figuras/editor-part5.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 O ator \textit{Owner} possui o conjunto mais amplo de permissões. Além de todos os casos de uso do \textit{Editor}, é o responsável pelo ciclo de vida dos projetos e pela gestão da equipe de colaboradores. Por reunir todas as funcionalidades do sistema, o seu diagrama foi dividido em sete partes\footnote{O diagrama completo do ator \textit{Owner} pode ser acessado em: \urlCasoDeUsoOwner.}, apresentadas nas Figuras~\ref{fig:caso-de-uso-owner-p1} a~\ref{fig:caso-de-uso-owner-p7}. A Figura~\ref{fig:caso-de-uso-owner-p1} mostra o ponto de partida, em que tanto a criação quanto a listagem de projetos incluem o \textit{login}, de modo que nenhuma ação é realizada sem autenticação.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/owner-part1.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Owner} destacando o \textit{login} e a criação e listagem de projetos}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:caso-de-uso-owner-p1}
+    \includegraphics[width=15cm]{figuras/owner-part1.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 A Figura~\ref{fig:caso-de-uso-owner-p2} apresenta as extensões da listagem de projetos voltadas à sua gestão: a remoção e a edição do projeto. A edição sempre inclui a listagem dos membros da equipe e pode ser estendida pela adição de novos membros. A listagem de membros, por sua vez, é estendida pela edição e pela remoção de um membro.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/owner-part2.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Owner} destacando a gestão do projeto e da equipe}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:caso-de-uso-owner-p2}
+    \includegraphics[width=15cm]{figuras/owner-part2.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 A Figura~\ref{fig:caso-de-uso-owner-p3} dá continuidade ao CSU-09 e mostra que a edição de um membro é estendida pela alteração do seu papel de acesso no projeto.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/owner-part3.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Owner} destacando o gerenciamento de membros}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:caso-de-uso-owner-p3}
+    \includegraphics[width=15cm]{figuras/owner-part3.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 A partir da Figura~\ref{fig:caso-de-uso-owner-p4}, o diagrama percorre as operações de modelagem, que são as mesmas do \textit{Editor}. A visualização do diagrama estende a listagem de projetos e é estendida pela exportação do \textit{script} SQL e pela edição do diagrama.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/owner-part4.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Owner} destacando a visualização e a edição do diagrama}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:caso-de-uso-owner-p4}
+    \includegraphics[width=15cm]{figuras/owner-part4.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 A Figura~\ref{fig:caso-de-uso-owner-p5} apresenta as extensões do CSU-07 relativas às tabelas (adicionar, editar e remover) e a adição de relacionamentos. A edição de uma tabela sempre inclui a listagem dos seus atributos e pode ser estendida pela adição de um novo atributo.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/owner-part5.jpeg}
-    \caption{Diagrama de caso de uso do ator \textit{Owner} destacando o gerenciamento de tabelas}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
+    % Na lista de ilustrações, a entrada é quebrada antes da última palavra: inteira,
+    % ela ocupa a linha até o número da página, sem a linha pontilhada.
+    \caption[Diagrama de caso de uso do ator \textit{Owner} destacando o gerenciamento de\protect\newline tabelas]{Diagrama de caso de uso do ator \textit{Owner} destacando o gerenciamento de tabelas}
     \label{fig:caso-de-uso-owner-p5}
+    \includegraphics[width=15cm]{figuras/owner-part5.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 A Figura~\ref{fig:caso-de-uso-owner-p6} dá continuidade ao CSU-20, apresentando a edição e a remoção de atributos como extensões da listagem.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/owner-part6.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Owner} destacando o gerenciamento de atributos}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:caso-de-uso-owner-p6}
+    \includegraphics[width=15cm]{figuras/owner-part6.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 Por fim, a Figura~\ref{fig:caso-de-uso-owner-p7} reúne as demais extensões do CSU-07: a remoção de relacionamentos, o reposicionamento de elementos na área de desenho e a importação do \textit{script} SQL.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/owner-part7.jpeg}
     \caption{Diagrama de caso de uso do ator \textit{Owner} destacando relacionamentos, movimentação de elementos e importação SQL}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:caso-de-uso-owner-p7}
+    \includegraphics[width=15cm]{figuras/owner-part7.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 \section{Modelos de Dados}
@@ -178,23 +183,25 @@ O modelo conceitual define as entidades e relacionamentos de alto nível, repres
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/erd-conceptual-model.png}
     \caption{Modelo conceitual do banco de dados}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:modelo-conceitual}
+    \includegraphics[width=15cm]{figuras/erd-conceptual-model.png}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
-A passagem do modelo conceitual para os modelos de implementação seguiu a estratégia de persistência poliglota descrita na Subseção~\ref{subsec:modelagem-bases}, que distribui as entidades entre os dois SGBDs conforme a natureza dos dados. As entidades \textit{users}, \textit{teams} e \textit{projects}, que exigem integridade referencial, foram mapeadas para tabelas do PostgreSQL. As entidades \textit{diagrams}, \textit{entities}, \textit{attributes} e \textit{relationships}, que descrevem o conteúdo de cada diagrama, foram reunidas em um único documento do MongoDB por projeto. Por isso, o modelo lógico relacional não contém tabelas para essas quatro entidades. A Tabela~\ref{tab:mapeamento-modelos} resume essa correspondência.
+A passagem do modelo conceitual para os modelos de implementação seguiu a estratégia de persistência poliglota descrita na Subseção~\ref{subsec:modelagem-bases}, que distribui as entidades entre os dois SGBDs conforme a natureza dos dados. As entidades \textit{users}, \textit{teams} e \textit{projects}, que exigem integridade referencial, foram mapeadas para tabelas do PostgreSQL. As entidades \textit{diagrams}, \textit{entities}, \textit{attributes} e \textit{relationships}, que descrevem o conteúdo de cada diagrama, foram reunidas em um único documento do MongoDB por projeto. Por isso, o modelo lógico relacional não contém tabelas para essas quatro entidades. O Quadro~\ref{quadro:mapeamento-modelos} resume essa correspondência.
 
 O modelo lógico detalha a estrutura das tabelas e seus atributos, considerando as características do SGBD utilizado. O esquema relacional é composto por quatro tabelas (\textit{teams}, \textit{projects}, \textit{users} e \textit{refresh\_tokens}). A entidade \textit{teams}, que no modelo conceitual associa cada usuário a um projeto, tornou-se uma tabela com chaves estrangeiras para \textit{users} e \textit{projects} e com a coluna \textit{role}, que registra o papel do usuário naquele projeto (\textit{Owner}, \textit{Editor} ou \textit{Viewer}). A coluna \textit{role} da tabela \textit{users} tem outro propósito, o de registrar o perfil do usuário no sistema como um todo (\textit{USER}, atribuído no cadastro, ou \textit{ADMIN}), independentemente dos projetos de que ele participa. A tabela \textit{refresh\_tokens} não corresponde a uma entidade do domínio e, por isso, não aparece no modelo conceitual. Ela foi introduzida no modelo lógico para dar suporte ao mecanismo de autenticação descrito na Subseção~\ref{subsec:autenticacao}, armazenando o \textit{token} de renovação emitido para cada usuário autenticado, que é removido quando o usuário encerra a sessão. O modelo lógico também acrescenta atributos que não constam do modelo conceitual, como o nome e o sobrenome dos usuários (\textit{first\_name} e \textit{last\_name}) e a data de criação dos projetos (\textit{created\_at}).
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \renewcommand{\arraystretch}{1.5}
-\caption{Correspondência entre o modelo conceitual e os modelos de implementação}
-\label{tab:mapeamento-modelos}
+% Na lista de quadros, a entrada é quebrada antes da última palavra: inteira, ela
+% ocupa a linha até o número da página, sem a linha pontilhada.
+\caption[Correspondência entre o modelo conceitual e os modelos de\protect\newline implementação]{Correspondência entre o modelo conceitual e os modelos de implementação}
+\label{quadro:mapeamento-modelos}
     \begin{tabulary}{\textwidth}{|L|c|L|}
     \hline
     \textbf{Entidade do modelo conceitual} & \textbf{SGBD} & \textbf{Estrutura na implementação} \\
@@ -217,35 +224,37 @@ O modelo lógico detalha a estrutura das tabelas e seus atributos, considerando 
     \hline
     \end{tabulary}
 \begin{center}
-    {\small Fonte: Elaborado pelo autor}
+    {\footnotesize Fonte: Elaborado pelo autor, 2026.}
 \end{center}
-\end{table}
+\end{quadro}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/erd-diagram.png}
     \caption{Modelo lógico do banco de dados}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:modelo-logico}
+    \includegraphics[width=15cm]{figuras/erd-diagram.png}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 O esquema documental projetado para o MongoDB é composto por uma única coleção, chamada \textit{diagram}, na qual cada documento corresponde à entidade \textit{diagrams} do modelo conceitual e reúne o conteúdo de um diagrama. O documento possui seis campos: o identificador, o discriminador de classe, a referência ao projeto (\textit{projectId}), o número de revisão (\textit{revision}), incrementado sempre que o diagrama inteiro é substituído, como na importação de um \textit{script} SQL, e os campos \textit{linkData} e \textit{nodeData}, detalhados a seguir, que armazenam, como listas de subdocumentos, respectivamente os relacionamentos e as entidades do diagrama. Cada elemento de \textit{nodeData} corresponde a uma entidade do diagrama. A sua posição na área de desenho, representada no modelo conceitual por \textit{position\_x} e \textit{position\_y}, é registrada no campo \textit{location}, com coordenadas numéricas, e os seus atributos, na lista \textit{items}, que acrescenta ao nome e ao tipo as restrições de cada atributo. Os elementos que representam tabelas associativas, criadas para relacionamentos muitos-para-muitos, registram também as duas entidades associadas (\textit{firstEntityId} e \textit{secondEntityId}). Cada elemento de \textit{linkData} corresponde a um relacionamento e registra as entidades de origem e de destino (\textit{from} e \textit{to}), o tipo de relacionamento e a cardinalidade exibidos na ligação (\textit{text} e \textit{toText}) e a coluna que atua como chave estrangeira (\textit{fromColumn}). Como \textit{projectId} referencia uma tabela de outro SGBD, a integridade entre o diagrama e o projeto não é garantida pelo banco de dados, mas pela aplicação, que remove o documento do diagrama antes de excluir o projeto.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=6cm]{figuras/erd-mongodb.png}
     \caption{Esquema do banco de dados não relacional}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:modelo-nosql}
+    \includegraphics[width=6cm]{figuras/erd-mongodb.png}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 Os campos \textit{linkData} e \textit{nodeData} possuem, na devida ordem, os seguintes formatos:
 
 \begin{quadro}[H]
+    \caption{Estrutura de dados do campo \textit{linkData}}
+    \label{lst:link-data}
     \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt]
     {
         "id": string,
@@ -256,14 +265,14 @@ Os campos \textit{linkData} e \textit{nodeData} possuem, na devida ordem, os seg
         "fromColumn": string      
     }
     \end{lstlisting}
-    \caption{Estrutura de dados do campo \textit{linkData}}
     \begin{center}
-        {\small Fonte: Elaborado pelo autor}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
     \end{center}
-    \label{lst:link-data}
 \end{quadro}
 
 \begin{quadro}[H]
+    \caption{Estrutura de dados do campo \textit{nodeData}}
+    \label{lst:node-data}
     \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt]
     {
         "id": string,
@@ -286,11 +295,9 @@ Os campos \textit{linkData} e \textit{nodeData} possuem, na devida ordem, os seg
         }
     }
     \end{lstlisting}
-    \caption{Estrutura de dados do campo \textit{nodeData}}
     \begin{center}
-        {\small Fonte: Elaborado pelo autor}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
     \end{center}
-    \label{lst:node-data}
 \end{quadro}
 
 \section{Investigação da Biblioteca de Diagramação}
@@ -306,15 +313,15 @@ A GoJS, por sua vez, é uma biblioteca comercial que realiza a renderização so
 
 Dentre essas capacidades, a forma de representação dos dados teve papel central na escolha. A GoJS separa o modelo do diagrama da sua apresentação visual e serializa esse modelo em JSON, na forma de uma lista de nós e de uma lista de ligações. Essa estrutura foi aproveitada diretamente no esquema documental do MongoDB, em que as listas de ligações e de nós correspondem aos campos \textit{linkData} e \textit{nodeData}, apresentados nos Quadros~\ref{lst:link-data} e~\ref{lst:node-data} e armazenados como listas de subdocumentos, sem que o modelo precise ser convertido em texto. Além disso, as alterações no modelo são agrupadas em transações e notificadas pela biblioteca, o que permitiu capturar cada modificação realizada por um colaborador e propagá-la aos demais por meio da conexão WebSocket.
 
-A investigação também evidenciou limitações da GoJS. A primeira é o licenciamento, pois a biblioteca não é de código aberto e, sem uma chave de licença, exibe uma marca d'água sobre o diagrama, havendo uma modalidade gratuita para fins acadêmicos e não comerciais \cite{GoJSDeployment}. Essa condição atende ao escopo deste trabalho, mas representa um custo para uma eventual adoção comercial, conforme discutido nas limitações do protótipo. A segunda decorre da renderização em \textit{canvas}, na qual o conteúdo desenhado não fica disponível como elementos da página, de modo que não pode ser lido por tecnologias assistivas sem tratamento adicional \cite{KorenIvancevic2026} nem consultado pelos testes automatizados da mesma forma que os demais elementos da interface. Essa característica motivou o isolamento da renderização em componentes próprios, descrito na seção de testes, para que o restante da aplicação pudesse ser testado de forma independente. A terceira refere-se à integração com o mecanismo de detecção de mudanças do Angular, que exigiu cuidado adicional, conforme discutido no capítulo seguinte.
+A investigação também evidenciou limitações da GoJS. A primeira é o licenciamento, pois a biblioteca não é de código aberto e, sem uma chave de licença, exibe uma marca d'água sobre o diagrama, havendo uma modalidade gratuita para fins acadêmicos e não comerciais \cite{GoJSDeployment}. Essa condição atende ao escopo deste trabalho, mas representa um custo para uma eventual adoção comercial, conforme discutido nas limitações do protótipo. A segunda decorre da renderização em \textit{canvas}, na qual o conteúdo desenhado não fica disponível como elementos da página, de modo que não pode ser lido por tecnologias assistivas sem tratamento adicional \cite{KorenIvancevic2026} nem consultado pelos testes automatizados da mesma forma que os demais elementos da interface. Essa característica motivou o isolamento da renderização em componentes próprios, descrito na seção de testes, para que o restante da aplicação pudesse ser testado de forma independente. A terceira refere-se à integração com o mecanismo de detecção de mudanças do Angular, que exigiu cuidado adicional, conforme discutido na Seção~\ref{chap:discussao}.
 
-A Tabela~\ref{tab:comparacao-bibliotecas} sintetiza a comparação entre as três alternativas investigadas.
+O Quadro~\ref{quadro:comparacao-bibliotecas} sintetiza a comparação entre as três alternativas investigadas.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \renewcommand{\arraystretch}{1.5}
 \caption{Comparação entre as alternativas investigadas para a área de desenho}
-\label{tab:comparacao-bibliotecas}
+\label{quadro:comparacao-bibliotecas}
     \begin{tabulary}{\textwidth}{|L|C|C|C|}
     \hline
     \textbf{Critério} & \textbf{GoJS} & \textbf{JointJS} & \textbf{Elementos próprios} \\
@@ -331,9 +338,9 @@ A Tabela~\ref{tab:comparacao-bibliotecas} sintetiza a comparação entre as trê
     \hline
     \end{tabulary}
 \begin{center}
-    {\small Fonte: Elaborado pelo autor}
+    {\footnotesize Fonte: Elaborado pelo autor, 2026.}
 \end{center}
-\end{table}
+\end{quadro}
 
 Diante desses resultados, a GoJS foi adotada como biblioteca de diagramação do protótipo. A decisão se justifica por ela reunir, sem custo no contexto acadêmico, os recursos utilizados na modelagem EER do protótipo e por oferecer um modelo de dados que se integrou diretamente tanto ao esquema de persistência quanto ao mecanismo de colaboração em tempo real. As limitações identificadas, especialmente o licenciamento comercial, foram consideradas aceitáveis para um protótipo e são retomadas na discussão dos resultados como pontos de atenção para trabalhos futuros.
 
@@ -343,12 +350,12 @@ O protótipo foi construído segundo a arquitetura cliente-servidor, composta po
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{figuras/architecture-diagram.png}
     \caption{Arquitetura do protótipo}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:arquitetura}
+    \includegraphics[width=15cm]{figuras/architecture-diagram.png}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 A comunicação entre os módulos ocorre por dois canais distintos, as requisições HTTP para as operações de persistência e autenticação, e uma conexão persistente via WebSocket para a sincronização colaborativa em tempo real.
@@ -370,12 +377,12 @@ A Figura~\ref{fig:arquitetura-autenticacao} ilustra a arquitetura de autenticaç
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/authentication-authorization-diagram.png}
     \caption{Arquitetura de autenticação e autorização do \textit{back-end}}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:arquitetura-autenticacao}
+    \includegraphics[width=\textwidth]{figuras/authentication-authorization-diagram.png}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 \subsection{Gerenciamento de Projetos e Equipes}
@@ -416,13 +423,13 @@ A exportação percorre o modelo do diagrama e escreve, primeiro, uma instruçã
 
 \subsubsection{Gramática Suportada}
 
-A Tabela~\ref{tab:gramatica-sql} apresenta o tratamento de cada elemento da linguagem nas duas operações. Os índices, as restrições \texttt{CHECK}, as ações referenciais (\texttt{ON DELETE} e \texttt{ON UPDATE}) e o tamanho dos tipos não fazem parte do modelo do diagrama. Eles são perdidos na importação sem que um aviso seja exibido, de modo que um esquema importado e exportado em seguida não é, necessariamente, igual ao original.
+O Quadro~\ref{quadro:gramatica-sql} apresenta o tratamento de cada elemento da linguagem nas duas operações. Os índices, as restrições \texttt{CHECK}, as ações referenciais (\texttt{ON DELETE} e \texttt{ON UPDATE}) e o tamanho dos tipos não fazem parte do modelo do diagrama. Eles são perdidos na importação sem que um aviso seja exibido, de modo que um esquema importado e exportado em seguida não é, necessariamente, igual ao original.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \renewcommand{\arraystretch}{1.3}
 \caption{Tratamento dos elementos SQL na importação e na exportação}
-\label{tab:gramatica-sql}
+\label{quadro:gramatica-sql}
 \small
     \begin{tabular}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{6.2cm}|>{\raggedright\arraybackslash}p{4.2cm}|}
     \hline
@@ -448,9 +455,9 @@ A Tabela~\ref{tab:gramatica-sql} apresenta o tratamento de cada elemento da ling
     \hline
     \end{tabular}
 \begin{center}
-    {\small Fonte: Elaborado pelo autor}
+    {\footnotesize Fonte: Elaborado pelo autor, 2026.}
 \end{center}
-\end{table}
+\end{quadro}
 
 \section{Testes e Validação do Protótipo}
 \label{sec:testes-validacao}
@@ -466,24 +473,21 @@ A Tabela~\ref{tab:testes-automatizados} apresenta a quantidade de testes automat
 \renewcommand{\arraystretch}{1.4}
 \caption{Testes automatizados por nível}
 \label{tab:testes-automatizados}
-    \begin{tabular}{|l|l|l|r|}
+    \begin{tabular}{l|l|l|r}
     \hline
     \textbf{Nível} & \textbf{Projeto} & \textbf{Ferramentas} & \textbf{Testes} \\
     \hline
     Unidade & \textit{Back-end} & JUnit e Mockito & 481\textsuperscript{a} \\
-    \hline
     Integração & \textit{Back-end} & Spring Boot e H2 & 9 \\
-    \hline
     Unidade & \textit{Front-end} & Jasmine e Karma & 730 \\
-    \hline
     Sistema & Protótipo completo & Playwright & 11 \\
     \hline
-    \multicolumn{3}{|l|}{\textbf{Total}} & \textbf{1.231} \\
+    \multicolumn{3}{l|}{\textbf{Total}} & \textbf{1.231} \\
     \hline
     \end{tabular}
 \begin{center}
-    {\small \textsuperscript{a} Inclui 11 testes que verificam as regras de acesso com a aplicação carregada.}\\
-    {\small Fonte: Elaborado pelo autor}
+    {\footnotesize \textsuperscript{a} Inclui 11 testes que verificam as regras de acesso com a aplicação carregada.}\\
+    {\footnotesize Fonte: Elaborado pelo autor, 2026.}
 \end{center}
 \end{table}
 
@@ -494,42 +498,26 @@ A medição de cobertura atingiu 100\% em todos os indicadores nos dois projetos
 \caption{Relatório de cobertura de código dos testes do \textit{back-end}}
 \label{tab:cobertura-back-end}
 \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|r|r|r|r|r|}
+    \begin{tabular}{l|r|r|r|r|r}
     \hline
     \textbf{Pacote} & \textbf{Instruções} & \textbf{Ramos} & \textbf{Linhas} & \textbf{Métodos} & \textbf{Classes} \\
     \hline
     com.erd.core.ddl               & 100\% & 100\% & 493/493 & 66/66 & 7/7 \\
-    \hline
     com.erd.core.service           & 100\% & 100\% & 670/670 & 164/164 & 15/15 \\
-    \hline
     com.erd.core.config            & 100\% & 100\% & 132/132 & 32/32 & 8/8 \\
-    \hline
     com.erd.core.controller        & 100\% & 100\% & 140/140 & 37/37 & 7/7 \\
-    \hline
     com.erd.core.mapper            & 100\% & 100\% & 82/82 & 20/20 & 2/2 \\
-    \hline
     com.erd.core.dto.response      & 100\% & --    & 142/142 & 77/77 & 8/8 \\
-    \hline
     com.erd.core.dto.request       & 100\% & --    & 120/120 & 78/78 & 11/11 \\
-    \hline
     com.erd.core.model.mongo       & 100\% & --    & 97/97 & 60/60 & 5/5 \\
-    \hline
     com.erd.core.model             & 100\% & 100\% & 90/90 & 53/53 & 4/4 \\
-    \hline
     com.erd.core.dto               & 100\% & --    & 92/92 & 60/60 & 6/6 \\
-    \hline
     com.erd.core.filter            & 100\% & 100\% & 36/36 & 7/7 & 2/2 \\
-    \hline
     com.erd.core.dto.collaboration & 100\% & --    & 27/27 & 14/14 & 1/1 \\
-    \hline
     com.erd.core.enumeration       & 100\% & --    & 6/6 & 3/3 & 3/3 \\
-    \hline
     com.erd.core.dto.error         & 100\% & --    & 11/11 & 6/6 & 1/1 \\
-    \hline
     com.erd.core.exception         & 100\% & --    & 4/4 & 2/2 & 2/2 \\
-    \hline
     com.erd.core.advice            & 100\% & --    & 2/2 & 2/2 & 1/1 \\
-    \hline
     com.erd.core                   & 100\% & --    & 3/3 & 2/2 & 1/1 \\
     \hline
     \textbf{Total} & \textbf{9.029/9.029} & \textbf{556/556} & \textbf{2.147/2.147} & \textbf{683/683} & \textbf{84/84} \\
@@ -537,8 +525,8 @@ A medição de cobertura atingiu 100\% em todos os indicadores nos dois projetos
     \end{tabular}%
 }
 \begin{center}
-    {\small -- Pacote sem ramos de decisão.}\\
-    {\small Fonte: Elaborado pelo autor}
+    {\footnotesize -- Pacote sem ramos de decisão.}\\
+    {\footnotesize Fonte: Elaborado pelo autor, 2026.}
 \end{center}
 \end{table}
 
@@ -549,36 +537,24 @@ A Tabela~\ref{tab:cobertura-front-end} apresenta o relatório equivalente do \te
 \caption{Relatório de cobertura de código dos testes do \textit{front-end}}
 \label{tab:cobertura-front-end}
 \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|r|r|r|r|r|r|r|r|}
+    \begin{tabular}{l|r|r|r|r|r|r|r|r}
     \hline
-    \multirow{2}{*}{\textbf{Diretório}} & \multicolumn{2}{c|}{\textbf{Instruções}} & \multicolumn{2}{c|}{\textbf{Ramos}} & \multicolumn{2}{c|}{\textbf{Funções}} & \multicolumn{2}{c|}{\textbf{Linhas}} \\
+    \multirow{2}{*}{\textbf{Diretório}} & \multicolumn{2}{c|}{\textbf{Instruções}} & \multicolumn{2}{c|}{\textbf{Ramos}} & \multicolumn{2}{c|}{\textbf{Funções}} & \multicolumn{2}{c}{\textbf{Linhas}} \\
     \cline{2-9}
     & \textbf{Cob.} & \textbf{Qtd.} & \textbf{Cob.} & \textbf{Qtd.} & \textbf{Cob.} & \textbf{Qtd.} & \textbf{Cob.} & \textbf{Qtd.} \\
     \hline
     app                              & 100\% & 22/22 & -- & 0/0 & 100\% & 10/10 & 100\% & 20/20 \\
-    \hline
     app/component/entity-edit-form   & 100\% & 54/54 & 100\% & 33/33 & 100\% & 15/15 & 100\% & 53/53 \\
-    \hline
     app/component/login              & 100\% & 18/18 & 100\% & 1/1 & 100\% & 5/5 & 100\% & 16/16 \\
-    \hline
     app/component/modal/project      & 100\% & 194/194 & 100\% & 76/76 & 100\% & 48/48 & 100\% & 191/191 \\
-    \hline
     app/component/side-bar           & 100\% & 94/94 & 100\% & 23/23 & 100\% & 33/33 & 100\% & 93/93 \\
-    \hline
     app/component/table-editor       & 100\% & 30/30 & 100\% & 6/6 & 100\% & 9/9 & 100\% & 28/28 \\
-    \hline
     app/diagram                      & 100\% & 852/852 & 100\% & 296/296 & 100\% & 256/256 & 100\% & 779/779 \\
-    \hline
     app/guards                       & 100\% & 27/27 & 100\% & 9/9 & 100\% & 7/7 & 100\% & 25/25 \\
-    \hline
     app/interceptor                  & 100\% & 47/47 & 100\% & 15/15 & 100\% & 11/11 & 100\% & 41/41 \\
-    \hline
     app/model/enum                   & 100\% & 13/13 & 100\% & 2/2 & 100\% & 1/1 & 100\% & 13/13 \\
-    \hline
     app/service                      & 100\% & 328/328 & 100\% & 117/117 & 100\% & 103/103 & 100\% & 309/309 \\
-    \hline
     app/shared                       & 100\% & 8/8 & -- & 0/0 & 100\% & 6/6 & 100\% & 7/7 \\
-    \hline
     environments                     & 100\% & 1/1 & -- & 0/0 & -- & 0/0 & 100\% & 1/1 \\
     \hline
     \textbf{Total} & \textbf{100\%} & \textbf{1.688/1.688} & \textbf{100\%} & \textbf{578/578} & \textbf{100\%} & \textbf{504/504} & \textbf{100\%} & \textbf{1.576/1.576} \\
@@ -586,8 +562,8 @@ A Tabela~\ref{tab:cobertura-front-end} apresenta o relatório equivalente do \te
     \end{tabular}%
 }
 \begin{center}
-    {\small Cob.: cobertura; Qtd.: itens cobertos em relação ao total; --: diretório sem itens desse tipo.}\\
-    {\small Fonte: Elaborado pelo autor}
+    {\footnotesize Cob.: cobertura; Qtd.: itens cobertos em relação ao total; --: diretório sem itens desse tipo.}\\
+    {\footnotesize Fonte: Elaborado pelo autor, 2026.}
 \end{center}
 \end{table}
 
@@ -600,20 +576,19 @@ A Tabela~\ref{tab:mutacao} apresenta o resultado do teste de mutação nos dois 
 \renewcommand{\arraystretch}{1.4}
 \caption{Resultado do teste de mutação}
 \label{tab:mutacao}
-    \begin{tabular}{|l|r|r|r|r|}
+    \begin{tabular}{l|r|r|r|r}
     \hline
     \textbf{Projeto} & \textbf{Mutantes avaliados} & \textbf{Mortos} & \textbf{Sobreviventes} & \textbf{\textit{Score}} \\
     \hline
     \textit{Back-end} & 952 & 921\textsuperscript{a} & 31 & 96,7\% \\
-    \hline
     \textit{Front-end} & 3.071\textsuperscript{b} & 2.531 & 540\textsuperscript{c} & 82,4\% \\
     \hline
     \end{tabular}
 \begin{center}
-    {\small \textsuperscript{a} Inclui 9 mutantes que excederam o tempo limite de execução dos testes.}\\
-    {\small \textsuperscript{b} Dos 3.192 mutantes gerados, foram desconsiderados 86 que impediram a execução dos testes e 35 em trechos executados apenas no carregamento da aplicação, excluídos por configuração.}\\
-    {\small \textsuperscript{c} Inclui 2 mutantes em trechos que nenhum teste executa.}\\
-    {\small Fonte: Elaborado pelo autor}
+    {\footnotesize \textsuperscript{a} Inclui nove mutantes que excederam o tempo limite de execução dos testes.}\\
+    {\footnotesize \textsuperscript{b} Dos 3.192 mutantes gerados, foram desconsiderados 86 que impediram a execução dos testes e 35 em trechos executados apenas no carregamento da aplicação, excluídos por configuração.}\\
+    {\footnotesize \textsuperscript{c} Inclui dois mutantes em trechos que nenhum teste executa.}\\
+    {\footnotesize Fonte: Elaborado pelo autor, 2026.}
 \end{center}
 \end{table}
 
@@ -624,42 +599,32 @@ No \textit{front-end}, os 540 mutantes não detectados concentram-se no componen
 \subsection{Testes de Sistema}
 \label{subsec:resultado-testes-sistema}
 
-A Tabela~\ref{tab:resultado-roteiro} apresenta o resultado do roteiro de testes de sistema (Tabela~\ref{tab:roteiro-testes}) nos ambientes local e publicado. Os onze casos foram aprovados nas três execuções em cada ambiente.
+A Tabela~\ref{tab:resultado-roteiro} apresenta o resultado do roteiro de testes de sistema (Quadro~\ref{quadro:roteiro-testes}) nos ambientes local e publicado. Os 11 casos foram aprovados nas três execuções em cada ambiente.
 
 \begin{table}[H]
 \centering
 \renewcommand{\arraystretch}{1.4}
 \caption{Resultado dos testes de sistema}
 \label{tab:resultado-roteiro}
-    \begin{tabular}{|l|c|c|}
+    \begin{tabular}{l|c|c}
     \hline
     \textbf{Caso} & \textbf{Ambiente local} & \textbf{Ambiente publicado} \\
     \hline
     CT-01 & Aprovado (3/3) & Aprovado (3/3) \\
-    \hline
     CT-02 & Aprovado (3/3) & Aprovado (3/3) \\
-    \hline
     CT-03 & Aprovado (3/3) & Aprovado (3/3) \\
-    \hline
     CT-04 & Aprovado (3/3) & Aprovado (3/3) \\
-    \hline
     CT-05 & Aprovado (3/3) & Aprovado (3/3) \\
-    \hline
     CT-06 & Aprovado (3/3) & Aprovado (3/3) \\
-    \hline
     CT-07 & Aprovado (3/3) & Aprovado (3/3) \\
-    \hline
     CT-08 & Aprovado (3/3) & Aprovado (3/3) \\
-    \hline
     CT-09 & Aprovado (3/3) & Aprovado (3/3) \\
-    \hline
     CT-10 & Aprovado (3/3) & Aprovado (3/3) \\
-    \hline
     CT-11 & Aprovado (3/3) & Aprovado (3/3) \\
     \hline
     \end{tabular}
 \begin{center}
-    {\small Fonte: Elaborado pelo autor}
+    {\footnotesize Fonte: Elaborado pelo autor, 2026.}
 \end{center}
 \end{table}
 
@@ -675,27 +640,22 @@ A Tabela~\ref{tab:latencia-protocolo} apresenta a latência de propagação medi
 \caption{Latência de propagação no nível do protocolo (ms)}
 \label{tab:latencia-protocolo}
 \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|c|r|r|r|r|r|r|r|r|}
+    \begin{tabular}{l|c|r|r|r|r|r|r|r|r}
     \hline
     \textbf{Ambiente} & \textbf{Usuários} & \textbf{Entregas} & \textbf{Média} & \textbf{Desvio padrão} & \textbf{Mediana} & \textbf{P95} & \textbf{P99} & \textbf{Máximo} & \textbf{Perdas} \\
     \hline
     Local & 2 & 100 & 13,6 & 1,3 & 13,6 & 15,7 & 16,4 & 18,3 & 0 \\
-    \hline
     Local & 5 & 400 & 13,3 & 1,3 & 13,5 & 15,0 & 16,1 & 16,5 & 0 \\
-    \hline
     Local & 10 & 900 & 13,5 & 1,6 & 13,8 & 15,2 & 16,2 & 16,6 & 0 \\
-    \hline
     Publicado & 2 & 100 & 168,5 & 9,6 & 166,0 & 177,8 & 181,7 & 252,7 & 0 \\
-    \hline
     Publicado & 5 & 400 & 173,7 & 40,8 & 164,7 & 176,6 & 373,6 & 395,3 & 0 \\
-    \hline
     Publicado & 10 & 900 & 172,0 & 23,5 & 168,4 & 183,8 & 364,1 & 466,4 & 0 \\
     \hline
     \end{tabular}%
 }
 \begin{center}
-    {\small P95 e P99: percentis 95 e 99.}\\
-    {\small Fonte: Elaborado pelo autor}
+    {\footnotesize P95 e P99: percentis 95 e 99.}\\
+    {\footnotesize Fonte: Elaborado pelo autor, 2026.}
 \end{center}
 \end{table}
 
@@ -707,19 +667,18 @@ Como referência para o ambiente publicado, o tempo de ida e volta de uma requis
 \caption{Latência percebida pelo usuário (ms)}
 \label{tab:latencia-percebida}
 \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|r|r|r|r|r|r|r|}
+    \begin{tabular}{l|r|r|r|r|r|r|r}
     \hline
     \textbf{Ambiente} & \textbf{Amostras} & \textbf{Média} & \textbf{Desvio padrão} & \textbf{Mediana} & \textbf{P95} & \textbf{Mínimo} & \textbf{Máximo} \\
     \hline
     Local & 30 & 26,9 & 6,2 & 26,5 & 36 & 17 & 49 \\
-    \hline
     Publicado & 30 & 193,4 & 7,4 & 192,0 & 207 & 178 & 209 \\
     \hline
     \end{tabular}%
 }
 \begin{center}
-    {\small P95: percentil 95.}\\
-    {\small Fonte: Elaborado pelo autor}
+    {\footnotesize P95: percentil 95.}\\
+    {\footnotesize Fonte: Elaborado pelo autor, 2026.}
 \end{center}
 \end{table}
 
@@ -735,15 +694,17 @@ A Figura~\ref{fig:tela-login} apresenta a tela de entrada da aplicação. O usu�
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/login-screen.jpeg}
     \caption{Tela de \textit{login}}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:tela-login}
+    \includegraphics[width=\textwidth]{figuras/interface/login-screen.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 \begin{quadro}[H]
+    \caption{Comando para cadastro de usuário via API}
+    \label{lst:curl-cadastro}
     \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt]
 curl -X POST https://erd-core.onrender.com/api/user \
     -H "Content-Type: application/json" \
@@ -755,11 +716,9 @@ curl -X POST https://erd-core.onrender.com/api/user \
       "role": "USER"
     }'
     \end{lstlisting}
-    \caption{Comando para cadastro de usuário via API}
     \begin{center}
-        {\small Fonte: Elaborado pelo autor}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
     \end{center}
-    \label{lst:curl-cadastro}
 \end{quadro}
 
 % ----------------------------------------------------------
@@ -770,48 +729,48 @@ Após o \textit{login}, o usuário é direcionado à tela principal da aplicaç�
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/main-screen.jpeg}
     \caption{Tela principal com listagem de projetos}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:tela-principal}
+    \includegraphics[width=\textwidth]{figuras/interface/main-screen.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 Ao acionar o botão de criação, é exibido o \textit{modal} apresentado na Figura~\ref{fig:criacao-projeto}. O usuário informa o nome e a descrição do projeto e confirma a operação. O projeto criado passa a aparecer imediatamente no menu lateral.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/create-project-modal.jpeg}
     \caption{\textit{Modal} de criação de projeto}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:criacao-projeto}
+    \includegraphics[width=\textwidth]{figuras/interface/create-project-modal.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 A Figura~\ref{fig:edicao-projeto} ilustra o \textit{modal} de edição de projeto, que reúne em uma única tela a edição dos dados do projeto e o gerenciamento da equipe de colaboradores. A seção \textit{Team Members} lista os membros com seus respectivos papéis de acesso, e o \textit{Owner} pode adicionar ou remover colaboradores e alterar seus papéis. A tela também disponibiliza a opção de excluir o projeto.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/edit-project-modal.jpeg}
     \caption{\textit{Modal} de edição de projeto e gerenciamento de equipe}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:edicao-projeto}
+    \includegraphics[width=\textwidth]{figuras/interface/edit-project-modal.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 A adição de um novo membro é realizada por meio de um \textit{modal} secundário, apresentado na Figura~\ref{fig:adicionar-membro}. O \textit{Owner} informa o \textit{e-mail} do colaborador e seleciona o papel de acesso a ser atribuído (\textit{Viewer} ou \textit{Editor}).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/add-project-member-modal.jpeg}
     \caption{\textit{Modal} de adição de membro ao projeto}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:adicionar-membro}
+    \includegraphics[width=\textwidth]{figuras/interface/add-project-member-modal.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 % ----------------------------------------------------------
@@ -822,60 +781,60 @@ Ao selecionar um projeto no menu lateral, o usuário acessa o editor de diagrama
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-screen.jpeg}
     \caption{Editor de diagramas com entidades e relacionamentos}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:diagrama-vazio}
+    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-screen.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 Ao adicionar ou selecionar uma entidade no \textit{canvas}, o \textit{modal} de edição apresentado na Figura~\ref{fig:edicao-entidade} é exibido. O usuário define o nome da entidade e gerencia seus atributos por meio de uma tabela interativa. Para cada atributo, é possível configurar o nome, o tipo de dado e as restrições aplicáveis: chave primária, unicidade, obrigatoriedade, auto-incremento e valor padrão. Novos atributos são adicionados por meio do botão disponível no rodapé do \textit{modal}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/edit-table-modal.jpeg}
     \caption{\textit{Modal} de edição de entidade}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:edicao-entidade}
+    \includegraphics[width=\textwidth]{figuras/interface/edit-table-modal.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 A Figura~\ref{fig:diagrama-com-entidades} exibe o mesmo diagrama com a legenda visível no \textit{canvas}. A legenda descreve o código de cores utilizado para representar os tipos de dados dos atributos e indica os marcadores de chave primária. O diagrama reflete em tempo real as alterações realizadas por qualquer colaborador conectado ao projeto.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-with-legend-screen.jpeg}
     \caption{Editor de diagramas com legenda de tipos de dados}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:diagrama-com-entidades}
+    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-with-legend-screen.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 Quando um usuário acessa um projeto com o papel de \textit{Viewer}, o editor é exibido em modo somente leitura. Conforme ilustra a Figura~\ref{fig:perfil-viewer}, a barra lateral de ferramentas é substituída por um indicador de visualização, impedindo qualquer operação de criação ou edição no diagrama. O papel atribuído ao usuário é exibido no topo da tela.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-viewer-role-screen.jpeg}
     \caption{Editor de diagramas no perfil \textit{Viewer}}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:perfil-viewer}
+    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-viewer-role-screen.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 Quando um colaborador inicia a edição de uma entidade, ela é bloqueada para os demais usuários conectados ao projeto, e a Figura~\ref{fig:elemento-bloqueado} mostra como a interface indica esse bloqueio. Nela, a entidade \textit{customers} exibe uma borda tracejada indicando que está sendo editada por outro usuário, e uma notificação é exibida no topo da tela identificando o colaborador responsável pela edição.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-locked-element-screen.jpeg}
     \caption{Entidade bloqueada por outro colaborador durante edição simultânea}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:elemento-bloqueado}
+    \includegraphics[width=\textwidth]{figuras/interface/simple-diagram-locked-element-screen.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 % ----------------------------------------------------------
@@ -886,36 +845,36 @@ A importação é acionada pelo botão correspondente na barra de ferramentas la
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/ddl-import-screen.jpeg}
     \caption{Seleção do \textit{script} SQL para importação}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:importacao-ddl}
+    \includegraphics[width=\textwidth]{figuras/interface/ddl-import-screen.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 Após o processamento do arquivo, a aplicação informa quantas tabelas e relacionamentos foram importados, como mostra a Figura~\ref{fig:importacao-sucesso}. Depois que o usuário confirma a mensagem, o diagrama é recarregado.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/import-success-alert.jpeg}
     \caption{Confirmação da importação, com o número de tabelas e de relacionamentos importados}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:importacao-sucesso}
+    \includegraphics[width=\textwidth]{figuras/interface/import-success-alert.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 A Figura~\ref{fig:diagrama-importado} apresenta o diagrama resultante dessa importação, com três tabelas relacionadas: \textit{customers}, \textit{products} e \textit{orders}. As entidades, os atributos com seus tipos de dados e os relacionamentos definidos pelas chaves estrangeiras são reconstruídos automaticamente no \textit{canvas}, substituindo o conteúdo anterior do diagrama.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/interface/imported-diagram-screen.jpeg}
     \caption{Diagrama reconstruído a partir do \textit{script} SQL importado}
-    \begin{center}
-        {\small Fonte: Elaborado pelo autor}
-    \end{center}
     \label{fig:diagrama-importado}
+    \includegraphics[width=\textwidth]{figuras/interface/imported-diagram-screen.jpeg}
+    \begin{center}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
+    \end{center}
 \end{figure}
 
 A exportação segue o caminho inverso. Ao acionar o botão de exportação, o diagrama é convertido em um \textit{script} SQL, que o navegador baixa como um arquivo.
@@ -923,6 +882,8 @@ A exportação segue o caminho inverso. Ao acionar o botão de exportação, o d
 O Quadro~\ref{lst:ddl-exportado} apresenta o \textit{script} gerado pela exportação do diagrama da Figura~\ref{fig:diagrama-importado}. As tabelas são criadas com suas chaves primárias e, em seguida, os relacionamentos são declarados como restrições de chave estrangeira por meio de instruções \texttt{ALTER TABLE}.
 
 \begin{quadro}[H]
+    \caption{\textit{Script} SQL gerado pela exportação do diagrama}
+    \label{lst:ddl-exportado}
     \begin{lstlisting}[frame=single, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt, breakatwhitespace=true]
 CREATE TABLE `customers` (
     `id` INT AUTO_INCREMENT,
@@ -952,11 +913,9 @@ ALTER TABLE `orders` ADD CONSTRAINT `fk_orders_customer_id` FOREIGN KEY (`custom
 
 ALTER TABLE `orders` ADD CONSTRAINT `fk_orders_product_id` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`);
     \end{lstlisting}
-    \caption{\textit{Script} SQL gerado pela exportação do diagrama}
     \begin{center}
-        {\small Fonte: Elaborado pelo autor}
+        {\footnotesize Fonte: Elaborado pelo autor, 2026.}
     \end{center}
-    \label{lst:ddl-exportado}
 \end{quadro}
 
 \section{Disponibilidade do Código-Fonte e da Aplicação}
@@ -970,13 +929,13 @@ O código-fonte do protótipo está organizado em dois repositórios públicos n
 
 A aplicação foi publicada na plataforma Render \cite{RenderFree2026} e pode ser acessada pelo navegador no endereço \url{https://erd-client.onrender.com}. Essa publicação é temporária, e a aplicação será retirada do ar após a conclusão deste trabalho. O código-fonte continuará disponível nos repositórios indicados acima.
 
-Para a avaliação do protótipo, foram cadastradas as contas de teste apresentadas na Tabela~\ref{tab:usuarios-teste}.
+Para a avaliação do protótipo, foram cadastradas as contas de teste apresentadas no Quadro~\ref{quadro:usuarios-teste}.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \renewcommand{\arraystretch}{1.4}
 \caption{Contas de teste do protótipo}
-\label{tab:usuarios-teste}
+\label{quadro:usuarios-teste}
     \begin{tabular}{|l|l|l|}
     \hline
     \textbf{Perfil} & \textbf{\textit{E-mail}} & \textbf{Senha} \\
@@ -989,6 +948,6 @@ Para a avaliação do protótipo, foram cadastradas as contas de teste apresenta
     \hline
     \end{tabular}
 \begin{center}
-    {\small Fonte: Elaborado pelo autor}
+    {\footnotesize Fonte: Elaborado pelo autor, 2026.}
 \end{center}
-\end{table}
+\end{quadro}

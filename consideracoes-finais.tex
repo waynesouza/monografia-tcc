@@ -2,22 +2,22 @@
 \chapter{Considerações Finais}
 % ----------------------------------------------------------
 
-O presente trabalho cumpriu com seus objetivos, confirmando a hipótese formulada na introdução (Seção~\ref{sec:pergunta-hipotese}). A plataforma resultante integra, em uma única solução gratuita, a modelagem interativa de esquemas de banco de dados, a colaboração em tempo real entre múltiplos usuários e operações de importação e exportação SQL, conjunto de capacidades que, dentre as ferramentas analisadas (Tabela~\ref{tab:comparacao}), não encontra equivalente gratuito.
+O presente trabalho cumpriu com seus objetivos, confirmando a hipótese formulada na introdução (Seção~\ref{sec:pergunta-hipotese}). A plataforma resultante integra, em uma única solução gratuita, a modelagem interativa de esquemas de banco de dados, a colaboração em tempo real entre múltiplos usuários e operações de importação e exportação SQL, conjunto de capacidades que, dentre as ferramentas analisadas (Quadro~\ref{quadro:comparacao}), não encontra equivalente gratuito.
 
-Os cinco objetivos específicos definidos na introdução foram atendidos. A Tabela~\ref{tab:objetivos-evidencias} relaciona cada um deles aos casos de uso que o detalham, descritos no \hyperref[apx:caso-de-uso]{Apêndice A}, e às figuras, tabelas e quadros que evidenciam o seu atendimento. O segundo objetivo, por ser de natureza investigativa, não corresponde a um caso de uso.
+Os cinco objetivos específicos definidos na introdução foram atendidos. O Quadro~\ref{quadro:objetivos-evidencias} relaciona cada um deles aos casos de uso que o detalham, descritos no \hyperref[apx:caso-de-uso]{APÊNDICE A}, e às figuras, tabelas e quadros que evidenciam o seu atendimento. O segundo objetivo, por ser de natureza investigativa, não corresponde a um caso de uso.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \renewcommand{\arraystretch}{1.4}
 \caption{Relação entre os objetivos específicos, os casos de uso e as evidências}
-\label{tab:objetivos-evidencias}
+\label{quadro:objetivos-evidencias}
     \begin{tabular}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{6.2cm}|}
     \hline
     \textbf{Objetivo específico} & \textbf{Casos de uso} & \textbf{Evidências} \\
     \hline
     1. Modelar e persistir os elementos do diagrama & CSU-06, CSU-07 e CSU-13 a CSU-22 & Figuras~\ref{fig:modelo-nosql} e~\ref{fig:diagrama-vazio} a~\ref{fig:diagrama-com-entidades}; Quadros~\ref{lst:link-data} e~\ref{lst:node-data}; Tabela~\ref{tab:resultado-roteiro} (CT-06 e CT-11) \\
     \hline
-    2. Investigar bibliotecas de diagramação & -- & Tabela~\ref{tab:comparacao-bibliotecas} \\
+    2. Investigar bibliotecas de diagramação & -- & Quadro~\ref{quadro:comparacao-bibliotecas} \\
     \hline
     3. Permitir a edição simultânea do mesmo diagrama por múltiplos usuários & CSU-07, CSU-13 e CSU-14 & Figuras~\ref{fig:arquitetura} e~\ref{fig:elemento-bloqueado}; Tabelas~\ref{tab:resultado-roteiro} (CT-01 a CT-03, CT-05 e CT-07 a CT-10), \ref{tab:latencia-protocolo} e~\ref{tab:latencia-percebida} \\
     \hline
@@ -27,9 +27,9 @@ Os cinco objetivos específicos definidos na introdução foram atendidos. A Tab
     \hline
     \end{tabular}
 \begin{center}
-    {\small Fonte: Elaborado pelo autor}
+    {\footnotesize Fonte: Elaborado pelo autor, 2026.}
 \end{center}
-\end{table}
+\end{quadro}
 
 O primeiro objetivo, de modelar e persistir os elementos do diagrama, foi atendido pelo editor interativo, que registra tabelas, atributos, tipos de dados, relacionamentos e posicionamentos e preserva o diagrama entre as sessões de trabalho. O segundo, de investigar bibliotecas de diagramação, foi cumprido pela análise apresentada na Seção~\ref{sec:investigacao-biblioteca}, que comparou a GoJS, a JointJS e o desenvolvimento de elementos gráficos próprios e fundamentou a adoção da GoJS para a exibição e a edição interativa dos diagramas. O terceiro, de permitir que múltiplos usuários trabalhem simultaneamente no mesmo diagrama, foi atendido pela comunicação em tempo real entre os colaboradores, que propaga as alterações de cada um aos demais e as combina elemento a elemento, de modo que alterações simultâneas em elementos diferentes não se sobrescrevam. O quarto, de garantir que apenas usuários autorizados acessem e modifiquem os diagramas, foi atendido pela autenticação por \textit{token} e pela verificação do perfil de cada usuário no projeto, tanto nas requisições ao servidor quanto na comunicação em tempo real. O quinto, de importar e exportar diagramas por meio de \textit{scripts} SQL, foi atendido pela construção do diagrama a partir de um \textit{script} no dialeto MySQL e pela geração do \textit{script} correspondente a um diagrama modelado.
 

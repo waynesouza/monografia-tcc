@@ -1,20 +1,21 @@
 % ----------------------------------------------------------
 \chapter{Discussão}
+\label{chap:discussao}
 % ----------------------------------------------------------
 
-Os resultados apresentados no capítulo anterior demonstram que o protótipo de modelador de diagramas EER colaborativo entregou um sistema funcional que integra modelagem de dados, colaboração em tempo real e controle de acesso em uma única plataforma \textit{web}. Este capítulo discute esses resultados. Ele compara o protótipo com as ferramentas analisadas no Capítulo~\ref{chap:fundamentacao}, avalia os testes e o desempenho do protótipo e discute os efeitos da estratégia de concorrência para os usuários. Em seguida, apresenta as ameaças à validade dos resultados, as dificuldades encontradas e as lições aprendidas, as limitações do protótipo e os trabalhos futuros.
+Os resultados apresentados na Seção~\ref{chap:resultados} demonstram que o protótipo de modelador de diagramas EER colaborativo entregou um sistema funcional que integra modelagem de dados, colaboração em tempo real e controle de acesso em uma única plataforma \textit{web}. Esta seção discute esses resultados. Ela compara o protótipo com as ferramentas analisadas na Seção~\ref{chap:fundamentacao}, avalia os testes e o desempenho do protótipo e discute os efeitos da estratégia de concorrência para os usuários. Em seguida, apresenta as ameaças à validade dos resultados, as dificuldades encontradas e as lições aprendidas, as limitações do protótipo e os trabalhos futuros.
 
 % ----------------------------------------------------------
 \section{Comparação com Ferramentas Existentes}
 % ----------------------------------------------------------
 
-A fim de contextualizar o protótipo desenvolvido, a Tabela~\ref{tab:comparacao} apresenta uma comparação entre o protótipo e as três ferramentas de modelagem de dados analisadas na fundamentação teórica: brModeloWeb, SqlDBM e Vertabelo.
+A fim de contextualizar o protótipo desenvolvido, o Quadro~\ref{quadro:comparacao} apresenta uma comparação entre o protótipo e as três ferramentas de modelagem de dados analisadas na fundamentação teórica: brModeloWeb, SqlDBM e Vertabelo.
 
-\begin{table}[H]
+\begin{quadro}[H]
 \centering
 \renewcommand{\arraystretch}{1.5}
 \caption{Comparação entre o protótipo e ferramentas de modelagem de dados}
-\label{tab:comparacao}
+\label{quadro:comparacao}
     \begin{tabulary}{\textwidth}{|L|C|C|C|C|}
     \hline
     \textbf{Funcionalidade} & \textbf{Protótipo} & \textbf{brModeloWeb} & \textbf{SqlDBM} & \textbf{Vertabelo} \\
@@ -35,11 +36,11 @@ A fim de contextualizar o protótipo desenvolvido, a Tabela~\ref{tab:comparacao}
     \hline
     \end{tabulary}
 \begin{center}
-    {\small \textsuperscript{a} Com a modalidade gratuita da GoJS para fins acadêmicos e não comerciais.}\\
-    {\small \textsuperscript{b} Há licença acadêmica para estudantes e professores, mediante comprovação do vínculo com uma instituição de ensino.}\\
-    {\small Fonte: Elaborado pelo autor}
+    {\footnotesize \textsuperscript{a} Com a modalidade gratuita da GoJS para fins acadêmicos e não comerciais.}\\
+    {\footnotesize \textsuperscript{b} Há licença acadêmica para estudantes e professores, mediante comprovação do vínculo com uma instituição de ensino.}\\
+    {\footnotesize Fonte: Elaborado pelo autor, 2026.}
 \end{center}
-\end{table}
+\end{quadro}
 
 A análise comparativa mostra que, entre as ferramentas analisadas, o protótipo reúne, em uma plataforma \textit{web} e sem custo para o usuário final, a colaboração em tempo real e a importação e a exportação de \textit{scripts} SQL. O brModeloWeb, embora gratuito e baseado em \textit{web}, limita a colaboração ao compartilhamento dos modelos, sem suporte à edição simultânea entre múltiplos usuários. O SqlDBM e o Vertabelo oferecem colaboração em tempo real e operações DDL mais abrangentes, mas não têm plano comercial gratuito. Ambos oferecem ainda controle de versão dos modelos, recurso que o protótipo não contempla e que é tratado como uma de suas limitações na Seção~\ref{sec:limitacoes}.
 
@@ -62,7 +63,7 @@ Os três níveis de teste se mostraram, portanto, complementares. A cobertura de
 \label{sec:avaliacao-desempenho}
 % ----------------------------------------------------------
 
-No ambiente local, a latência de propagação foi de cerca de 13,5 milissegundos, com o percentil 95 entre 15,0 e 15,7 milissegundos, para grupos de 2 a 10 usuários (Tabela~\ref{tab:latencia-protocolo}). Como esse ambiente não envolve tráfego pela rede externa, esse valor representa essencialmente o custo de processamento de uma alteração no servidor e está abaixo do limite de 0,1 segundo até o qual, em conformidade com \citeonline{Nielsen1993}, uma resposta é percebida como imediata. No ambiente publicado, as medianas ficaram entre 164,7 e 168,4 milissegundos. A diferença entre os dois ambientes corresponde, portanto, à distância de rede entre o Brasil e o servidor, nos Estados Unidos, e não ao processamento. Com 5 e 10 usuários, a mediana permaneceu na mesma faixa, mas a dispersão aumentou, com o percentil 99 acima de 360 milissegundos e picos isolados de até 466 milissegundos. Esses grupos estão na faixa em que, segundo \citeonline{Souza2023}, a escolha da tecnologia de comunicação é pouco significativa, de modo que os resultados não permitem afirmar uma vantagem do WebSocket sobre as consultas periódicas nessa escala.
+No ambiente local, a latência de propagação foi de cerca de 13,5 milissegundos, com o percentil 95 entre 15,0 e 15,7 milissegundos, para grupos de dois a 10 usuários (Tabela~\ref{tab:latencia-protocolo}). Como esse ambiente não envolve tráfego pela rede externa, esse valor representa essencialmente o custo de processamento de uma alteração no servidor e está abaixo do limite de 0,1 segundo até o qual, em conformidade com \citeonline{Nielsen1993}, uma resposta é percebida como imediata. No ambiente publicado, as medianas ficaram entre 164,7 e 168,4 milissegundos. A diferença entre os dois ambientes corresponde, portanto, à distância de rede entre o Brasil e o servidor, nos Estados Unidos, e não ao processamento. Com cinco e 10 usuários, a mediana permaneceu na mesma faixa, mas a dispersão aumentou, com o percentil 99 acima de 360 milissegundos e picos isolados de até 466 milissegundos. Esses grupos estão na faixa em que, segundo \citeonline{Souza2023}, a escolha da tecnologia de comunicação é pouco significativa, de modo que os resultados não permitem afirmar uma vantagem do WebSocket sobre as consultas periódicas nessa escala.
 
 Como referência, o tempo de ida e volta de uma requisição HTTP simples ao servidor publicado, pelo mesmo caminho e em uma conexão já aberta, teve mediana de 192,5 milissegundos. A latência de propagação também corresponde a uma ida e uma volta entre o Brasil e o servidor, pois o remetente e os receptores são executados no mesmo computador, e ainda assim a sua mediana ficou cerca de 25 milissegundos abaixo dessa referência. Uma explicação compatível com esses valores é a forma como cada mensagem atravessa os servidores intermediários da plataforma. Depois do \textit{handshake}, as mensagens WebSocket seguem pela conexão já estabelecida, enquanto cada requisição HTTP leva um cabeçalho próprio \cite{RFC6455} e é interpretada e encaminhada por esses servidores até o protótipo. Essa explicação não foi verificada, pois exigiria medir o tempo gasto em cada trecho do caminho. As duas medições também foram feitas em momentos diferentes e com quantidades diferentes de amostras, de 20 requisições e de 100 amostras por grupo, o que limita a comparação.
 
@@ -113,7 +114,7 @@ A primeira limitação refere-se à ausência de um histórico de versões do di
 
 A segunda limitação diz respeito à licença da biblioteca GoJS, que não é de código aberto. O protótipo usa a modalidade gratuita para fins acadêmicos e não comerciais \cite{GoJSDeployment}, e a sua adoção em contexto comercial exigiria a aquisição de uma licença, ponto já identificado na investigação apresentada na Seção~\ref{sec:investigacao-biblioteca}. A substituição da biblioteca por uma alternativa de código aberto com recursos equivalentes eliminaria essa restrição.
 
-A terceira limitação refere-se ao suporte restrito ao dialeto MySQL nas operações DDL e na construção dos diagramas. Tanto a exportação quanto a importação de \textit{scripts} SQL foram implementadas para o dialeto MySQL \cite{OracleMySQL2024}, não contemplando outros SGBDs amplamente utilizados. Cada um desses sistemas possui particularidades sintáticas próprias em suas instruções DDL que não são necessariamente compatíveis entre si. Dessa forma, \textit{scripts} gerados pelo protótipo podem requerer adaptações para funcionar corretamente em ambientes que não utilizem o MySQL, e \textit{scripts} importados provenientes de outros SGBDs podem não ser interpretados corretamente pelo protótipo. Mesmo no dialeto MySQL, os índices, as restrições \texttt{CHECK}, as ações referenciais (\texttt{ON DELETE} e \texttt{ON UPDATE}) e o tamanho dos tipos não são representados no diagrama e se perdem na importação sem aviso ao usuário (Tabela~\ref{tab:gramatica-sql}), de modo que um esquema importado e exportado em seguida pode diferir do original.
+A terceira limitação refere-se ao suporte restrito ao dialeto MySQL nas operações DDL e na construção dos diagramas. Tanto a exportação quanto a importação de \textit{scripts} SQL foram implementadas para o dialeto MySQL \cite{OracleMySQL2024}, não contemplando outros SGBDs amplamente utilizados. Cada um desses sistemas possui particularidades sintáticas próprias em suas instruções DDL que não são necessariamente compatíveis entre si. Dessa forma, \textit{scripts} gerados pelo protótipo podem requerer adaptações para funcionar corretamente em ambientes que não utilizem o MySQL, e \textit{scripts} importados provenientes de outros SGBDs podem não ser interpretados corretamente pelo protótipo. Mesmo no dialeto MySQL, os índices, as restrições \texttt{CHECK}, as ações referenciais (\texttt{ON DELETE} e \texttt{ON UPDATE}) e o tamanho dos tipos não são representados no diagrama e se perdem na importação sem aviso ao usuário (Quadro~\ref{quadro:gramatica-sql}), de modo que um esquema importado e exportado em seguida pode diferir do original.
 
 A quarta limitação refere-se ao alcance da análise comparativa, restrita a três ferramentas (brModeloWeb, SqlDBM e Vertabelo), selecionadas por serem aplicações \textit{web} com suporte à modelagem de bancos de dados por meio de diagramas e consultadas no período de realização deste trabalho. Não se pretende, portanto, afirmar a inexistência de outras soluções com capacidades equivalentes. O recorte não incluiu outras ferramentas gratuitas ou de código aberto além do brModeloWeb, e as conclusões sobre o custo de acesso valem apenas para esse conjunto. Além disso, as funcionalidades e os planos de assinatura dessas ferramentas podem mudar ao longo do tempo, e a ampliação do conjunto de ferramentas comparadas constitui um possível desdobramento deste trabalho.
 
