@@ -20,38 +20,28 @@
 % INICIO DAS CUSTOMIZACOES PARA A UNIVERSIDADE XXX
 % ---
 
-% alterando a capa
+% alterando a capa (Manual de Normalização do IFMG, item 3.2.1.1): nome completo
+% da instituição e do curso em maiúsculas, sem negrito, no topo; nome do autor
+% logo abaixo, sem negrito; título em maiúsculas e negrito, no meio da folha;
+% local e ano na margem inferior. O orientador não faz parte da capa.
 \renewcommand{\imprimircapa}{%
   \begin{capa}%
     \center
-    \ABNTEXchapterfont{
-        MEC-SETEC\\
-        INSTITUTO FEDERAL MINAS GERAIS - \textit{Campus} Formiga\\
-        Curso de Ciência da Computação
-    }
+    {\ABNTEXchapterfont
+        INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA\\
+        DE MINAS GERAIS - CAMPUS FORMIGA\\
+        BACHARELADO EM CIÊNCIA DA COMPUTAÇÃO\par}
 
     \vspace*{1cm}
+
+    {\ABNTEXchapterfont\imprimirautor\par}
 
     \vfill
     \begin{center}
     \ABNTEXchapterfont\bfseries\MakeUppercase\imprimirtitulo
     \end{center}
     \vfill
-    
-    \abntex@ifnotempty{\imprimirautor}{%
-        \hspace{.45\textwidth}
-        \begin{minipage}{.5\textwidth}
-        \SingleSpacing
-        \ABNTEXchapterfont\imprimirautor
-        \vfill
-        \vspace*{1cm}
-        {\imprimirorientadorRotulo~\imprimirorientador\par}
-        \end{minipage}%
-        \vspace*{\fill}
-    }%
-    
-    \vspace*{1cm}
-    
+
     {\imprimirlocal}
     \par
     {\imprimirdata}
