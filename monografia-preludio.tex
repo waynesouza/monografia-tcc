@@ -3,7 +3,9 @@
 % ------------------------------------------------------------------------
 
 %------------ Pacotes básicos 
-\usepackage{lmodern}			% Usa a fonte Latin Modern			
+\usepackage{newtxtext}			% Times New Roman no texto (Manual de Normalização do IFMG, item 2.4)
+\usepackage{newtxmath}			% Times New Roman nas expressões matemáticas
+\renewcommand{\ttdefault}{lmtt}	% Latin Modern Mono nos trechos de código
 \usepackage[T1]{fontenc}		% Selecao de codigos de fonte.
 \usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
 \usepackage{lastpage}			% Usado pela Ficha catalográfica
@@ -15,6 +17,7 @@
 \usepackage{multirow}
 \usepackage{float}
 \usepackage{url}
+\usepackage{xurl}			% permite quebrar as URLs em qualquer caractere, para não deixar linhas frouxas antes delas
 \usepackage{pgfgantt}
 \usepackage{tikz}
 
@@ -65,11 +68,42 @@
 	\fi}%
 % ---
 
-% Espaçamentos entre linhas e parágrafos 
-% O tamanho do parágrafo é dado por:
-\setlength{\parindent}{1.3cm}
-% Controle do espaçamento entre um parágrafo e outro:
-\setlength{\parskip}{0.2cm}  % tente também \onelineskip
+% Espaçamentos entre linhas e parágrafos (Manual de Normalização do IFMG, item 2.3)
+% Recuo de 2 cm na primeira linha do parágrafo:
+\setlength{\parindent}{2cm}
+% Sem espaço entre um parágrafo e outro:
+\setlength{\parskip}{0pt}
+
+% Títulos (Manual de Normalização do IFMG, itens 2.4 e 2.9): Times New Roman 12,
+% com o destaque de cada nível. A seção primária fica em negrito e em maiúsculas
+% (opção chapter=TITLE da classe), assim como os títulos sem numeração (resumos,
+% listas, sumário, referências e apêndice). O negrito da seção primária fica no
+% tamanho, e não na fonte, porque a capa e a folha de rosto usam \ABNTEXchapterfont
+% em elementos que não levam negrito.
+\renewcommand{\ABNTEXchapterfont}{\rmfamily}
+\renewcommand{\ABNTEXchapterfontsize}{\normalsize\bfseries}
+% Seção secundária: negrito.
+\renewcommand{\ABNTEXsectionfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXsectionfontsize}{\normalsize}
+% Seção terciária: negrito e itálico.
+\renewcommand{\ABNTEXsubsectionfont}{\rmfamily\bfseries\itshape}
+\renewcommand{\ABNTEXsubsectionfontsize}{\normalsize}
+% Seção quaternária: sem negrito.
+\renewcommand{\ABNTEXsubsubsectionfont}{\rmfamily\mdseries\upshape}
+\renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize}
+% Seção quinária: itálico, sem negrito.
+\renewcommand{\ABNTEXsubsubsubsectionfont}{\rmfamily\mdseries\itshape}
+\renewcommand{\ABNTEXsubsubsubsectionfontsize}{\normalsize}
+
+% Entradas do sumário com o mesmo destaque dos títulos no texto (item 3.2.1.17).
+% Seções primária e secundária já ficam em negrito por padrão na classe.
+\renewcommand{\cftsubsectionfont}{\bfseries\itshape}
+\renewcommand{\cftsubsubsectionfont}{\normalfont}
+\renewcommand{\cftparagraphfont}{\itshape}
+
+% Legendas das ilustrações e das tabelas em tamanho 10 (item 2.4).
+\captionnamefont{\footnotesize}
+\captiontitlefont{\footnotesize}
 
 % compila o indice
 \makeindex
