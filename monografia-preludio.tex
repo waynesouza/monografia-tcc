@@ -30,8 +30,13 @@
 
 %------------ Pacotes de citações
 % \usepackage[backend=biber,style=numeric]{biblatex}
-\usepackage[brazilian,hyperpageref]{backref}	% Paginas com as citações na bibl
+% Sem o pacote backref: as referências não trazem as páginas em que foram citadas
+% ("Citado na página"), que não fazem parte dos modelos do Manual de Normalização do IFMG.
 \usepackage[alf,abnt-options-monografia]{abntex2cite}		% Citações padrão ABNT
+% Endereços eletrônicos sem os sinais < >, que o abntex2cite acrescenta a todo \url:
+% a NBR 6023:2025, como já a de 2018, apresenta a URL logo após "Disponível em:".
+\renewcommand{\UrlLeft}{}
+\renewcommand{\UrlRight}{}
 
 % Autores institucionais (pessoa jurídica): em maiúsculas na lista de referências
 % (NBR 6023:2018) e em maiúsculas e minúsculas nas chamadas de citação (NBR 10520:2023).
@@ -51,22 +56,6 @@
 \newcommand{\aspas}[1]{``#1''}
 
 % ----------- CONFIGURAÇÕES DE PACOTES
-
-% Configurações do pacote backref
-% Usado sem a opção hyperpageref de backref
-\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
-% Texto padrão antes do número das páginas
-\renewcommand{\backref}{}
-% Define os textos da citação
-\renewcommand*{\backrefalt}[4]{
-	\ifcase #1 %
-		Nenhuma citação no texto.%
-	\or
-		Citado na página #2.%
-	\else
-		Citado #1 vezes nas páginas #2.%
-	\fi}%
-% ---
 
 % Espaçamentos entre linhas e parágrafos (Manual de Normalização do IFMG, item 2.3)
 % Recuo de 2 cm na primeira linha do parágrafo:
