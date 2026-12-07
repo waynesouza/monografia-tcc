@@ -94,6 +94,12 @@
 \captionnamefont{\footnotesize}
 \captiontitlefont{\footnotesize}
 
+% Cabeçalho só com o número da página, no canto superior direito, como no modelo de
+% layout do manual (Figura 1), sem o título do capítulo e sem o filete.
+\makeevenhead{abntheadings}{}{}{\ABNTEXfontereduzida\thepage}
+\makeoddhead{abntheadings}{}{}{\ABNTEXfontereduzida\thepage}
+\makeheadrule{abntheadings}{\textwidth}{0pt}
+
 % compila o indice
 \makeindex
 
