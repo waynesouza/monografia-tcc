@@ -302,7 +302,9 @@ Database modelling is a fundamental step in software system development, and Ent
 
 %------------ Apêndices
 \begin{apendicesenv}
-\partapendices
+% Sem a página separadora "Apêndices", que não faz parte da estrutura do Manual de
+% Normalização do IFMG. \tocpartapendices mantém o travessão da entrada no sumário.
+\tocpartapendices
 \chapter{Expansão do Caso de Uso}
 \label{apx:caso-de-uso}
 % A primeira página do PDF (CSU-01) ocupa só a metade superior da folha;
@@ -314,7 +316,8 @@ Database modelling is a fundamental step in software system development, and Ent
     \hspace*{\dimexpr -1in-\hoffset-\oddsidemargin\relax}%
     \includegraphics[page=1, trim=0 362 0 52, clip, width=\paperwidth]{anexos/Expansão de Caso de Uso.pdf}%
 }
-\includepdf[pages=2-]{anexos/Expansão de Caso de Uso.pdf}
+% As páginas inseridas recebem o número de página, como as demais (item 2.8 do manual).
+\includepdf[pages=2-, pagecommand={\thispagestyle{abntchapfirst}}]{anexos/Expansão de Caso de Uso.pdf}
 \end{apendicesenv}
 
 % INDICE REMISSIVO
