@@ -121,15 +121,12 @@
 \imprimirfolhaderosto  % o comando com * indica que haverá ficha bibliográfica
 
 %------------- Ficha catalográfica
-% São os ``Dados internacionais de catalogação-na-publicação''.
-% Escolha uma das opções: usar página pdf pronta (gerada pela biblioteca?!)
-% ou gerar a página com o comando \imprimirfichacatalografica.
-% (Mais detalhes no preludio e documentacao do pacote abntex2.)
-%
-% \begin{fichacatalografica}
-%     \includepdf{pre-textuais/ficha_catalografica.pdf}
-% \end{fichacatalografica}
-% \imprimirfichacatalografica FIXME
+% Dados internacionais de catalogação na publicação, elaborados pela biblioteca do campus.
+% No formato eletrônico, a ficha vem logo após a folha de rosto e não é contada nem
+% numerada (ABNT NBR 14724:2024, 4.2.1.1.2 e 5.3): o contador de páginas volta um
+% número depois dela.
+\includepdf{pre-textuais/ficha_catalografica.pdf}
+\addtocounter{page}{-1}
 
 %------------ Errata (se houver)
 % Modifique o comando \imprimirerrata no preludio e use esse comando
